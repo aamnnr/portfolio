@@ -1,0 +1,36 @@
+---
+import type { Lang } from '../data/site';
+import Accent from './Accent.astro';
+
+interface Props {
+  lang: Lang;
+  num: string;
+  title: string;
+  lead: string;
+  body: string;
+}
+const { num, title, lead, body } = Astro.props;
+---
+
+<!-- Kepala halaman: nomor & nama halaman, satu kalimat besar, satu paragraf pengantar -->
+<header class="relative overflow-hidden border-b border-rule">
+  <div
+    class="grid-paper pointer-events-none absolute inset-0 opacity-[0.45] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="relative mx-auto max-w-6xl px-gutter pt-28 pb-14 md:pt-36 md:pb-20">
+    <div class="flex items-baseline gap-3 border-b border-rule pb-4">
+      <span class="font-mono text-xs text-oxide">{num}</span>
+      <span class="label">{title}</span>
+    </div>
+    <h1
+      data-split
+      class="mt-10 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance"
+    >
+      <Accent text={lead} />
+    </h1>
+    <p class="reveal mt-7 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{body}</p>
+    <slot />
+  </div>
+</header>

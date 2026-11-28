@@ -1,0 +1,15 @@
+---
+import type { Lang } from '../data/site';
+import { pageIntro } from '../data/content';
+import PageHead from './PageHead.astro';
+import Contact from './Contact.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const intro = pageIntro.contact;
+---
+
+<PageHead lang={lang} num="04" title={intro.title[lang]} lead={intro.lead[lang]} body={intro.body[lang]} />
+<Contact lang={lang} num="01" />

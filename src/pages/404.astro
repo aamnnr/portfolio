@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { localePath } from '../i18n/utils';
+import { pagePath } from '../i18n/utils';
 
 // Satu halaman untuk kedua bahasa: Vercel menyajikan 404.html untuk semua path yang tidak ada.
 ---
@@ -24,12 +24,12 @@ import { localePath } from '../i18n/utils';
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted" lang="id">Halaman ini tidak ada di dokumen.</p>
 
       <p class="mt-6 max-w-2xl leading-relaxed text-muted text-pretty">
-        The link may be old or mistyped. Every project is listed on the index.
+        The link may be old or mistyped. Every project is listed in the work index.
       </p>
 
       <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-sm">
-        <a href={`${localePath('en')}#projects`} class="link-underline text-oxide">&larr; Back to the index</a>
-        <a href={`${localePath('id')}#projects`} class="link-underline text-oxide" lang="id">&larr; Kembali ke indeks</a>
+        <a href={pagePath('projects', 'en')} class="link-underline text-oxide">&larr; Back to the index</a>
+        <a href={pagePath('projects', 'id')} class="link-underline text-oxide" lang="id">&larr; Kembali ke indeks</a>
       </div>
     </div>
   </section>

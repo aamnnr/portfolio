@@ -1,12 +1,13 @@
 ---
 import { site, type Lang } from '../data/site';
-import { contact, sectionTitles, ui } from '../data/content';
+import { contact, ui } from '../data/content';
 import Section from './Section.astro';
 
 interface Props {
   lang: Lang;
+  num?: string;
 }
-const { lang } = Astro.props;
+const { lang, num = '01' } = Astro.props;
 
 const rows = [
   { label: ui.email[lang], value: site.email, href: `mailto:${site.email}` },
@@ -15,13 +16,13 @@ const rows = [
 ];
 ---
 
-<Section id="contact" num="07" title={sectionTitles.contact[lang]} sticky={false}>
+<!-- Isi halaman Kontak. Judul dan pengantarnya ada di PageHead. -->
+<Section id="contact" num={num} title={lang === 'en' ? 'Reach me' : 'Cara menghubungi'} sticky={false}>
   <div class="reveal">
-    <p class="max-w-2xl text-lg leading-relaxed text-pretty">{contact.body[lang]}</p>
-
     <a
       href={`mailto:${site.email}`}
-      class="link-underline mt-8 inline-block text-[clamp(1.5rem,4vw,2.5rem)] leading-tight font-semibold tracking-tight text-oxide break-all"
+      data-cursor={lang === 'en' ? 'Write' : 'Tulis'}
+      class="link-underline inline-block text-[clamp(1.5rem,4vw,2.5rem)] leading-tight font-semibold tracking-tight text-oxide break-all"
     >
       {site.email}
     </a>

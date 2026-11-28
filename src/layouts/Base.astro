@@ -69,12 +69,13 @@ const personLd = {
   url: home,
   address: { '@type': 'PostalAddress', addressLocality: 'Klaten', addressRegion: 'Central Java', addressCountry: 'ID' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Teknologi Yogyakarta' },
-  worksFor: { '@type': 'Organization', name: 'PT Global Tani Solution' },
+  worksFor: { '@type': 'Organization', name: 'Kembar Futa Group' },
   knowsAbout: [
     'Web development',
     'Laravel',
     'Next.js',
     'Flutter',
+    'Kotlin',
     'Mobile app development',
     'Internet of Things',
     'Embedded systems',
@@ -197,9 +198,24 @@ const ld = { '@context': 'https://schema.org', '@graph': [personLd, websiteLd, .
 
     <Footer lang={lang} />
 
+    <!-- Kursor probe (lihat scripts/cursor.ts). Dekoratif; label yang sama ada di teks tautannya. -->
+    <!-- Dua lapisan terpisah: bingkai memakai mix-blend-mode difference supaya selalu
+         kontras dengan latar apa pun; labelnya tidak, agar warnanya tetap terbaca. -->
+    <div class="probe" data-probe aria-hidden="true">
+      <span class="probe-frame"></span>
+    </div>
+    <div class="probe probe-tagwrap" data-probe-tag aria-hidden="true">
+      <span class="probe-tag">
+        <img data-probe-img alt="" class="probe-img" decoding="async" />
+        <span data-probe-label class="probe-label"></span>
+      </span>
+    </div>
+
     <script>
       import '../scripts/reveal';
       import '../scripts/motion';
+      import '../scripts/cursor';
+      import '../scripts/work';
     </script>
   </body>
 </html>

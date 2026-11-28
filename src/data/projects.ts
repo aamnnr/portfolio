@@ -252,12 +252,12 @@ export const projects: Project[] = [
       },
       {
         src: { en: 'projects/jasa-cor-logam/en/02-seo-fallback.png', id: 'projects/jasa-cor-logam/id/02-seo-fallback.png' }, width: 1200, height: 1200,
-        alt: { en: 'Fallback chain for meta title, description, OG image and canonical, above a Google result preview and the server-rendered head tags.', id: 'Rantai fallback untuk meta title, deskripsi, gambar OG, dan canonical, di atas pratinjau hasil Google dan tag head yang dirender server.' },
+        alt: { en: 'Fallback chain for meta title, description, Open Graph card and canonical, above a Google result preview and the server-rendered head tags.', id: 'Rantai fallback untuk meta title, deskripsi, gambar OG, dan canonical, di atas pratinjau hasil Google dan tag head yang dirender server.' },
         caption: { en: 'Every meta field falls back to the next source, so the frontend never receives null.', id: 'Setiap field meta jatuh ke sumber berikutnya, sehingga frontend tidak pernah menerima null.' },
       },
       {
         src: { en: 'projects/jasa-cor-logam/en/03-save-rules.png', id: 'projects/jasa-cor-logam/id/03-save-rules.png' }, width: 1200, height: 1200,
-        alt: { en: 'Six rules enforced on save: required alt text, measured image dimensions, automatic 301 on slug change, refused redirect loops, 410 for deleted articles, and a 404 log with suggested redirects.', id: 'Enam aturan yang ditegakkan saat menyimpan: alt text wajib, dimensi gambar terukur, 301 otomatis saat slug berubah, lingkaran pengalihan ditolak, 410 untuk artikel terhapus, dan log 404 dengan saran pengalihan.' },
+        alt: { en: 'Six rules enforced on save: required alt text, measured media dimensions, automatic 301 on slug change, refused redirect loops, 410 for deleted articles, and a 404 log with suggested redirects.', id: 'Enam aturan yang ditegakkan saat menyimpan: alt text wajib, dimensi gambar terukur, 301 otomatis saat slug berubah, lingkaran pengalihan ditolak, 410 untuk artikel terhapus, dan log 404 dengan saran pengalihan.' },
         caption: { en: 'Rules checked on save rather than written in a style guide.', id: 'Aturan diperiksa saat menyimpan, bukan ditulis di panduan.' },
       },
       {
@@ -520,7 +520,7 @@ export const projects: Project[] = [
       },
       {
         src: { en: 'projects/duitku/en/02-capture-flow.png', id: 'projects/duitku/id/02-capture-flow.png' }, width: 1200, height: 1200,
-        alt: { en: 'Diagram: bank notifications, receipt photos, AI chat, Telegram and voice become drafts, then Room on the phone, optionally synced to Supabase.', id: 'Diagram: notifikasi bank, foto struk, chat AI, Telegram, dan suara menjadi draf, lalu Room di HP, opsional disinkron ke Supabase.' },
+        alt: { en: 'Diagram: bank notifications, receipt scans, AI chat, Telegram and voice become drafts, then Room on the phone, optionally synced to Supabase.', id: 'Diagram: notifikasi bank, foto struk, chat AI, Telegram, dan suara menjadi draf, lalu Room di HP, opsional disinkron ke Supabase.' },
         caption: { en: 'Five capture paths, each reviewed as a draft before it is saved.', id: 'Lima jalan masuk, masing-masing ditinjau sebagai draf sebelum disimpan.' },
       },
       {
@@ -856,7 +856,7 @@ export const projects: Project[] = [
       },
       {
         src: { en: 'projects/face-attendance-knn/en/03-liveness.png', id: 'projects/face-attendance-knn/id/03-liveness.png' }, width: 1200, height: 1200,
-        alt: { en: 'Eye landmarks and the eye-aspect-ratio formula, a chart of the ratio dipping below 0.2 during a blink, and three cases: a printed photo, a person yet to blink, and a person who blinked and smiled.', id: 'Landmark mata dan rumus eye aspect ratio, grafik rasio yang turun di bawah 0,2 saat berkedip, dan tiga kasus: foto cetak, orang yang belum berkedip, dan orang yang sudah berkedip dan tersenyum.' },
+        alt: { en: 'Eye landmarks and the eye-aspect-ratio formula, a chart of the ratio dipping below 0.2 during a blink, and three cases: a face printed on paper, a person yet to blink, and a person who blinked and smiled.', id: 'Landmark mata dan rumus eye aspect ratio, grafik rasio yang turun di bawah 0,2 saat berkedip, dan tiga kasus: foto cetak, orang yang belum berkedip, dan orang yang sudah berkedip dan tersenyum.' },
         caption: { en: 'A photo can’t blink: nothing is recorded until a blink and a smile are both seen.', id: 'Foto tidak bisa berkedip: tidak ada yang dicatat sampai kedipan dan senyum sama-sama terlihat.' },
       },
       {
@@ -937,12 +937,12 @@ export const projects: Project[] = [
     media: [
       {
         src: { en: 'projects/rfid-esp32cam-attendance/en/01-cover.png', id: 'projects/rfid-esp32cam-attendance/id/01-cover.png' }, width: 1600, height: 900,
-        alt: { en: 'An RFID terminal with an ESP32-CAM on top showing “Selamat Datang, Budi Santoso”, a student card, the check-in photo and the admin dashboard.', id: 'Terminal RFID dengan ESP32-CAM di atasnya menampilkan “Selamat Datang, Budi Santoso”, kartu pelajar, foto masuk, dan dasbor admin.' },
+        alt: { en: 'An RFID terminal with an ESP32-CAM on top showing “Selamat Datang, Budi Santoso”, a student card, the check-in snapshot and the admin dashboard.', id: 'Terminal RFID dengan ESP32-CAM di atasnya menampilkan “Selamat Datang, Budi Santoso”, kartu pelajar, foto masuk, dan dasbor admin.' },
         caption: { en: 'Illustration: the terminal and the PHP panel redrawn with illustrated faces and sample data; the UI is in Indonesian.', id: 'Ilustrasi: terminal dan panel PHP digambar ulang dengan wajah ilustrasi dan data contoh.' },
       },
       {
         src: { en: 'projects/rfid-esp32cam-attendance/en/02-one-tap.png', id: 'projects/rfid-esp32cam-attendance/id/02-one-tap.png' }, width: 1200, height: 1200,
-        alt: { en: 'Five steps from card tap to stored photo: the GET request, the server’s LCD reply, the waiting flag, the D3 to GPIO13 trigger, and the photo upload.', id: 'Lima langkah dari tap kartu hingga foto tersimpan: request GET, balasan LCD dari server, penanda menunggu, pemicu D3 ke GPIO13, dan unggahan foto.' },
+        alt: { en: 'Five steps from card tap to stored snapshot: the GET request, the server’s LCD reply, the waiting flag, the D3 to GPIO13 trigger, and the camera upload.', id: 'Lima langkah dari tap kartu hingga foto tersimpan: request GET, balasan LCD dari server, penanda menunggu, pemicu D3 ke GPIO13, dan unggahan foto.' },
         caption: { en: 'One wire tells the camera when to shoot; the server pairs the photo with the waiting record.', id: 'Satu kabel memberi tahu kamera kapan memotret; server memasangkan foto dengan rekap yang menunggu.' },
       },
       {
@@ -957,7 +957,7 @@ export const projects: Project[] = [
       },
       {
         src: { en: 'projects/rfid-esp32cam-attendance/en/05-admin.png', id: 'projects/rfid-esp32cam-attendance/id/05-admin.png' }, width: 1200, height: 1200,
-        alt: { en: 'The record detail page with the enrolled, check-in and check-out photos side by side, plus card enrolment by tapping and the monthly report.', id: 'Halaman detail rekap dengan foto pendaftaran, foto masuk, dan foto pulang berdampingan, serta pendaftaran kartu dengan menempel dan laporan bulanan.' },
+        alt: { en: 'The record detail page with the enrolled, check-in and check-out snapshots side by side, plus card enrolment by tapping and the monthly report.', id: 'Halaman detail rekap dengan foto pendaftaran, foto masuk, dan foto pulang berdampingan, serta pendaftaran kartu dengan menempel dan laporan bulanan.' },
         caption: { en: 'A borrowed card shows up as a different face. Redrawn from the panel with illustrated faces.', id: 'Kartu yang dipinjamkan terlihat dari wajah yang berbeda. Digambar ulang dari panel dengan wajah ilustrasi.' },
       },
     ],
@@ -1110,12 +1110,12 @@ export const projects: Project[] = [
       },
       {
         src: { en: 'projects/tani-solution/en/02-content-flow.png', id: 'projects/tani-solution/id/02-content-flow.png' }, width: 1200, height: 1200,
-        alt: { en: 'Diagram: the admin panel posts to Next.js API routes guarded by JWT middleware, images go to Cloudinary, rows to MySQL, and public pages revalidate every 60 seconds.', id: 'Diagram: panel admin mengirim ke API route Next.js yang dijaga middleware JWT, gambar ke Cloudinary, baris ke MySQL, dan halaman publik diperbarui tiap 60 detik.' },
+        alt: { en: 'Diagram: the admin panel posts to Next.js API routes guarded by JWT middleware, uploads go to Cloudinary, rows to MySQL, and public pages revalidate every 60 seconds.', id: 'Diagram: panel admin mengirim ke API route Next.js yang dijaga middleware JWT, gambar ke Cloudinary, baris ke MySQL, dan halaman publik diperbarui tiap 60 detik.' },
         caption: { en: 'One admin form reaches the home page, the news index and the sitemap.', id: 'Satu form admin sampai ke beranda, daftar berita, dan sitemap.' },
       },
       {
         src: { en: 'projects/tani-solution/en/03-admin.png', id: 'projects/tani-solution/id/03-admin.png' }, width: 1200, height: 1200,
-        alt: { en: 'Admin dashboard with content counts, and the Add News form with a photo ready to upload.', id: 'Dasbor admin dengan jumlah konten, dan form Tambah Berita dengan foto yang siap diunggah.' },
+        alt: { en: 'Admin dashboard with content counts, and the Add News form with a file ready to upload.', id: 'Dasbor admin dengan jumlah konten, dan form Tambah Berita dengan foto yang siap diunggah.' },
         caption: { en: 'The admin panel: counts at a glance and a news form that uploads the photo on save.', id: 'Panel admin: jumlah konten sekilas pandang dan form berita yang mengunggah foto saat disimpan.' },
       },
       {

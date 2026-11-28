@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ContactPage from '../../../components/ContactPage.astro';
+import { pageMeta } from '../../../data/content';
+import { pagePath } from '../../../i18n/utils';
+
+const lang = 'id';
+const m = pageMeta.contact[lang];
+---
+
+<Base lang={lang} title={m.title} description={m.description} pathEn={pagePath('contact', 'en')} pathId={pagePath('contact', 'id')}>
+  <ContactPage lang={lang} />
+</Base>

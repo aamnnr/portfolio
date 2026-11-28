@@ -87,6 +87,7 @@ export const services: Service[] = [
         'Authentication with password hashing, session handling and rate limiting.',
         'Responsive layouts, tested on the phones your users actually hold.',
         'Reports and exports to Excel or PDF where the work demands paperwork.',
+        'Integration with what you already run — an ERP such as Odoo, a messaging bot, or a device feed if there is one.',
       ],
       id: [
         'Model data dan peran pengguna diselesaikan sebelum satu layar pun digambar.',
@@ -95,6 +96,7 @@ export const services: Service[] = [
         'Autentikasi dengan hashing kata sandi, penanganan sesi, dan pembatasan laju.',
         'Tata letak responsif, diuji pada ponsel yang benar-benar dipegang pengguna Anda.',
         'Laporan dan ekspor ke Excel atau PDF bila pekerjaannya menuntut berkas.',
+        'Integrasi dengan sistem yang sudah Anda pakai — ERP seperti Odoo, bot pesan, atau data perangkat bila memang ada.',
       ],
     },
     deliverables: {
@@ -116,96 +118,56 @@ export const services: Service[] = [
       en: 'Not the right fit if you need a large team moving in parallel — I work alone, which suits one clear owner and one clear scope.',
       id: 'Kurang cocok bila Anda butuh tim besar yang bergerak paralel — saya bekerja sendiri, dan itu cocok untuk satu pemilik dan satu lingkup yang jelas.',
     },
-    proof: ['geo-attendance', 'ferticore-admin', 'tani-solution-web'],
+    proof: ['kembar-futagroup-site', 'generus', 'geo-attendance'],
   },
 
   {
     code: 'S-03',
-    title: { en: 'Flutter mobile applications', id: 'Aplikasi mobile Flutter' },
+    title: { en: 'Mobile applications', id: 'Aplikasi mobile' },
     summary: {
-      en: 'One codebase for Android and iOS — and, when the app has to talk to hardware, one written by someone who has also written the firmware on the other side.',
-      id: 'Satu basis kode untuk Android dan iOS — dan, bila aplikasinya harus berbicara dengan perangkat keras, ditulis oleh orang yang juga pernah menulis firmware di seberangnya.',
+      en: 'Android and iOS apps in Flutter, or native Android in Kotlin when the app needs the platform itself. Offline-first by default, because people open apps where the signal is weak. Hardware is optional — when there is a device on the other side, I can write its firmware too.',
+      id: 'Aplikasi Android dan iOS dengan Flutter, atau Android native dengan Kotlin bila aplikasinya butuh platformnya langsung. Offline-first sejak awal, karena orang membuka aplikasi di tempat bersinyal lemah. Perangkat keras opsional — bila ada perangkat di seberangnya, firmware-nya pun bisa saya tulis.',
     },
     scope: {
       en: [
-        'Companion apps for ESP32 devices over MQTT or BLE.',
-        'Live telemetry, historical charts and activity logs.',
-        'Remote control with an offline command queue for weak-signal sites.',
-        'Device provisioning over Bluetooth, for units that have no Wi-Fi credentials yet.',
-        'Local notifications for low battery, offline devices and threshold crossings.',
+        'Choosing Flutter or native Kotlin (Jetpack Compose) based on what the app has to do.',
+        'Offline-first data on the phone, synced to Supabase or your API when there is signal.',
+        'Background work that finishes after the app is closed — sync, uploads, reminders.',
+        'On-device camera features: QR scanning and receipt capture.',
+        'Charts, notifications and home-screen widgets.',
+        'When there is hardware: companion apps for ESP32 devices over MQTT or BLE, with an offline command queue.',
       ],
       id: [
-        'Aplikasi pendamping untuk perangkat ESP32 lewat MQTT atau BLE.',
-        'Telemetri langsung, grafik historis, dan log aktivitas.',
-        'Kendali jarak jauh dengan antrean perintah luring untuk lokasi bersinyal lemah.',
-        'Penyiapan perangkat lewat Bluetooth, untuk unit yang belum punya kredensial Wi-Fi.',
-        'Notifikasi lokal untuk baterai lemah, perangkat luring, dan ambang terlampaui.',
+        'Memilih Flutter atau Kotlin native (Jetpack Compose) sesuai kebutuhan aplikasinya.',
+        'Data offline-first di HP, disinkronkan ke Supabase atau API Anda saat ada sinyal.',
+        'Proses latar yang tetap selesai setelah aplikasi ditutup — sinkron, unggah, pengingat.',
+        'Fitur kamera di perangkat: pemindai QR dan foto struk.',
+        'Grafik, notifikasi, dan widget layar utama.',
+        'Bila ada perangkat keras: aplikasi pendamping ESP32 lewat MQTT atau BLE, dengan antrean perintah luring.',
       ],
     },
     deliverables: {
       en: [
         'Signed Android build, plus an iOS build if you hold a developer account.',
-        'Full Flutter source code.',
-        'The MQTT or BLE contract the app expects, written down.',
+        'Full source code — Flutter or Kotlin.',
+        'The API or device contract the app expects, written down.',
         'Play Store submission assistance if you want it published.',
       ],
       id: [
         'Build Android tertanda tangan, plus build iOS bila Anda punya akun developer.',
-        'Seluruh kode sumber Flutter.',
-        'Kontrak MQTT atau BLE yang diharapkan aplikasi, tertulis.',
+        'Seluruh kode sumber — Flutter atau Kotlin.',
+        'Kontrak API atau perangkat yang diharapkan aplikasi, tertulis.',
         'Pendampingan pengiriman ke Play Store bila ingin dipublikasikan.',
       ],
     },
-    timeline: { en: '3–6 weeks', id: '3–6 minggu' },
+    timeline: { en: 'Typically 3–6 weeks', id: 'Umumnya 3–6 minggu' },
     notFor: {
-      en: 'Not the right fit for games or anything needing heavy native platform code.',
-      id: 'Kurang cocok untuk gim atau apa pun yang menuntut banyak kode native platform.',
+      en: 'Not the right fit for games or 3D-heavy apps.',
+      id: 'Kurang cocok untuk gim atau aplikasi yang berat di grafis 3D.',
     },
-    proof: ['pestzone-spray', 'duitku-finance', 'ferticore-presisi'],
+    proof: ['pestzone-spray', 'duitku-finance', 'generus-mobile'],
   },
 
-  {
-    code: 'S-04',
-    title: { en: 'UI/UX design & engineering final projects', id: 'Desain UI/UX & tugas akhir teknik' },
-    summary: {
-      en: 'Interface design in Figma, and technical guidance for students building an IoT final project — help understanding and finishing it, not a ghost-written submission.',
-      id: 'Desain antarmuka di Figma, dan pendampingan teknis untuk mahasiswa yang menggarap tugas akhir IoT — bantuan memahami dan menuntaskan, bukan pengerjaan yang disamarkan.',
-    },
-    scope: {
-      en: [
-        'Wireframes and a high-fidelity Figma prototype before a line of code is written.',
-        'A small component set and colour system your future developer can implement.',
-        'For students: narrowing the topic into something buildable in the time available.',
-        'Walking through the hardware, the algorithm, or the failing part until you can explain it yourself.',
-        'Review of your own code and writing, with the reasons behind each correction.',
-      ],
-      id: [
-        'Wireframe dan purwarupa Figma resolusi tinggi sebelum satu baris kode ditulis.',
-        'Set komponen ringkas dan sistem warna yang bisa diterapkan pengembang Anda nanti.',
-        'Untuk mahasiswa: mempersempit topik menjadi sesuatu yang bisa dibangun dalam waktu yang tersedia.',
-        'Menelusuri perangkat keras, algoritma, atau bagian yang gagal sampai Anda bisa menjelaskannya sendiri.',
-        'Ulasan atas kode dan tulisan Anda, lengkap dengan alasan di balik setiap koreksi.',
-      ],
-    },
-    deliverables: {
-      en: [
-        'Figma file with prototype links, handed over to your account.',
-        'Exported assets and a short style guide.',
-        'For guidance work: session notes and a reading list, so the learning survives the deadline.',
-      ],
-      id: [
-        'Berkas Figma beserta tautan purwarupa, diserahkan ke akun Anda.',
-        'Aset terekspor dan panduan gaya ringkas.',
-        'Untuk pendampingan: catatan sesi dan daftar bacaan, agar pemahamannya bertahan setelah tenggat.',
-      ],
-    },
-    timeline: { en: 'Design 1–3 weeks · guidance per session', id: 'Desain 1–3 minggu · pendampingan per sesi' },
-    notFor: {
-      en: 'I will not write a thesis or sit an assessment in someone else’s name. If that is what is needed, we are not a match.',
-      id: 'Saya tidak menuliskan skripsi atau mengikuti penilaian atas nama orang lain. Bila itu yang dibutuhkan, kita tidak cocok.',
-    },
-    proof: ['rfid-esp32cam-attendance'],
-  },
 ];
 
 /* ------------------------------------------------------------------ *

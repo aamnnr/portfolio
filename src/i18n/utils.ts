@@ -16,9 +16,26 @@ export function absolute(path: string, site: URL | undefined): string {
 
 export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'id' : 'en');
 
+/**
+ * Halaman tetap selain beranda. Segmen rutenya diterjemahkan, jadi setiap halaman
+ * punya pasangan EN/ID — juga dipakai sitemap untuk memasangkan hreflang.
+ */
+export const pages = {
+  projects: { en: 'projects', id: 'proyek' },
+  services: { en: 'services', id: 'layanan' },
+  about: { en: 'about', id: 'profil' },
+  contact: { en: 'contact', id: 'kontak' },
+} as const;
+
+export type PageKey = keyof typeof pages;
+
+export function pagePath(page: PageKey, lang: Lang): string {
+  return `${localePath(lang)}${pages[page][lang]}/`;
+}
+
 /** Path halaman detail proyek. Segmen rutenya ikut diterjemahkan. */
 export function projectPath(slug: string, lang: Lang): string {
-  return lang === 'en' ? `${localePath('en')}projects/${slug}/` : `${localePath('id')}proyek/${slug}/`;
+  return `${pagePath('projects', lang)}${slug}/`;
 }
 
 /** @id tetap untuk node Person di JSON-LD, dirujuk dari halaman mana pun. */

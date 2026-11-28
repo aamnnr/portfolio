@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServicesPage from '../../components/ServicesPage.astro';
+import { pageMeta } from '../../data/content';
+import { pagePath } from '../../i18n/utils';
+
+const lang = 'en';
+const m = pageMeta.services[lang];
+---
+
+<Base lang={lang} title={m.title} description={m.description} pathEn={pagePath('services', 'en')} pathId={pagePath('services', 'id')}>
+  <ServicesPage lang={lang} />
+</Base>

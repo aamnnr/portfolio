@@ -5,8 +5,52 @@
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// `.stagger` memunculkan anak-anaknya berurutan; `.scan` membuka gambar dari atas.
-const revealables = document.querySelectorAll<HTMLElement>('.reveal, .stagger, .scan');
+/* Judul yang naik kata demi kata ---------------------------------------- */
+
+// Setiap kata dibungkus dua span: luar memotong (overflow hidden), dalam naik dari bawah.
+// Struktur di dalam judul (mis. span .accent) dipertahankan; hanya node teks yang dipecah.
+// Dengan prefers-reduced-motion judul dibiarkan utuh.
+const splitWords = (el: HTMLElement) => {
+  let n = 0;
+  const walk = (node: Node) => {
+    for (const child of Array.from(node.childNodes)) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const parts = (child.textContent ?? '').split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        for (const part of parts) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) {
+            frag.append(part);
+            continue;
+          }
+          const outer = document.createElement('span');
+          outer.className = 'sw';
+          const inner = document.createElement('span');
+          inner.className = 'sw-i';
+          inner.style.setProperty('--w', String(n++));
+          inner.textContent = part;
+          outer.append(inner);
+          frag.append(outer);
+        }
+        child.replaceWith(frag);
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
+        walk(child);
+      }
+    }
+  };
+  walk(el);
+  el.classList.add('is-split');
+};
+
+// Judul disembunyikan oleh CSS sampai ditandai `.is-split`, supaya tidak berkedip utuh
+// lalu menghilang sebelum animasinya mulai.
+document
+  .querySelectorAll<HTMLElement>('[data-split]')
+  .forEach((el) => (reduceMotion ? el.classList.add('is-split') : splitWords(el)));
+
+// `.stagger` memunculkan anak-anaknya berurutan; `.scan` membuka gambar dari atas;
+// `[data-split]` menaikkan kata-kata judul; `.accent` menggambar garis ukurnya.
+const revealables = document.querySelectorAll<HTMLElement>('.reveal, .stagger, .scan, [data-split], .accent');
 
 document.querySelectorAll<HTMLElement>('.stagger').forEach((group) => {
   Array.from(group.children).forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));
@@ -29,33 +73,6 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
     { rootMargin: '0px 0px -12% 0px', threshold: 0 },
   );
   revealables.forEach((el) => observer.observe(el));
-}
-
-/* Penanda section aktif -------------------------------------------------- */
-
-const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
-const sections = navLinks
-  .map((link) => document.getElementById(link.dataset.navLink!))
-  .filter((el): el is HTMLElement => el !== null);
-
-if (sections.length && 'IntersectionObserver' in window) {
-  const setActive = (id: string) => {
-    for (const link of navLinks) {
-      const on = link.dataset.navLink === id;
-      link.setAttribute('aria-current', on ? 'true' : 'false');
-    }
-  };
-
-  const spy = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (visible) setActive(visible.target.id);
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  sections.forEach((s) => spy.observe(s));
 }
 
 /* Tema ------------------------------------------------------------------- */

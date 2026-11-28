@@ -1,32 +1,79 @@
 ---
-import type { Lang } from '../data/site';
-import { about, quote, sectionTitles } from '../data/content';
+import { site, type Lang } from '../data/site';
+import { about, aboutUi, experience, hero, sectionTitles } from '../data/content';
 import Section from './Section.astro';
 
 interface Props {
   lang: Lang;
+  num?: string;
 }
-const { lang } = Astro.props;
+const { lang, num = '01' } = Astro.props;
+
+const [lead, ...rest] = about.body[lang];
+const current = experience.find((e) => e.current);
+
+// Pelat nama ala pelat data mesin: fakta singkat yang sebelumnya berupa tabel polos.
+const plate = [
+  ...(current ? [{ k: aboutUi.now[lang], v: `${current.role[lang]} · ${current.org}` }] : []),
+  ...about.facts.map((f) => ({ k: f.k[lang], v: f.v[lang] })),
+];
+
+// "Kode batang" dekoratif yang diturunkan dari nama — tetap sama di setiap build.
+const bars = Array.from(`${site.name} ${site.handle}`).map((ch, i) => ({
+  w: (ch.charCodeAt(0) % 3) + 1,
+  gap: ((ch.charCodeAt(0) + i) % 2) + 1,
+}));
 ---
 
-<Section id="about" num="01" title={sectionTitles.about[lang]}>
-  <div class="reveal max-w-2xl space-y-6 text-lg leading-relaxed text-pretty">
-    {about.body[lang].map((p) => <p>{p}</p>)}
+<Section id="about" num={num} title={sectionTitles.about[lang]}>
+  <div class="grid gap-12 lg:grid-cols-[1fr_17rem] lg:gap-14">
+    <div>
+      <p data-split class="max-w-2xl text-[clamp(1.375rem,2.4vw,1.75rem)] leading-[1.35] font-medium tracking-[-0.015em] text-pretty">
+        {lead}
+      </p>
+      <div class="reveal mt-8 max-w-2xl space-y-6 text-lg leading-relaxed text-muted text-pretty">
+        {rest.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+
+    <!-- Pelat nama -->
+    <aside class="reveal self-start border border-ink/80 bg-panel lg:sticky lg:top-24" aria-label={aboutUi.nameplate[lang]}>
+      <div class="flex items-center justify-between border-b border-ink/80 px-4 py-2">
+        <span class="label !text-ink">{aboutUi.nameplate[lang]}</span>
+        <span class="font-mono text-[0.625rem] text-oxide">NA-{site.revision}</span>
+      </div>
+
+      <div class="grid-paper relative grid aspect-[16/9] place-items-center border-b border-rule">
+        <span class="font-mono text-[3.5rem] leading-none font-medium tracking-[-0.06em]">
+          N<span class="text-oxide">·</span>A
+        </span>
+        <span class="label absolute bottom-2 left-3">{site.handle}</span>
+        <span class="absolute right-3 bottom-2 flex items-center gap-1.5">
+          <span class="relative flex size-1.5">
+            <span class="absolute inline-flex size-full animate-ping rounded-full bg-oxide opacity-60"></span>
+            <span class="relative inline-flex size-1.5 rounded-full bg-oxide"></span>
+          </span>
+          <span class="font-mono text-[0.5625rem] tracking-widest text-oxide uppercase">{aboutUi.status[lang]}</span>
+        </span>
+      </div>
+
+      <dl class="divide-y divide-rule-soft">
+        {
+          plate.map((row) => (
+            <div class="px-4 py-2.5">
+              <dt class="label">{row.k}</dt>
+              <dd class="mt-0.5 text-sm">{row.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="flex items-end justify-between gap-3 border-t border-rule px-4 py-3" aria-hidden="true">
+        <span class="flex h-7 items-stretch">
+          {bars.map((bar) => <span class="bg-ink" style={`width:${bar.w}px; margin-right:${bar.gap}px`} />)}
+        </span>
+        <span class="font-mono text-[0.5625rem] leading-tight text-faint">{hero.status[lang]}</span>
+      </div>
+    </aside>
   </div>
-
-  <dl class="reveal mt-12 grid gap-px border border-rule bg-rule sm:grid-cols-2">
-    {
-      about.facts.map((fact, i) => (
-        // Jumlah baris ganjil: entri terakhir melebar agar tidak ada sel kosong.
-        <div class:list={['bg-panel px-4 py-3', i === about.facts.length - 1 && 'sm:col-span-2']}>
-          <dt class="label">{fact.k[lang]}</dt>
-          <dd class="mt-1 text-sm">{fact.v[lang]}</dd>
-        </div>
-      ))
-    }
-  </dl>
-
-  <blockquote class="reveal mt-12 border-l-2 border-oxide pl-5 font-mono text-sm leading-relaxed text-muted">
-    {quote[lang]}
-  </blockquote>
 </Section>

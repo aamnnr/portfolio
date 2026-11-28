@@ -1,0 +1,41 @@
+---
+import type { Lang } from '../data/site';
+import { aboutUi, pageIntro, quote } from '../data/content';
+import PageHead from './PageHead.astro';
+import About from './About.astro';
+import AboutStats from './AboutStats.astro';
+import Principles from './Principles.astro';
+import Journey from './Journey.astro';
+import Capabilities from './Capabilities.astro';
+import Credentials from './Credentials.astro';
+import CtaBand from './CtaBand.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const intro = pageIntro.about;
+// Kutipan dipisah: bagian aslinya besar, terjemahannya (versi EN) kecil di bawahnya.
+const [original, translation] = quote[lang].split(' — ');
+---
+
+<PageHead lang={lang} num="03" title={intro.title[lang]} lead={intro.lead[lang]} body={intro.body[lang]} />
+<About lang={lang} num="01" />
+<AboutStats lang={lang} />
+<Principles lang={lang} num="02" />
+<Journey lang={lang} num="03" />
+<Capabilities lang={lang} num="04" />
+<Credentials lang={lang} num="05" />
+
+<!-- Penutup: pegangan pribadi, dicetak besar -->
+<section class="border-t border-rule">
+  <figure class="mx-auto max-w-6xl px-gutter py-20 md:py-28">
+    <p class="label">{aboutUi.closing[lang]}</p>
+    <blockquote data-split class="mt-6 max-w-4xl text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-balance" lang="id">
+      {original}
+    </blockquote>
+    {translation && <figcaption class="reveal mt-5 max-w-xl font-mono text-sm text-muted">{translation}</figcaption>}
+  </figure>
+</section>
+
+<CtaBand lang={lang} />

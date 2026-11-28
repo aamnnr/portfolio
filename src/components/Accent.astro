@@ -1,0 +1,12 @@
+---
+/**
+ * Kalimat dengan satu bagian beraksen: teks di dalam [kurung siku] diberi warna
+ * oksida dan garis ukur yang tergambar di bawahnya (lihat `.accent` di global.css).
+ */
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/\[|\]/);
+---
+
+{parts.map((part, i) => (i % 2 === 1 ? <span class="accent">{part}</span> : part))}

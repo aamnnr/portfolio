@@ -1,0 +1,45 @@
+---
+import type { Lang } from '../data/site';
+import { sectionTitles, ui } from '../data/content';
+import { services } from '../data/services';
+import { pagePath } from '../i18n/utils';
+import Section from './Section.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const page = pagePath('services', lang);
+---
+
+<!-- Versi beranda: satu baris per layanan; lembar pesanan lengkap ada di halaman Layanan. -->
+<Section id="services" num="03" title={sectionTitles.services[lang]}>
+  <ol class="stagger border-t border-rule">
+    {
+      services.map((service) => (
+        <li>
+          <a
+            href={`${page}#${service.code.toLowerCase()}`}
+            data-cursor={ui.allServices[lang]}
+            class="group grid gap-x-6 gap-y-2 border-b border-rule py-6 md:grid-cols-[3.5rem_1fr_auto]"
+          >
+            <span class="font-mono text-xs text-oxide md:pt-1.5">{service.code}</span>
+            <span>
+              <span class="block text-[clamp(1.25rem,2.2vw,1.625rem)] leading-tight font-semibold tracking-tight transition-colors group-hover:text-oxide">
+                {service.title[lang]}
+              </span>
+              <span class="mt-2 block max-w-2xl text-muted text-pretty">{service.summary[lang]}</span>
+            </span>
+            <span class="label flex items-baseline gap-3 md:pt-2">
+              {service.timeline[lang]}
+              <span class="text-ink transition-transform group-hover:translate-x-1">&rarr;</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  <a href={page} class="reveal link-underline mt-8 inline-block font-mono text-sm text-oxide">
+    {ui.allServices[lang]} &rarr;
+  </a>
+</Section>

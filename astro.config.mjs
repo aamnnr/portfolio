@@ -27,16 +27,26 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: { en: 'en-US', id: 'id-ID' },
       },
-      // Segmen rute proyek diterjemahkan (`projects/` vs `id/proyek/`), sehingga
-      // pemetaan bawaan tidak mengenalinya sebagai pasangan. Dipasangkan manual.
+      // Segmen rute diterjemahkan (`projects/` vs `id/proyek/`, `about/` vs
+      // `id/profil/`, …), sehingga pemetaan bawaan tidak mengenalinya sebagai
+      // pasangan. Dipasangkan manual. Harus sama dengan `pages` di src/i18n/utils.ts.
       serialize(item) {
-        const match = item.url.match(/\/(?:projects|id\/proyek)\/([^/]+)\/$/);
-        if (match) {
-          const root = item.url.slice(0, item.url.indexOf(match[0]));
+        const pairs = [
+          ['projects', 'proyek'],
+          ['services', 'layanan'],
+          ['about', 'profil'],
+          ['contact', 'kontak'],
+        ];
+        const path = new URL(item.url).pathname;
+        for (const [en, id] of pairs) {
+          const match = path.match(new RegExp(`^/(?:${en}|id/${id})/(.*)$`));
+          if (!match) continue;
+          const origin = new URL(item.url).origin;
           item.links = [
-            { lang: 'en-US', url: `${root}/projects/${match[1]}/` },
-            { lang: 'id-ID', url: `${root}/id/proyek/${match[1]}/` },
+            { lang: 'en-US', url: `${origin}/${en}/${match[1]}` },
+            { lang: 'id-ID', url: `${origin}/id/${id}/${match[1]}` },
           ];
+          break;
         }
         return item;
       },

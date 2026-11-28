@@ -1,0 +1,21 @@
+---
+import type { Lang } from '../data/site';
+import { about, sectionTitles, ui } from '../data/content';
+import { pagePath } from '../i18n/utils';
+import Section from './Section.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<!-- Versi beranda: satu paragraf besar dan pintu ke halaman Profil. -->
+<Section id="about" num="01" title={sectionTitles.about[lang]}>
+  <p data-split class="max-w-3xl text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.3] font-medium tracking-[-0.015em] text-pretty">
+    {about.short[lang]}
+  </p>
+  <a href={pagePath('about', lang)} class="reveal link-underline mt-8 inline-block font-mono text-sm text-oxide">
+    {ui.moreAbout[lang]} &rarr;
+  </a>
+</Section>

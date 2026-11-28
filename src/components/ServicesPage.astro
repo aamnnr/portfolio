@@ -1,0 +1,17 @@
+---
+import type { Lang } from '../data/site';
+import { pageIntro } from '../data/content';
+import PageHead from './PageHead.astro';
+import Services from './Services.astro';
+import CtaBand from './CtaBand.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const intro = pageIntro.services;
+---
+
+<PageHead lang={lang} num="02" title={intro.title[lang]} lead={intro.lead[lang]} body={intro.body[lang]} />
+<Services lang={lang} num="01" title={lang === 'en' ? 'Order sheets' : 'Lembar pesanan'} showNote={false} />
+<CtaBand lang={lang} />

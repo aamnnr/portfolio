@@ -2,11 +2,15 @@
 import { site, type Lang } from '../data/site';
 import { hero, layers, ui } from '../data/content';
 import { projects } from '../data/projects';
+import { services } from '../data/services';
+import { pagePath } from '../i18n/utils';
+import Accent from './Accent.astro';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const sub = hero.sub[lang].replace('{n}', String(projects.length));
 ---
 
 <section class="relative overflow-hidden" data-crosshair-zone>
@@ -18,13 +22,12 @@ const { lang } = Astro.props;
   >
   </div>
 
-  <!-- Kursor CAD: grid menyala di sekitar kursor + crosshair yang menempel ke titik grid.
+  <!-- Kursor CAD: grid menyala di sekitar kursor + garis bantu yang menempel ke titik grid.
        Hanya aktif untuk mouse (lihat motion.ts); tersembunyi di layar sentuh. -->
   <div class="crosshair pointer-events-none absolute inset-0" aria-hidden="true" data-crosshair>
     <div class="grid-paper grid-paper-lit absolute inset-0" data-parallax="0.18"></div>
     <div class="crosshair-x absolute inset-x-0 top-0 h-px"></div>
     <div class="crosshair-y absolute inset-y-0 left-0 w-px"></div>
-    <span class="crosshair-dot absolute top-0 left-0 size-[7px]"></span>
     <span class="crosshair-readout absolute top-0 left-0 font-mono text-[0.625rem] tracking-wider tabular-nums" data-crosshair-readout></span>
   </div>
 
@@ -43,28 +46,30 @@ const { lang } = Astro.props;
       </span>
     </div>
 
-    <div class="grid gap-10 pt-10 md:grid-cols-[1fr_18rem] md:gap-16 md:pt-14">
+    <p class="label mt-10 md:mt-14">{site.role[lang]}</p>
+
+    <h1
+      data-split
+      class="mt-5 max-w-5xl text-[clamp(2.5rem,7.2vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-balance"
+    >
+      <Accent text={hero.statement[lang]} />
+    </h1>
+
+    <div class="mt-10 grid gap-10 md:grid-cols-[1fr_18rem] md:items-end md:gap-16">
       <div>
-        <p class="label mb-5">{site.role[lang]}</p>
+        <p class="reveal max-w-2xl text-lg leading-relaxed text-muted text-pretty">{sub}</p>
 
-        <h1 class="max-w-3xl text-[clamp(2rem,5.4vw,3.75rem)] leading-[1.06] font-semibold tracking-[-0.025em] text-balance">
-          {hero.statement[lang]}
-        </h1>
-
-        <p class="mt-7 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-          {hero.sub[lang]}
-        </p>
-
-        <div class="mt-9 flex flex-wrap items-center gap-3">
+        <div class="reveal mt-9 flex flex-wrap items-center gap-3">
           <a
-            href="#projects"
-            class="group inline-flex items-center gap-2.5 border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-oxide hover:border-oxide"
+            href={pagePath('projects', lang)}
+            data-cursor={ui.allWork[lang]}
+            class="group inline-flex items-center gap-2.5 border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:border-oxide hover:bg-oxide"
           >
             {hero.ctaWork[lang]}
             <span class="font-mono transition-transform group-hover:translate-x-0.5">&rarr;</span>
           </a>
           <a
-            href="#services"
+            href={pagePath('services', lang)}
             class="inline-flex items-center gap-2.5 border border-rule px-5 py-2.5 text-sm font-medium transition-colors hover:border-ink"
           >
             {hero.ctaServices[lang]}
@@ -73,13 +78,13 @@ const { lang } = Astro.props;
       </div>
 
       <!-- Blok judul ala gambar teknik: ringkasan angka -->
-      <aside class="self-end border border-rule bg-panel">
+      <aside class="border border-rule bg-panel">
         <p class="label border-b border-rule px-4 py-2">{lang === 'en' ? 'Summary' : 'Ringkasan'}</p>
         <dl class="stagger divide-y divide-rule-soft">
           {
             [
               { k: lang === 'en' ? 'Systems shipped' : 'Sistem selesai', v: String(projects.length).padStart(2, '0'), from: 0 },
-              { k: lang === 'en' ? 'Services offered' : 'Layanan ditawarkan', v: '04', from: 0 },
+              { k: lang === 'en' ? 'Services offered' : 'Layanan ditawarkan', v: String(services.length).padStart(2, '0'), from: 0 },
               { k: lang === 'en' ? 'Building since' : 'Membangun sejak', v: '2024', from: 2000 },
               { k: lang === 'en' ? 'Base' : 'Domisili', v: 'Klaten, ID' },
             ].map((row) => (
@@ -94,29 +99,34 @@ const { lang } = Astro.props;
       </aside>
     </div>
 
-    <!-- Diagram lapisan sistem -->
-    <figure class="relative mt-16 border-t border-rule pt-6 md:mt-24">
-      <!-- Aliran sinyal: garis oksida menyapu dari perangkat ke layar saat diagram terlihat -->
+    <!-- Diagram lapisan sistem. Satu pulsa berjalan dari masukan ke antarmuka,
+         menyalakan tiap lapisan yang dilewatinya — data yang sedang menempuh perjalanannya. -->
+    <figure class="signal relative mt-16 border-t border-rule pt-6 md:mt-24">
       <span class="reveal draw-line absolute inset-x-0 -top-px h-px bg-oxide" aria-hidden="true"></span>
       <figcaption class="label mb-6">{hero.figure[lang]}</figcaption>
 
-      <ol class="stagger grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-5">
-        {
-          layers.map((step, i) => (
-            <li class="relative bg-paper p-4 lg:p-5">
-              <span class="font-mono text-[0.625rem] text-oxide">{String(i + 1).padStart(2, '0')}</span>
-              <p class="mt-1 font-medium">{step.node[lang]}</p>
-              <p class="mt-1 font-mono text-xs leading-relaxed text-muted">{step.note[lang]}</p>
-              {i < layers.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  class="absolute top-1/2 -right-px z-10 hidden size-1.5 -translate-y-1/2 translate-x-1/2 rotate-45 border-t border-r border-faint bg-paper lg:block"
-                />
-              )}
-            </li>
-          ))
-        }
-      </ol>
+      <div class="relative">
+        <span class="signal-track pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-px lg:block" aria-hidden="true">
+          <span class="signal-pulse absolute top-1/2 left-0 block h-[3px] w-14 -translate-y-1/2"></span>
+        </span>
+        <ol class="stagger grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-5">
+          {
+            layers.map((step, i) => (
+              <li class="signal-node relative bg-paper p-4 lg:p-5" style={`--n: ${i}`}>
+                <span class="signal-num font-mono text-[0.625rem] text-oxide">{String(i + 1).padStart(2, '0')}</span>
+                <p class="mt-1 font-medium">{step.node[lang]}</p>
+                <p class="mt-1 font-mono text-xs leading-relaxed text-muted">{step.note[lang]}</p>
+                {i < layers.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    class="absolute top-1/2 -right-px z-10 hidden size-1.5 -translate-y-1/2 translate-x-1/2 rotate-45 border-t border-r border-faint bg-paper lg:block"
+                  />
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
     </figure>
   </div>
 </section>

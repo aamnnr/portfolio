@@ -2,27 +2,46 @@
 import type { Lang } from '../data/site';
 import { ui } from '../data/content';
 import { categories, hostOf, mediaSrc, projectIndex, projects, type Project } from '../data/projects';
-import { localePath, projectPath } from '../i18n/utils';
+import { storyOf } from '../data/stories';
+import { pagePath, projectPath } from '../i18n/utils';
 import { Picture } from 'astro:assets';
 import { projectImage } from '../data/media';
 import Inline from './Inline.astro';
+import CtaBand from './CtaBand.astro';
 
 interface Props {
   lang: Lang;
   project: Project;
 }
 const { lang, project } = Astro.props;
+const story = storyOf(project.slug);
 
 const position = projects.findIndex((p) => p.slug === project.slug);
 // Berputar di kedua ujung supaya navigasi tidak pernah berakhir di kotak kosong.
 const prev = projects[(position - 1 + projects.length) % projects.length];
 const next = projects[(position + 1) % projects.length];
+const nextStory = storyOf(next.slug);
 
-// Tahun sudah tampil di strip identitas di atas judul, jadi tidak diulang di sini.
 const meta = [
   { k: ui.roleLabel[lang], v: project.role[lang] },
   { k: ui.fieldLabel[lang], v: project.categories.map((c) => categories.find((x) => x.key === c)!.label[lang]).join(', ') },
+  ...(story ? [{ k: ui.status[lang], v: story.status[lang] }] : []),
+  { k: ui.yearLabel[lang], v: project.year },
 ];
+
+const cover = project.media?.[0];
+const gallery = project.media?.slice(1) ?? [];
+
+// Narasi studi kasus: Masalah → Tujuan → Tantangan → Solusi → Hasil.
+const chapters = story
+  ? [
+      { k: ui.problem[lang], text: story.problem[lang] },
+      { k: ui.goals[lang], list: story.goals[lang] },
+      { k: ui.challenge[lang], text: story.challenge[lang] },
+      { k: ui.solution[lang], text: story.solution[lang] },
+      { k: ui.result[lang], text: story.result[lang], accent: true },
+    ]
+  : [];
 
 // Kelas statis ditulis lengkap agar terbaca oleh Tailwind.
 const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg:grid-cols-4'][project.spec.length] ?? 'md:grid-cols-3';
@@ -30,9 +49,14 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
 
 <article>
   <!-- Kepala lembar: identitas dokumen sebelum isinya -->
-  <header class="border-b border-rule">
-    <div class="mx-auto max-w-6xl px-gutter pt-24 pb-12 md:pt-32">
-      <a href={`${localePath(lang)}#projects`} class="link-underline label inline-block">
+  <header class="relative overflow-hidden">
+    <div
+      class="grid-paper pointer-events-none absolute inset-0 opacity-[0.45] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-gutter pt-24 pb-12 md:pt-32">
+      <a href={pagePath('projects', lang)} class="link-underline label inline-block">
         &larr; {ui.backToIndex[lang]}
       </a>
 
@@ -42,13 +66,19 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
         <span class="label ml-auto tabular-nums">{project.year}</span>
       </div>
 
-      <h1 class="mt-6 max-w-4xl text-[clamp(1.75rem,4.2vw,3rem)] leading-[1.1] font-semibold tracking-[-0.02em] text-balance">
+      <h1
+        data-split
+        class="mt-8 max-w-5xl text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance"
+        style={`view-transition-name: title-${project.slug}`}
+      >
         {project.title[lang]}
       </h1>
 
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{project.summary[lang]}</p>
+      <p class="reveal mt-6 max-w-3xl text-[clamp(1.125rem,2vw,1.375rem)] leading-relaxed text-muted text-pretty">
+        {story ? story.hook[lang] : project.summary[lang]}
+      </p>
 
-      <dl class="mt-9 grid gap-px border border-rule bg-rule sm:grid-cols-[2fr_1fr]">
+      <dl class="reveal mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-[2fr_1.2fr_1.4fr_0.6fr]">
         {
           meta.map((row) => (
             <div class="bg-panel p-4">
@@ -59,7 +89,7 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
         }
       </dl>
 
-      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div class="reveal mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <span class="label">{ui.stack[lang]}</span>
         <ul class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted">
           {
@@ -71,14 +101,26 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
         <div class="ml-auto flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
           {
             project.live && (
-              <a href={project.live} rel="noopener noreferrer" target="_blank" class="link-underline text-oxide">
+              <a
+                href={project.live}
+                rel="noopener noreferrer"
+                target="_blank"
+                data-cursor={`${ui.live[lang]} ↗`}
+                class="link-underline text-oxide"
+              >
                 {ui.live[lang]}: {hostOf(project.live)} &nearr;
               </a>
             )
           }
           {
             project.repo ? (
-              <a href={project.repo} rel="noopener noreferrer" target="_blank" class="link-underline text-oxide">
+              <a
+                href={project.repo}
+                rel="noopener noreferrer"
+                target="_blank"
+                data-cursor="GitHub ↗"
+                class="link-underline text-oxide"
+              >
                 {ui.repo[lang]} &nearr;
               </a>
             ) : (
@@ -90,59 +132,153 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
     </div>
   </header>
 
-  <!-- Tinjauan -->
-  <section class="border-b border-rule">
+  <!-- Sampul: gambar yang sama dengan kartu di beranda, berpindah mulus lewat View Transitions -->
+  {
+    cover && (
+      <figure class="mx-auto max-w-6xl px-gutter">
+        <Picture
+          src={projectImage(mediaSrc(cover.src, lang))}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 1152px) 1104px, calc(100vw - 3rem)"
+          alt={cover.alt[lang]}
+          width={cover.width}
+          height={cover.height}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="h-auto w-full border border-rule bg-panel"
+          style={`view-transition-name: cover-${project.slug}`}
+        />
+        {cover.caption && (
+          <figcaption class="mt-2 flex gap-3 text-xs leading-relaxed text-muted">
+            <span class="font-mono text-faint tabular-nums">FIG. 01</span>
+            <span>{cover.caption[lang]}</span>
+          </figcaption>
+        )}
+      </figure>
+    )
+  }
+
+  <!-- Studi kasus -->
+  {
+    story && (
+      <section class="mt-14 border-t border-rule md:mt-20">
+        <div class="mx-auto max-w-6xl px-gutter">
+          <div class="grid gap-8 py-14 md:grid-cols-[14rem_1fr] md:gap-12 md:py-20">
+            <h2 class="label md:sticky md:top-24 md:self-start">{ui.caseStudy[lang]}</h2>
+            <ol class="border-t border-rule">
+              {chapters.map((chapter, i) => (
+                <li class="reveal grid gap-3 border-b border-rule py-7 md:grid-cols-[9rem_1fr] md:gap-8">
+                  <h3 class="flex items-baseline gap-3">
+                    <span class="font-mono text-[0.625rem] text-oxide">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="label !text-ink">{chapter.k}</span>
+                  </h3>
+                  {chapter.list ? (
+                    <ul class="max-w-2xl space-y-2">
+                      {chapter.list.map((goal, j) => (
+                        <li class="flex gap-3 text-lg leading-relaxed">
+                          <span class="mt-1.5 font-mono text-xs text-faint">({j + 1})</span>
+                          <span>
+                            <Inline text={goal} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p
+                      class:list={[
+                        'max-w-2xl leading-relaxed text-pretty',
+                        i === 0 ? 'text-[clamp(1.25rem,2.2vw,1.5rem)] font-medium tracking-[-0.01em]' : 'text-lg',
+                        chapter.accent && 'border-l-2 border-oxide pl-5',
+                      ]}
+                    >
+                      <Inline text={chapter.text!} />
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Lembar spesifikasi: fungsi + catatan teknis -->
+  <section class="border-t border-rule">
     <div class="mx-auto max-w-6xl px-gutter">
       <div class="grid gap-8 py-14 md:grid-cols-[14rem_1fr] md:gap-12">
-        <h2 class="label md:sticky md:top-24 md:self-start">{ui.overview[lang]}</h2>
-        <div class="max-w-2xl space-y-5 text-lg leading-relaxed text-pretty">
-          {project.overview[lang].map((p) => <p><Inline text={p} /></p>)}
+        <h2 class="label md:sticky md:top-24 md:self-start">{ui.specSheet[lang]}</h2>
+        <div>
+          <dl class={`reveal grid gap-px border border-rule bg-rule ${specCols}`}>
+            {
+              project.spec.map((row) => (
+                <div class="bg-panel p-4">
+                  <dt class="label">{row.k[lang]}</dt>
+                  <dd class="mt-1.5 text-sm leading-relaxed">
+                    <Inline text={row.v[lang]} />
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          {
+            project.notes && (
+              <dl class="reveal mt-6 divide-y divide-rule-soft border border-rule bg-panel">
+                {project.notes.map((row) => (
+                  <div class="grid gap-1 p-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                    <dt class="label">{row.k[lang]}</dt>
+                    <dd class="font-mono text-sm break-words">
+                      <Inline text={row.v[lang]} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )
+          }
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Gambar: tangkapan layar, perangkat, diagram — hanya jika ada. Jumlah ganjil: gambar pertama dilebarkan. -->
+  <!-- Gambar lainnya. Jumlah ganjil: gambar pertama dilebarkan. -->
   {
-    project.media && project.media.length > 0 && (
-      <section class="border-b border-rule">
+    gallery.length > 0 && (
+      <section class="border-t border-rule">
         <div class="mx-auto max-w-6xl px-gutter">
           <div class="grid gap-8 py-14 md:grid-cols-[14rem_1fr] md:gap-12">
             <h2 class="label md:sticky md:top-24 md:self-start">{ui.mediaBlock[lang]}</h2>
-            <div class={`grid gap-6 ${project.media.length > 1 ? 'sm:grid-cols-2' : ''}`}>
-              {project.media.map((item, i, all) => (
-                <figure
-                  class:list={[
-                    all.length > 1 && all.length % 2 === 1 && i === 0 && 'sm:col-span-2',
-                    // Gambar pertama (LCP) tidak ditahan; sisanya terbuka seperti hasil pindaian.
-                    i > 0 && 'scan',
-                  ]}
-                >
-                  <Picture
-                    src={projectImage(mediaSrc(item.src, lang))}
-                    formats={['avif', 'webp']}
-                    widths={[480, 800, 1200, 1600]}
-                    sizes={
-                      all.length === 1 || (all.length % 2 === 1 && i === 0)
-                        ? '(min-width: 1152px) 830px, (min-width: 768px) calc(100vw - 20rem), 100vw'
-                        : '(min-width: 1152px) 410px, (min-width: 640px) calc(50vw - 3rem), 100vw'
-                    }
-                    alt={item.alt[lang]}
-                    width={item.width}
-                    height={item.height}
-                    loading={i === 0 ? 'eager' : 'lazy'}
-                    fetchpriority={i === 0 ? 'high' : 'auto'}
-                    decoding="async"
-                    class="h-auto w-full border border-rule bg-panel"
-                  />
-                  {item.caption && (
-                    <figcaption class="mt-2 flex gap-3 text-xs leading-relaxed text-muted">
-                      <span class="font-mono text-faint tabular-nums">{`FIG. ${String(i + 1).padStart(2, '0')}`}</span>
-                      <span>{item.caption[lang]}</span>
-                    </figcaption>
-                  )}
-                </figure>
-              ))}
+            <div class={`grid gap-6 ${gallery.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+              {gallery.map((item, i, all) => {
+                const wide = all.length === 1 || (all.length % 2 === 1 && i === 0);
+                return (
+                  <figure class:list={['scan', all.length > 1 && wide && 'sm:col-span-2']}>
+                    <Picture
+                      src={projectImage(mediaSrc(item.src, lang))}
+                      formats={['avif', 'webp']}
+                      widths={[480, 800, 1200, 1600]}
+                      sizes={
+                        wide
+                          ? '(min-width: 1152px) 830px, (min-width: 768px) calc(100vw - 20rem), 100vw'
+                          : '(min-width: 1152px) 410px, (min-width: 640px) calc(50vw - 3rem), 100vw'
+                      }
+                      alt={item.alt[lang]}
+                      width={item.width}
+                      height={item.height}
+                      loading="lazy"
+                      decoding="async"
+                      class="h-auto w-full border border-rule bg-panel"
+                    />
+                    {item.caption && (
+                      <figcaption class="mt-2 flex gap-3 text-xs leading-relaxed text-muted">
+                        <span class="font-mono text-faint tabular-nums">{`FIG. ${String(i + 2).padStart(2, '0')}`}</span>
+                        <span>{item.caption[lang]}</span>
+                      </figcaption>
+                    )}
+                  </figure>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -150,38 +286,19 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
     )
   }
 
-  <!-- Fungsi: masukan, proses, keluaran -->
-  <section class="border-b border-rule">
-    <div class="mx-auto max-w-6xl px-gutter">
-      <div class="grid gap-8 py-14 md:grid-cols-[14rem_1fr] md:gap-12">
-        <h2 class="label md:sticky md:top-24 md:self-start">{ui.functionBlock[lang]}</h2>
-        <dl class={`grid gap-px border border-rule bg-rule ${specCols}`}>
-          {
-            project.spec.map((row) => (
-              <div class="bg-panel p-4">
-                <dt class="label">{row.k[lang]}</dt>
-                <dd class="mt-1.5 text-sm leading-relaxed"><Inline text={row.v[lang]} /></dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-    </div>
-  </section>
-
   <!-- Daftar kemampuan -->
-  <section class="border-b border-rule">
+  <section class="border-t border-rule">
     <div class="mx-auto max-w-6xl px-gutter">
       <div class="grid gap-8 py-14 md:grid-cols-[14rem_1fr] md:gap-12">
         <h2 class="label md:sticky md:top-24 md:self-start">{ui.featuresBlock[lang]}</h2>
-        <ol class="max-w-2xl divide-y divide-rule-soft border-y border-rule-soft">
+        <ol class="stagger max-w-2xl divide-y divide-rule-soft border-y border-rule-soft">
           {
             project.features[lang].map((feature, i) => (
               <li class="flex gap-4 py-3">
-                <span class="mt-0.5 font-mono text-xs text-faint tabular-nums">
-                  {String(i + 1).padStart(2, '0')}
+                <span class="mt-0.5 font-mono text-xs text-faint tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                <span class="text-sm leading-relaxed">
+                  <Inline text={feature} />
                 </span>
-                <span class="text-sm leading-relaxed"><Inline text={feature} /></span>
               </li>
             ))
           }
@@ -190,38 +307,23 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
     </div>
   </section>
 
-  <!-- Catatan teknis: hanya jika ada angka yang layak dicatat -->
-  {
-    project.notes && (
-      <section class="border-b border-rule">
-        <div class="mx-auto max-w-6xl px-gutter">
-          <div class="grid gap-8 py-14 md:grid-cols-[14rem_1fr] md:gap-12">
-            <h2 class="label md:sticky md:top-24 md:self-start">{ui.notesBlock[lang]}</h2>
-            <dl class="max-w-3xl divide-y divide-rule-soft border border-rule bg-panel">
-              {project.notes.map((row) => (
-                <div class="grid gap-1 p-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                  <dt class="label">{row.k[lang]}</dt>
-                  <dd class="font-mono text-sm break-words"><Inline text={row.v[lang]} /></dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  <!-- Navigasi antar lembar -->
-  <nav class="mx-auto max-w-6xl px-gutter py-12">
-    <div class="grid gap-px border border-rule bg-rule sm:grid-cols-2">
-      <a href={projectPath(prev.slug, lang)} class="group bg-panel p-5">
-        <span class="label">&larr; {ui.prevProject[lang]}</span>
-        <p class="mt-1.5 font-medium transition-colors group-hover:text-oxide">{prev.title[lang]}</p>
+  <!-- Proyek berikutnya: satu pintu besar, ditambah tautan kecil ke sebelumnya -->
+  <nav class="border-t border-rule" aria-label={lang === 'en' ? 'More projects' : 'Proyek lainnya'}>
+    <div class="mx-auto max-w-6xl px-gutter py-14 md:py-20">
+      <a href={projectPath(next.slug, lang)} class="group block" data-cursor={ui.nextProject[lang]}>
+        <span class="label">{ui.nextProject[lang]} &rarr; <span class="text-oxide">{projectIndex(next.slug)}</span></span>
+        <span
+          class="mt-3 block text-[clamp(2rem,5.5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance transition-colors group-hover:text-oxide"
+        >
+          {next.title[lang]}
+        </span>
+        <span class="mt-4 block max-w-2xl text-lg text-muted">{nextStory ? nextStory.hook[lang] : next.summary[lang]}</span>
       </a>
-      <a href={projectPath(next.slug, lang)} class="group bg-panel p-5 sm:text-right">
-        <span class="label">{ui.nextProject[lang]} &rarr;</span>
-        <p class="mt-1.5 font-medium transition-colors group-hover:text-oxide">{next.title[lang]}</p>
+      <a href={projectPath(prev.slug, lang)} class="link-underline label mt-10 inline-block">
+        &larr; {ui.prevProject[lang]}: {prev.title[lang]}
       </a>
     </div>
   </nav>
 </article>
+
+<CtaBand lang={lang} />

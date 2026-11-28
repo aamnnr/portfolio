@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../data/site';
+import { pageIntro } from '../data/content';
+import { projects } from '../data/projects';
+import PageHead from './PageHead.astro';
+import Projects from './Projects.astro';
+import CtaBand from './CtaBand.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const intro = pageIntro.projects;
+---
+
+<PageHead
+  lang={lang}
+  num="01"
+  title={intro.title[lang]}
+  lead={intro.lead[lang]}
+  body={intro.body[lang].replace('{n}', String(projects.length))}
+/>
+<Projects lang={lang} />
+<CtaBand lang={lang} />

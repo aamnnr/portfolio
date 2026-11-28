@@ -1,7 +1,7 @@
 ---
 import { site, type Lang } from '../data/site';
 import { nav, ui } from '../data/content';
-import { localePath, otherLang } from '../i18n/utils';
+import { localePath, otherLang, pagePath } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -11,11 +11,17 @@ interface Props {
 const { lang, switchHref } = Astro.props;
 const other = otherLang(lang);
 const home = localePath(lang);
-// Anchor ditulis absolut supaya menu tetap berfungsi dari halaman detail proyek.
-const anchor = (id: string) => `${home}#${id}`;
+const here = Astro.url.pathname;
+// Keempat menu adalah halaman sendiri. Halaman detail proyek ikut menandai
+// "Karya" karena path-nya berada di bawah /projects/.
+const items = nav.map((item) => {
+  const href = pagePath(item.key, lang);
+  return { ...item, href, current: here.startsWith(href) };
+});
 ---
 
 <header
+  style="view-transition-name: site-header"
   class="fixed top-0 right-0 left-0 z-40 border-b border-rule bg-paper/85 backdrop-blur-[2px] supports-[backdrop-filter]:bg-paper/70"
 >
   <div class="mx-auto flex h-14 max-w-6xl items-center gap-4 px-gutter">
@@ -25,18 +31,17 @@ const anchor = (id: string) => `${home}#${id}`;
       <span class="label hidden truncate sm:inline">{site.roleShort[lang]}</span>
     </a>
 
-    <nav aria-label={ui.menu[lang]} class="ml-auto hidden lg:block">
+    <nav aria-label={ui.menu[lang]} class="ml-auto hidden md:block">
       <ul class="flex items-center gap-5">
         {
-          nav.map((item) => (
+          items.map((item) => (
             <li>
               <a
-                href={anchor(item.id)}
-                data-nav-link={item.id}
-                aria-current="false"
-                class="group flex items-baseline gap-1.5 py-1 text-sm text-muted transition-colors hover:text-ink aria-[current=true]:text-ink"
+                href={item.href}
+                aria-current={item.current ? 'page' : undefined}
+                class="group flex items-baseline gap-1.5 py-1 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
               >
-                <span class="font-mono text-[0.625rem] text-faint group-aria-[current=true]:text-oxide">
+                <span class="font-mono text-[0.625rem] text-faint group-aria-[current=page]:text-oxide">
                   {item.num}
                 </span>
                 {item.label[lang]}
@@ -47,7 +52,7 @@ const anchor = (id: string) => `${home}#${id}`;
       </ul>
     </nav>
 
-    <div class="ml-auto flex items-center gap-1 lg:ml-0 lg:border-l lg:border-rule lg:pl-4">
+    <div class="ml-auto flex items-center gap-1 md:ml-0 md:border-l md:border-rule md:pl-4">
       <a
         href={switchHref ?? localePath(other)}
         hreflang={other}
@@ -79,7 +84,7 @@ const anchor = (id: string) => `${home}#${id}`;
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label={ui.menu[lang]}
-        class="grid size-8 place-items-center text-muted transition-colors hover:text-oxide lg:hidden"
+        class="grid size-8 place-items-center text-muted transition-colors hover:text-oxide md:hidden"
       >
         <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M3.5 7h17M3.5 12h17M3.5 17h17"></path>
@@ -98,12 +103,12 @@ const anchor = (id: string) => `${home}#${id}`;
   </div>
 
   <!-- Panel navigasi mobile -->
-  <div id="mobile-menu" data-menu-panel hidden class="border-t border-rule bg-panel lg:hidden">
+  <div id="mobile-menu" data-menu-panel hidden class="border-t border-rule bg-panel md:hidden">
     <ul class="mx-auto max-w-6xl divide-y divide-rule-soft px-gutter">
       {
-        nav.map((item) => (
+        items.map((item) => (
           <li>
-            <a href={anchor(item.id)} class="flex items-baseline gap-3 py-3 text-base">
+            <a href={item.href} aria-current={item.current ? 'page' : undefined} class="flex items-baseline gap-3 py-3 text-base">
               <span class="font-mono text-xs text-oxide">{item.num}</span>
               {item.label[lang]}
             </a>

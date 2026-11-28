@@ -1,13 +1,10 @@
 ---
 import type { Lang } from '../data/site';
 import Hero from './Hero.astro';
-import About from './About.astro';
-import Services from './Services.astro';
-import Capabilities from './Capabilities.astro';
-import Projects from './Projects.astro';
-import Experience from './Experience.astro';
-import Credentials from './Credentials.astro';
-import Contact from './Contact.astro';
+import HomeAbout from './HomeAbout.astro';
+import SelectedWork from './SelectedWork.astro';
+import HomeServices from './HomeServices.astro';
+import CtaBand from './CtaBand.astro';
 
 interface Props {
   lang: Lang;
@@ -15,11 +12,9 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
+<!-- Beranda dikurasi: profil, lembar layanan, arsip proyek, dan kontak punya halamannya sendiri. -->
 <Hero lang={lang} />
-<About lang={lang} />
-<Services lang={lang} />
-<Capabilities lang={lang} />
-<Projects lang={lang} />
-<Experience lang={lang} />
-<Credentials lang={lang} />
-<Contact lang={lang} />
+<HomeAbout lang={lang} />
+<SelectedWork lang={lang} />
+<HomeServices lang={lang} />
+<CtaBand lang={lang} />

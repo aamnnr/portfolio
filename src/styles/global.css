@@ -185,13 +185,15 @@
     transform: none;
   }
 
-  /* Gambar terbuka dari atas ke bawah seperti hasil pindaian. */
-  .scan {
+  /* Gambar terbuka dari atas ke bawah seperti hasil pindaian. Yang dipotong
+     gambarnya, bukan pembungkusnya: IntersectionObserver ikut menghitung
+     clip-path, sehingga pembungkus yang terpotong habis tidak pernah "terlihat". */
+  .scan img {
     clip-path: inset(0 0 100% 0);
     transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  .scan.is-visible {
+  .scan.is-visible img {
     clip-path: inset(0 0 0 0);
   }
 
@@ -280,6 +282,249 @@
     white-space: nowrap;
   }
 
+  /* ---------------------------------------------------------------- *
+   * Aksen: bagian kalimat dalam [kurung siku] di data. Warna oksida dan
+   * garis ukur 2px yang tergambar dari kiri — seperti dimensi yang ditandai
+   * di gambar kerja. Bekerja melintasi baris karena memakai background.
+   * ---------------------------------------------------------------- */
+  .accent {
+    color: var(--color-oxide);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 92%;
+    background-size: 0% 0.06em;
+    transition: background-size 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.45s;
+  }
+
+  .accent.is-visible {
+    background-size: 100% 0.06em;
+  }
+
+  /* Judul yang naik kata demi kata (dipecah oleh reveal.ts). */
+  .sw {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    /* Ruang untuk ekor huruf (g, y, p) dan garis aksen di bawahnya. */
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .sw-i {
+    display: inline-block;
+    transform: translate3d(0, 110%, 0);
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--w, 0) * 40ms);
+  }
+
+  .is-split.is-visible .sw-i {
+    transform: none;
+  }
+
+  /* Sebelum reveal.ts memecahnya, judul ditahan tak terlihat. Pengaman: bila skrip
+     gagal dimuat, judul tetap muncul sendiri setelah 2,5 detik. */
+  html:not(.no-js) [data-split]:not(.is-split) {
+    opacity: 0;
+    animation: split-failsafe 0s 2.5s forwards;
+  }
+
+  @keyframes split-failsafe {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Diagram lima lapisan: satu pulsa menempuh jalurnya, tiap lapisan menyala saat dilewati. */
+  .signal-track {
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-oxide) 30%, transparent), transparent);
+  }
+
+  .signal-pulse {
+    background: linear-gradient(90deg, transparent, var(--color-oxide));
+    animation: signal-run 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .signal-num {
+    transition: color 0.3s ease;
+  }
+
+  @media (min-width: 1024px) {
+    .signal-node {
+      animation: signal-node 6s linear infinite;
+      animation-delay: calc(var(--n) * 1.2s - 0.6s);
+    }
+  }
+
+  @keyframes signal-run {
+    0% {
+      left: 0;
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    92% {
+      opacity: 1;
+    }
+    100% {
+      left: calc(100% - 3.5rem);
+      opacity: 0;
+    }
+  }
+
+  @keyframes signal-node {
+    0%,
+    100% {
+      box-shadow: inset 0 1px 0 transparent;
+    }
+    6% {
+      box-shadow: inset 0 1px 0 var(--color-oxide);
+    }
+    20% {
+      box-shadow: inset 0 1px 0 transparent;
+    }
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Kursor probe (scripts/cursor.ts). Bingkai bidik empat sudut; melebar
+   * menjadi label mono di atas tautan, dan membawa pratinjau gambar di indeks.
+   * ---------------------------------------------------------------- */
+  .has-probe,
+  .has-probe * {
+    cursor: none !important;
+  }
+
+  .probe {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    will-change: transform;
+    /* Bingkai putih + difference = selalu kebalikan dari latar di bawahnya:
+       hitam di kertas terang, terang di panel gelap, tetap terlihat di atas gambar. */
+    mix-blend-mode: difference;
+  }
+
+  .probe-tagwrap {
+    z-index: 61;
+    mix-blend-mode: normal;
+  }
+
+  .probe.is-on {
+    opacity: 1;
+  }
+
+  .probe-frame {
+    --c: #fff;
+    --l: 5px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    translate: -50% -50%;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) top left / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) top right / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) top right / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l);
+    background-repeat: no-repeat;
+    transition:
+      width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+
+  /* Titik tengah: posisi sebenarnya dari mouse. */
+  .probe-frame::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    translate: -50% -50%;
+    background: #fff;
+  }
+
+  .probe.is-link .probe-frame {
+    --l: 8px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .probe.is-down .probe-frame {
+    width: 14px;
+    height: 14px;
+  }
+
+  .probe-tag {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    display: grid;
+    gap: 6px;
+    opacity: 0;
+    transform: translate3d(-4px, -4px, 0) scale(0.96);
+    transform-origin: top left;
+    transition:
+      opacity 0.2s ease,
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .probe.is-label .probe-tag {
+    opacity: 1;
+    transform: none;
+  }
+
+  .probe.is-label .probe-frame {
+    width: 10px;
+    height: 10px;
+  }
+
+  .probe-label {
+    justify-self: start;
+    padding: 3px 7px;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-paper);
+    background: var(--color-oxide);
+  }
+
+  .probe-img {
+    display: none;
+    /* Lepas dari max-width:100% bawaan Tailwind — pembungkusnya tidak punya lebar. */
+    max-width: none;
+    width: 260px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--color-rule);
+    background: var(--color-panel);
+    box-shadow: 0 12px 32px -16px rgb(0 0 0 / 0.35);
+  }
+
+  .probe.is-image .probe-img {
+    display: block;
+  }
+
+  /* Sampul kecil di indeks karya: hanya untuk layar sentuh, di desktop kursor yang membawanya. */
+  @media (hover: none) {
+    .thumb-touch {
+      display: block !important;
+    }
+  }
+
   /* Tanpa JS, konten harus tetap terlihat. */
   .no-js .reveal,
   .no-js .stagger > * {
@@ -287,11 +532,63 @@
     transform: none;
   }
 
-  .no-js .scan {
+  .no-js .scan img {
     clip-path: none;
   }
 
   .no-js .crosshair {
     display: none;
+  }
+
+  .no-js .accent {
+    background-size: 100% 0.06em;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Transisi antarhalaman (View Transitions lintas dokumen, tanpa JS).
+ * Halaman bergeser tipis dan memudar; sampul dan judul proyek yang
+ * punya `view-transition-name` sama berpindah tempat antarhalaman.
+ * Browser yang belum mendukung cukup berpindah halaman seperti biasa.
+ * ------------------------------------------------------------------ */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vt-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  .signal-pulse,
+  .signal-node {
+    animation: none !important;
   }
 }

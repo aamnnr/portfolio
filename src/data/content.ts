@@ -10,12 +10,64 @@ export const meta: Record<Lang, { title: string; description: string }> = {
   en: {
     title: 'Nur Amin — System Engineer: Web, Mobile & IoT',
     description:
-      'System engineer in Klaten, Central Java, building web apps (Laravel, Next.js), Flutter mobile apps and ESP32 IoT systems end to end. Portfolio and services.',
+      'System engineer in Klaten, Central Java, building web apps (Laravel, Next.js), mobile apps (Flutter, Kotlin) and ESP32 IoT systems end to end. Portfolio and services.',
   },
   id: {
     title: 'Nur Amin — System Engineer: Web, Mobile & IoT',
     description:
       'Jasa pembuatan aplikasi web, aplikasi mobile, dan sistem IoT di Klaten, Jawa Tengah: Laravel, Next.js, Flutter, ESP32. Lihat portofolio, layanan, dan kontak.',
+  },
+};
+
+/** Judul & deskripsi meta untuk halaman Karya, Layanan, dan Profil. */
+export const pageMeta: Record<'projects' | 'services' | 'about' | 'contact', Record<Lang, { title: string; description: string }>> = {
+  projects: {
+    en: {
+      title: 'Work — Nur Amin',
+      description:
+        'Every system Nur Amin has shipped: Laravel and Next.js web apps, Flutter and Kotlin apps, and ESP32 IoT devices — each with its problem, build and spec sheet.',
+    },
+    id: {
+      title: 'Karya — Nur Amin',
+      description:
+        'Semua sistem yang pernah diselesaikan Nur Amin: aplikasi web Laravel dan Next.js, aplikasi Flutter dan Kotlin, serta perangkat IoT ESP32 — lengkap dengan lembar spesifikasinya.',
+    },
+  },
+  services: {
+    en: {
+      title: 'Services — Nur Amin',
+      description:
+        'IoT systems, web applications and mobile apps (Flutter or Kotlin), written as order sheets: scope, deliverables, timeline, limits, and the projects that prove each one.',
+    },
+    id: {
+      title: 'Layanan — Nur Amin',
+      description:
+        'Jasa sistem IoT, aplikasi web, dan aplikasi mobile (Flutter atau Kotlin), ditulis sebagai lembar pesanan: lingkup, hasil serah-terima, waktu, batas, dan proyek yang membuktikannya.',
+    },
+  },
+  contact: {
+    en: {
+      title: 'Contact — Nur Amin',
+      description:
+        'Hire Nur Amin or commission an IoT system, web app or mobile app. Email, phone and WhatsApp, plus what to include so you get a written scope back fast.',
+    },
+    id: {
+      title: 'Kontak — Nur Amin',
+      description:
+        'Rekrut Nur Amin atau pesan sistem IoT, aplikasi web, atau aplikasi mobile. Email, telepon, dan WhatsApp, serta hal yang perlu disertakan agar lingkupnya cepat dibalas.',
+    },
+  },
+  about: {
+    en: {
+      title: 'About — Nur Amin',
+      description:
+        'Computer Engineering graduate from Klaten, now a Web Developer at Kembar Futa Group. Background, capabilities by system layer, experience and certifications.',
+    },
+    id: {
+      title: 'Profil — Nur Amin',
+      description:
+        'Sarjana Teknik Komputer dari Klaten, kini Web Developer di Kembar Futa Group. Latar belakang, kemampuan per lapisan sistem, pengalaman, dan sertifikasi.',
+    },
   },
 };
 
@@ -26,15 +78,17 @@ export const hero: {
   status: T; statement: T; sub: T; ctaWork: T; ctaContact: T; ctaServices: T; figure: T;
 } = {
   status: { en: 'Open to work · taking projects', id: 'Terbuka untuk peluang · menerima proyek' },
+  // Bagian di dalam [kurung siku] menjadi aksen (lihat components/Accent.astro).
   statement: {
-    en: 'I build whole systems rather than single layers — web, mobile, and the devices that feed them.',
-    id: 'Saya membangun sistem yang utuh, bukan satu lapisannya saja — web, mobile, dan perangkat yang memasok datanya.',
+    en: 'From the sensor to the screen, built as [one system].',
+    id: 'Dari sensor sampai layar, dibangun sebagai [satu sistem].',
   },
+  // {n} diganti jumlah proyek saat build, supaya angkanya tidak pernah basi.
   sub: {
-    en: 'Fourteen systems shipped end to end — web applications, Flutter and Kotlin apps, IoT devices, and a couple of machine-learning models. Computer Engineering graduate, now a Web Developer at Kembar Futa Group, taking on client projects of my own. Firmware, protocol, database, interface: I have written every layer at least once.',
-    id: 'Enam belas sistem selesai dari hulu ke hilir — aplikasi web, aplikasi Flutter dan Kotlin, perangkat IoT, dan beberapa model pembelajaran mesin. Sarjana Teknik Komputer, kini Web Developer di Kembar Futa Group, sekaligus menerima proyek klien sendiri. Firmware, protokol, basis data, antarmuka: setiap lapisan pernah saya tulis sendiri.',
+    en: 'I’m Nur Amin, a system engineer in Klaten. I build web apps, Flutter and Kotlin apps, and the ESP32 devices that feed them — {n} systems so far, and I have written every layer at least once.',
+    id: 'Saya Nur Amin, system engineer di Klaten. Saya membangun aplikasi web, aplikasi Flutter dan Kotlin, serta perangkat ESP32 yang memasok datanya — sejauh ini {n} sistem, dan setiap lapisannya pernah saya tulis sendiri.',
   },
-  ctaWork: { en: 'Read the projects', id: 'Lihat proyeknya' },
+  ctaWork: { en: 'See the work', id: 'Lihat karyanya' },
   ctaServices: { en: 'Have something built', id: 'Bangunkan sesuatu untuk Anda' },
   ctaContact: { en: 'Get in touch', id: 'Hubungi saya' },
   figure: {
@@ -50,29 +104,33 @@ export const layers: { node: T; note: T }[] = [
   { node: { en: 'Logic', id: 'Logika' }, note: { en: 'ESP32 firmware, KNN model, business rules', id: 'firmware ESP32, model KNN, aturan bisnis' } },
   { node: { en: 'Transport', id: 'Transport' }, note: { en: 'MQTT, REST API', id: 'MQTT, REST API' } },
   { node: { en: 'Store', id: 'Penyimpanan' }, note: { en: 'MySQL, MongoDB, Supabase', id: 'MySQL, MongoDB, Supabase' } },
-  { node: { en: 'Interface', id: 'Antarmuka' }, note: { en: 'web dashboard, Flutter app', id: 'dasbor web, aplikasi Flutter' } },
+  { node: { en: 'Interface', id: 'Antarmuka' }, note: { en: 'web dashboard, mobile app', id: 'dasbor web, aplikasi mobile' } },
 ];
 
 /* ------------------------------------------------------------------ *
  * 02 — ABOUT
  * ------------------------------------------------------------------ */
-export const about: { body: TL; facts: { k: T; v: T }[] } = {
+export const about: { short: T; body: TL; facts: { k: T; v: T }[] } = {
+  // Versi beranda: dua kalimat. Versi lengkap (body) tinggal di halaman Profil.
+  short: {
+    en: 'I describe myself by the whole system rather than by one stack. A record, a request or a reading is only useful once it reaches someone who can act on it — and I like being the one responsible for that whole trip.',
+    id: 'Saya memperkenalkan diri lewat sistemnya yang utuh, bukan lewat satu tumpukan teknologi. Catatan, permintaan, atau bacaan baru berguna ketika sampai ke orang yang bisa menindaklanjutinya — dan saya suka menjadi orang yang bertanggung jawab atas seluruh perjalanan itu.',
+  },
   body: {
     en: [
-      'I graduated in Computer Engineering from Universitas Teknologi Yogyakarta with a 3.74 GPA, concentrating on the Internet of Things. Most of what I know came from finishing things: soldering a board at a workbench, then going home to debug the Flask service that refused to accept its payload.',
-      'That is why I describe myself by the seam rather than by one stack. A reading, a record or a prediction is only useful once it survives the trip to a database and arrives somewhere a person can act on it — whether it started at a sensor, a form, or a model. I am comfortable being the one responsible for that entire trip.',
-      'For a year and a half I did that in R&D at PT Global Tani Solution — firmware, soldering iron, Flutter dashboards, and the documentation for all of it. Since July 2026 I have been a Web Developer at Kembar Futa Group, taking the same habits into work that is entirely web. What I want to get right next is the part that has to keep running when nobody is watching: backend architecture and system design.',
+      'I graduated in Computer Engineering from Universitas Teknologi Yogyakarta with a 3.74 GPA. Most of what I know came from finishing things: taking a system from an empty repository to something people use, and fixing whatever broke on the way — a slow query, an API that refused its payload, a layout that fell apart on a cheap phone.',
+      'That is why I describe myself by the whole system rather than by one stack. Data is only useful once it survives the trip to a database and arrives somewhere a person can act on it — whether it started in a form, an app or a device. I am comfortable being the one responsible for that entire trip.',
+      'From November 2025 to May 2026 I did that in R&D at PT Global Tani Solution: the company site, Flutter apps, the firmware behind them, and the documentation for all of it. Since July 2026 I have been a Web Developer at Kembar Futa Group, building company sites from the database to the page. What I want to get right next is the part that has to keep running when nobody is watching: backend architecture and system design.',
     ],
     id: [
-      'Saya lulus dari Teknik Komputer Universitas Teknologi Yogyakarta dengan IPK 3.74, konsentrasi Internet of Things. Sebagian besar yang saya kuasai datang dari menuntaskan sesuatu: menyolder papan rangkaian di meja kerja, lalu pulang untuk memperbaiki layanan Flask yang menolak menerima datanya.',
-      'Karena itu saya memperkenalkan diri lewat titik temunya, bukan lewat satu tumpukan teknologi. Sebuah bacaan, catatan, atau prediksi baru berguna ketika ia selamat sampai basis data dan tiba di tempat yang bisa ditindaklanjuti manusia — entah bermula dari sensor, formulir, atau sebuah model. Saya nyaman menjadi orang yang bertanggung jawab atas seluruh perjalanan itu.',
-      'Selama satu setengah tahun saya melakukannya di R&D PT Global Tani Solution — firmware, solder, dasbor Flutter, dan dokumentasi untuk semuanya. Sejak Juli 2026 saya menjadi Web Developer di Kembar Futa Group, membawa kebiasaan yang sama ke pekerjaan yang sepenuhnya web. Yang ingin saya kuasai berikutnya adalah bagian yang harus tetap hidup saat tidak ada yang mengawasi: arsitektur backend dan desain sistem.',
+      'Saya lulus dari Teknik Komputer Universitas Teknologi Yogyakarta dengan IPK 3,74. Sebagian besar yang saya kuasai datang dari menuntaskan sesuatu: membawa sebuah sistem dari repositori kosong sampai dipakai orang, dan membereskan apa pun yang rusak di tengah jalan — query yang lambat, API yang menolak datanya, tata letak yang berantakan di ponsel murah.',
+      'Karena itu saya memperkenalkan diri lewat sistemnya yang utuh, bukan lewat satu tumpukan teknologi. Data baru berguna ketika ia selamat sampai basis data dan tiba di tempat yang bisa ditindaklanjuti manusia — entah bermula dari formulir, aplikasi, atau perangkat. Saya nyaman menjadi orang yang bertanggung jawab atas seluruh perjalanan itu.',
+      'Dari November 2025 sampai Mei 2026 saya melakukannya di R&D PT Global Tani Solution: situs perusahaan, aplikasi Flutter, firmware di belakangnya, dan dokumentasi untuk semuanya. Sejak Juli 2026 saya menjadi Web Developer di Kembar Futa Group, membangun situs perusahaan dari basis data sampai halamannya. Yang ingin saya kuasai berikutnya adalah bagian yang harus tetap hidup saat tidak ada yang mengawasi: arsitektur backend dan desain sistem.',
     ],
   },
   facts: [
     { k: { en: 'Degree', id: 'Pendidikan' }, v: { en: 'B.Eng. Computer Engineering, UTY', id: 'S1 Teknik Komputer, UTY' } },
     { k: { en: 'GPA', id: 'IPK' }, v: { en: '3.74 / 4.00', id: '3,74 / 4,00' } },
-    { k: { en: 'Concentration', id: 'Konsentrasi' }, v: { en: 'Internet of Things', id: 'Internet of Things' } },
     { k: { en: 'Based in', id: 'Domisili' }, v: { en: 'Klaten, Central Java', id: 'Klaten, Jawa Tengah' } },
     { k: { en: 'Languages', id: 'Bahasa' }, v: { en: 'Indonesian (native), English (TOEFL 480)', id: 'Indonesia (ibu), Inggris (TOEFL 480)' } },
   ],
@@ -83,63 +141,64 @@ export const about: { body: TL; facts: { k: T; v: T }[] } = {
  * Level ditulis sebagai kata, bukan persentase — persentase kemampuan
  * tidak punya satuan yang jujur.
  * ------------------------------------------------------------------ */
-export type Level = 'core' | 'working' | 'learning';
+export const capabilitiesNote: T = {
+  en: 'Grouped by the layer of a system each one lives in. The number is how many projects on this site use it — counted from their stacks, not estimated.',
+  id: 'Dikelompokkan menurut lapisan sistem tempat masing-masing bekerja. Angkanya adalah jumlah proyek di situs ini yang memakainya — dihitung dari stack-nya, bukan perkiraan.',
+}
 
-export const levelLabel: Record<Level, T> = {
-  core: { en: 'Core', id: 'Inti' },
-  working: { en: 'Working', id: 'Terpakai' },
-  learning: { en: 'Learning', id: 'Dipelajari' },
-};
-
-export const levelNote: T = {
-  en: 'Core — I have shipped with it and can debug it alone. Working — productive with documentation at hand. Learning — used in practice, not yet unsupervised.',
-  id: 'Inti — pernah dipakai sampai rilis dan bisa saya perbaiki sendiri. Terpakai — produktif dengan dokumentasi di tangan. Dipelajari — sudah dipraktikkan, belum tanpa pendampingan.',
-};
-
-export const capabilities: { group: T; items: { name: string; level: Level }[] }[] = [
-{
-    group: { en: 'Services & Data', id: 'Layanan & Data' },
+/**
+ * `match` = nama di `stack` proyek yang dihitung sebagai pemakaian teknologi ini.
+ * Kosongkan bila tidak ada proyek di situs yang memakainya; angkanya lalu disembunyikan.
+ */
+export const capabilities: { layer: T; items: { name: string; core?: boolean; match: string[] }[] }[] = [
+  {
+    layer: { en: 'Interface — web & mobile', id: 'Antarmuka — web & mobile' },
     items: [
-      { name: 'PHP / Laravel', level: 'working' },
-      { name: 'Python / Flask', level: 'working' },
-      { name: 'MySQL', level: 'working' },
-      { name: 'MongoDB', level: 'working' },
-      { name: 'PostgreSQL / Supabase', level: 'working' },
-      { name: 'Git & Github', level: 'working' },
-      { name: 'Node.js', level: 'working' },
-      { name: 'Postman', level: 'working' },
-
-    ],
+      { name: 'Flutter', match: ['Flutter'] },
+      { name: 'Kotlin / Jetpack Compose', match: ['Kotlin', 'Jetpack Compose'] },
+      { name: 'React / Next.js', match: ['Next.js'] },
+      { name: 'Vue / Nuxt', match: ['Vue', 'Nuxt 3', 'Nuxt 4'] },
+      { name: 'TypeScript', match: ['TypeScript'] },
+      { name: 'JavaScript', match: ['JavaScript', 'Alpine.js'] },
+      { name: 'Tailwind CSS', match: ['Tailwind CSS'] },
+      { name: 'HTML / CSS', match: [] },
+      { name: 'WordPress', match: [] },
+    ]
   },
-{
-    group: { en: 'Interfaces', id: 'Antarmuka' },
+  {
+    layer: { en: 'Logic — services & models', id: 'Logika — layanan & model' },
     items: [
-      { name: 'HTML / CSS', level: 'working' },
-      { name: 'JavaScript', level: 'working' },
-      { name: 'TypeScript', level: 'working' },
-      { name: 'Tailwind CSS', level: 'working' },
-      { name: 'Flutter', level: 'working' },
-      { name: 'Kotlin / Jetpack Compose', level: 'working' },
-      { name: 'React / Next.js', level: 'working' },
-      { name: 'Vue / Nuxt', level: 'working' },
-      { name: 'Wordpress', level: 'working'},
-    ],
+      { name: 'PHP / Laravel', match: ['Laravel', 'Laravel 12', 'PHP', 'PHP 8.2'] },
+      { name: 'Python / Flask', match: ['Python', 'Flask'] },
+      { name: 'OpenCV / scikit-learn', match: ['OpenCV', 'scikit-learn', 'dlib'] },
+      { name: 'Node.js', match: [] },
+      { name: 'RapidMiner', match: [] },
+    ]
   },
-{
-    group: { en: 'Devices & Signals', id: 'Perangkat & Sinyal' },
+  {
+    layer: { en: 'Data & storage', id: 'Data & penyimpanan' },
     items: [
-      { name: 'ESP32 / Arduino', level: 'core' },
-      { name: 'MQTT & IoT protocols', level: 'core' },
-      { name: 'Sensors & wiring', level: 'core' },
-      { name: 'C++', level: 'working' },
-    ],
+      { name: 'MySQL', match: ['MySQL'] },
+      { name: 'PostgreSQL / Supabase', match: ['PostgreSQL', 'Supabase'] },
+      { name: 'MongoDB', match: [] },
+    ]
   },
-{
-    group: { en: 'Others', id: 'Lainnya' },
+  {
+    layer: { en: 'Devices & firmware', id: 'Perangkat & firmware' },
     items: [
-      { name: 'RapidMiner', level: 'working' },
-      { name: 'Figma', level: 'working' },
-      { name: 'CorelDRAW', level: 'working' },
+      { name: 'ESP32 / Arduino', match: ['ESP32', 'ESP8266', 'ESP32-CAM', 'Arduino C++'] },
+      { name: 'MQTT', match: ['MQTT', 'Firebase RTDB'] },
+      { name: 'Sensors & wiring', match: ['HC-SR04', 'MFRC522', 'Buzzer'] },
+      { name: 'C++', match: ['C++', 'Arduino C++'] },
+    ]
+  },
+  {
+    layer: { en: 'Tools', id: 'Perkakas' },
+    items: [
+      { name: 'Git & GitHub', match: [] },
+      { name: 'Postman', match: [] },
+      { name: 'Figma', match: [] },
+      { name: 'CorelDRAW', match: [] },
     ],
   },
 ];
@@ -148,25 +207,33 @@ export const capabilities: { group: T; items: { name: string; level: Level }[] }
  * 05 — EXPERIENCE
  * ------------------------------------------------------------------ */
 export const experience: {
-  /** `work` = pekerjaan, `organization` = organisasi kampus/kemahasiswaan. */
-  kind: 'work' | 'organization'; role: T; org: string; period: T; current?: boolean; points: TL;
+  /** `work` = pekerjaan, `internship` = kerja praktik, `organization` = organisasi kampus. */
+  kind: 'work' | 'internship' | 'organization'; role: T; org: string; period: T; current?: boolean; points: TL;
+  /** Akhir periode sebagai YYYYMM (masih berjalan = 999999) — urutan garis waktu di Profil. */
+  end: number;
+  /** Slug proyek yang dikerjakan dalam peran ini. */
+  projects?: string[];
 }[] = [
   {
     kind: 'work',
     role: { en: 'Web Developer', id: 'Web Developer' },
     org: 'Kembar Futa Group',
     period: { en: 'Jul 2026 — present', id: 'Jul 2026 — sekarang' },
+    end: 999999,
+    projects: ['kembar-futagroup-site', 'jasa-cor-logam-site'],
     current: true,
     points: {
       en: [
-        'Build and maintain the company’s web applications.',
-        'Carry features from requirement through to deployment.',
-        'Apply the backend and interface work from the IoT projects to a purely web setting.',
+        'Build and maintain the group’s websites, from the database to the published page.',
+        'Laravel APIs with Filament admin panels, rendered server-side in Nuxt, so staff edit every word without a developer.',
+        'Integrate with the systems the group already runs, such as Odoo for vacancies and applications.',
+        'Carry features from requirement through testing to deployment.',
       ],
       id: [
-        'Membangun dan merawat aplikasi web perusahaan.',
-        'Membawa fitur dari kebutuhan sampai penerapan.',
-        'Menerapkan pengalaman backend dan antarmuka dari proyek IoT ke konteks web sepenuhnya.',
+        'Membangun dan merawat situs web grup, dari basis data sampai halaman yang terbit.',
+        'API Laravel dengan panel admin Filament, dirender di server oleh Nuxt, sehingga staf bisa menyunting setiap kata tanpa developer.',
+        'Mengintegrasikan dengan sistem yang sudah dipakai grup, seperti Odoo untuk lowongan dan lamaran.',
+        'Membawa fitur dari kebutuhan, pengujian, sampai penerapan.',
       ],
     },
   },
@@ -174,7 +241,9 @@ export const experience: {
     kind: 'work',
     role: { en: 'Research & Development', id: 'Research & Development' },
     org: 'PT Global Tani Solution',
-    period: { en: 'Nov 2024 — May 2026', id: 'Nov 2025 — Mei 2026' },
+    period: { en: 'Nov 2025 — May 2026', id: 'Nov 2025 — Mei 2026' },
+    end: 202605,
+    projects: ['tani-solution-web', 'ferticore-presisi', 'pestzone-spray'],
     points: {
       en: [
         'Wrote and tested the firmware behind the company’s IoT devices.',
@@ -193,10 +262,29 @@ export const experience: {
     },
   },
   {
+    kind: 'internship',
+    role: { en: 'Internship — Attendance System', id: 'Kerja Praktik — Sistem Presensi' },
+    org: 'SMK Negeri 1 Trucuk',
+    period: { en: 'Oct — Dec 2024', id: 'Okt — Des 2024' },
+    end: 202412,
+    projects: ['rfid-esp32cam-attendance'],
+    points: {
+      en: [
+        'Built the school’s RFID + ESP32-CAM attendance terminal, from wiring to both firmwares.',
+        'Built the web dashboard behind it: attendance records, student data, class data and the lesson timetable.',
+      ],
+      id: [
+        'Membangun terminal presensi RFID + ESP32-CAM untuk sekolah, dari perakitan sampai kedua firmware-nya.',
+        'Membangun dasbor web di belakangnya: rekap presensi, data siswa, data kelas, dan jadwal pelajaran.',
+      ],
+    },
+  },
+  {
     kind: 'organization',
     role: { en: 'Media & Public Relations Staff', id: 'Staf Media dan Humas' },
     org: 'PPK ORMAWA DIKTI — UKM Olahraga UTY',
     period: { en: '2024', id: '2024' },
+    end: 202412,
     points: {
       en: [
         'Ran the programme’s social media during the grant period.',
@@ -215,6 +303,7 @@ export const experience: {
     role: { en: 'Administration & Public Relations Staff', id: 'Staf Administrasi dan Humas' },
     org: 'UKM Olahraga, Universitas Teknologi Yogyakarta',
     period: { en: '2021 — 2024', id: '2021 — 2024' },
+    end: 202411,
     points: {
       en: [
         'Planned and published social media content for the organisation.',
@@ -238,9 +327,21 @@ export const education = {
   institution: 'Universitas Teknologi Yogyakarta',
   period: { en: 'Graduated 2025 · GPA 3.74', id: 'Lulus 2025 · IPK 3,74' } as T,
   note: {
-    en: 'Concentration in Internet of Things, with coursework carried into the flood-warning and attendance systems above.',
-    id: 'Konsentrasi Internet of Things, dengan materi kuliah yang dibawa langsung ke sistem peringatan banjir dan presensi di atas.',
+    en: 'Concentration in Internet of Things. The coursework went straight into the flood-warning and attendance systems built during the degree.',
+    id: 'Konsentrasi Internet of Things. Materi kuliahnya langsung dibawa ke sistem peringatan banjir dan presensi yang dibangun selama kuliah.',
   } as T,
+  /** Urutan di garis waktu Profil (YYYYMM; bulan kelulusan tidak dicatat, cukup untuk mengurutkan). */
+  end: 202506,
+  projects: ['flood-early-warning', 'face-attendance-knn', 'geo-attendance'],
+};
+
+/** Proyek di luar peran mana pun — eksplorasi sendiri dan pekerjaan klien/freelance. Diisi otomatis. */
+export const independent: { role: T; note: T } = {
+  role: { en: 'Own explorations & client work', id: 'Eksplorasi sendiri & proyek klien' },
+  note: {
+    en: 'Built outside any role: systems I wanted to exist, and freelance projects for clients.',
+    id: 'Dibangun di luar peran mana pun: sistem yang ingin saya wujudkan sendiri, dan proyek freelance untuk klien.',
+  },
 };
 
 export const certifications: { title: T; issuer: string }[] = [
@@ -299,6 +400,67 @@ export const contact: {
   },
 };
 
+/* ------------------------------------------------------------------ *
+ * PROFIL — prinsip kerja, angka, garis waktu
+ * Prinsip diturunkan dari hal yang memang ada di proyek & layanan:
+ * kontrak tertulis, antrean offline, dokumentasi serah-terima.
+ * ------------------------------------------------------------------ */
+export const principles: { title: T; body: T }[] = [
+  {
+    title: { en: 'One owner for the whole trip', id: 'Satu penanggung jawab untuk seluruh perjalanan' },
+    body: {
+      en: 'From the database to the screen, one person answers for the data arriving intact. No gap between back end and front end to argue about.',
+      id: 'Dari basis data sampai layar, satu orang menjawab untuk data yang tiba utuh. Tidak ada celah antara back end dan front end yang perlu diperdebatkan.',
+    },
+  },
+  {
+    title: { en: 'Agree the contract first', id: 'Sepakati kontraknya dulu' },
+    body: {
+      en: 'Data model, roles and API endpoints are written down before either side is built, so the back end and the screens meet in the middle.',
+      id: 'Model data, peran, dan endpoint API ditulis sebelum salah satu sisi dibangun, sehingga back end dan layarnya bertemu di tengah.',
+    },
+  },
+  {
+    title: { en: 'Built for bad conditions', id: 'Dibangun untuk kondisi buruk' },
+    body: {
+      en: 'Weak signal, a cheap phone, an app closed mid-sync: offline queues, retries and clear error states are part of the scope, not an afterthought.',
+      id: 'Sinyal lemah, ponsel murah, aplikasi tertutup saat sinkron: antrean offline, percobaan ulang, dan pesan galat yang jelas masuk lingkup kerja, bukan tambahan belakangan.',
+    },
+  },
+  {
+    title: { en: 'Leave it documented', id: 'Tinggalkan dokumentasinya' },
+    body: {
+      en: 'A README that actually runs, the API contract, and a short guide for whoever administers it — so the next person, or you, does not start from zero.',
+      id: 'README yang benar-benar bisa dijalankan, kontrak API, dan panduan singkat untuk pengelolanya — supaya orang berikutnya, atau Anda, tidak mulai dari nol.',
+    },
+  },
+];
+
+export const aboutUi: Record<string, T> = {
+  principles: { en: 'How I work', id: 'Cara saya bekerja' },
+  journey: { en: 'Journey', id: 'Perjalanan' },
+  journeyNote: {
+    en: 'Where I worked and studied, and the systems built in each place. Each project code opens its sheet.',
+    id: 'Tempat saya bekerja dan belajar, beserta sistem yang dibangun di masing-masing. Setiap kode proyek membuka lembarnya.',
+  },
+  nameplate: { en: 'Nameplate', id: 'Pelat nama' },
+  now: { en: 'Now', id: 'Sekarang' },
+  status: { en: 'Available', id: 'Tersedia' },
+  kindWork: { en: 'Work', id: 'Kerja' },
+  kindOrg: { en: 'Organisation', id: 'Organisasi' },
+  kindIntern: { en: 'Internship', id: 'Kerja praktik' },
+  kindOwn: { en: 'Independent', id: 'Mandiri' },
+  nowYear: { en: 'Now', id: 'Kini' },
+  built: { en: 'Built here', id: 'Dibangun di sini' },
+  kindStudy: { en: 'Study', id: 'Studi' },
+  kindShipped: { en: 'Shipped', id: 'Selesai' },
+  statSystems: { en: 'Systems shipped', id: 'Sistem selesai' },
+  statLive: { en: 'Live on the web', id: 'Live di web' },
+  statLayers: { en: 'System layers covered', id: 'Lapisan sistem dikuasai' },
+  statOpen: { en: 'Open-source repositories', id: 'Repositori terbuka' },
+  closing: { en: 'What I hold on to', id: 'Yang saya pegang' },
+};
+
 export const quote: T = {
   en: '“Do’akan usahamu, usahakan do’amu.” — Pray over your effort; put effort into your prayer.',
   id: '“Do’akan usahamu, usahakan do’amu.”',
@@ -307,21 +469,65 @@ export const quote: T = {
 /* ------------------------------------------------------------------ *
  * NAV
  * ------------------------------------------------------------------ */
-export const nav: { id: string; num: string; label: T }[] = [
-  { id: 'about', num: '01', label: { en: 'About', id: 'Profil' } },
-  { id: 'services', num: '02', label: { en: 'Services', id: 'Layanan' } },
-  { id: 'capabilities', num: '03', label: { en: 'Capabilities', id: 'Kemampuan' } },
-  { id: 'projects', num: '04', label: { en: 'Projects', id: 'Proyek' } },
-  { id: 'experience', num: '05', label: { en: 'Experience', id: 'Pengalaman' } },
-  { id: 'credentials', num: '06', label: { en: 'Credentials', id: 'Kredensial' } },
-  { id: 'contact', num: '07', label: { en: 'Contact', id: 'Kontak' } },
+/** Menu utama: empat halaman, masing-masing dengan pasangan EN/ID. */
+export const nav: { key: 'projects' | 'services' | 'about' | 'contact'; num: string; label: T }[] = [
+  { key: 'projects', num: '01', label: { en: 'Work', id: 'Karya' } },
+  { key: 'services', num: '02', label: { en: 'Services', id: 'Layanan' } },
+  { key: 'about', num: '03', label: { en: 'About', id: 'Profil' } },
+  { key: 'contact', num: '04', label: { en: 'Contact', id: 'Kontak' } },
 ];
+
+/** Proyek yang tampil di "Karya terpilih" beranda, sesuai urutan ini. Sisanya di arsip. */
+export const featured: string[] = [
+  'kembar-futagroup-site',
+  'generus',
+  'ferticore-presisi',
+  'duitku-finance',
+  'rfid-esp32cam-attendance',
+];
+
+/** Kepala halaman Karya, Layanan, dan Profil. */
+export const pageIntro: Record<'projects' | 'services' | 'about' | 'contact', { title: T; lead: T; body: T }> = {
+  projects: {
+    title: { en: 'Work', id: 'Karya' },
+    lead: { en: 'Every system, [one sheet each].', id: 'Setiap sistem, [satu lembar].' },
+    body: {
+      en: 'All {n} projects on one index. Each opens to the problem it solved, how it was built, and the spec sheet behind it.',
+      id: 'Seluruh {n} proyek dalam satu indeks. Masing-masing terbuka ke persoalan yang diselesaikan, cara membangunnya, dan lembar spesifikasinya.',
+    },
+  },
+  services: {
+    title: { en: 'Services', id: 'Layanan' },
+    lead: { en: 'Work I take on, [written as order sheets].', id: 'Pekerjaan yang saya terima, [ditulis sebagai lembar pesanan].' },
+    body: {
+      en: 'What is inside the scope, what you receive at the end, where it stops, and where I have done it before.',
+      id: 'Apa yang ada di dalam lingkup, apa yang Anda terima di akhir, di mana batasnya, dan di mana saya pernah mengerjakannya.',
+    },
+  },
+  contact: {
+    title: { en: 'Contact', id: 'Kontak' },
+    lead: { en: 'Tell me what has to [talk to what].', id: 'Ceritakan apa yang harus [terhubung ke apa].' },
+    body: {
+      en: 'Two kinds of message land here: a role, or something you need built. A short description is enough to start — one address, no form to fill in.',
+      id: 'Ada dua jenis pesan yang sampai ke sini: tawaran posisi, atau sesuatu yang perlu Anda bangun. Deskripsi singkat sudah cukup untuk memulai — satu alamat, tanpa formulir.',
+    },
+  },
+  about: {
+    title: { en: 'About', id: 'Profil' },
+    lead: { en: 'Responsible for [the whole trip].', id: 'Bertanggung jawab atas [seluruh perjalanannya].' },
+    body: {
+      en: 'Background, the tools I reach for, where I have worked, and what I studied.',
+      id: 'Latar belakang, alat yang saya pakai, tempat saya bekerja, dan apa yang saya pelajari.',
+    },
+  },
+};
 
 export const sectionTitles: Record<string, T> = {
   about: { en: 'About', id: 'Profil' },
   services: { en: 'Services', id: 'Layanan' },
   capabilities: { en: 'Capabilities', id: 'Kemampuan' },
   projects: { en: 'Selected work', id: 'Karya terpilih' },
+  archive: { en: 'Index', id: 'Indeks' },
   experience: { en: 'Experience', id: 'Pengalaman' },
   experienceWork: { en: 'Work', id: 'Pekerjaan' },
   experienceOrg: { en: 'Organisations', id: 'Organisasi' },
@@ -377,6 +583,32 @@ export const ui: Record<string, T> = {
   proof: { en: 'Proven in', id: 'Terbukti pada' },
   howItWorks: { en: 'How working together goes', id: 'Bagaimana kerja samanya berjalan' },
   startBrief: { en: 'Describe your problem', id: 'Ceritakan persoalan Anda' },
+
+  // Beranda & halaman baru
+  moreAbout: { en: 'More about me', id: 'Selengkapnya tentang saya' },
+  allWork: { en: 'All work', id: 'Semua karya' },
+  allServices: { en: 'All services in detail', id: 'Rincian semua layanan' },
+  selectedNote: { en: '{k} of {n}. The rest are in the index.', id: '{k} dari {n}. Sisanya ada di indeks.' },
+  openSpec: { en: 'Open spec', id: 'Buka spec' },
+  liveSite: { en: 'Live site', id: 'Situs' },
+
+  // Studi kasus
+  problem: { en: 'Problem', id: 'Masalah' },
+  goals: { en: 'Goals', id: 'Tujuan' },
+  challenge: { en: 'Challenge', id: 'Tantangan' },
+  solution: { en: 'Solution', id: 'Solusi' },
+  result: { en: 'Result', id: 'Hasil' },
+  status: { en: 'Status', id: 'Status' },
+  specSheet: { en: 'Spec sheet', id: 'Lembar spesifikasi' },
+  caseStudy: { en: 'Case study', id: 'Studi kasus' },
+  core: { en: 'Core', id: 'Inti' },
+  projectsUsing: { en: 'projects', id: 'proyek' },
+  ctaHeadline: { en: 'Have a system [in mind]?', id: 'Punya sistem [dalam bayangan]?' },
+  ctaBody: {
+    en: 'A short description is enough to start. You get a written scope and a number back.',
+    id: 'Deskripsi singkat sudah cukup untuk memulai. Anda akan menerima lingkup tertulis dan angkanya.',
+  },
+  ctaButton: { en: 'Start a conversation', id: 'Mulai percakapan' },
   forClients: { en: 'For clients', id: 'Untuk klien' },
   forEmployers: { en: 'For employers', id: 'Untuk perusahaan' },
 };

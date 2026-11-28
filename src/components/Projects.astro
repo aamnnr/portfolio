@@ -1,29 +1,40 @@
 ---
+import { getImage, Picture } from 'astro:assets';
 import type { Lang } from '../data/site';
-import { sectionTitles, ui } from '../data/content';
-import { categories, hostOf, projects, projectIndex } from '../data/projects';
+import { ui } from '../data/content';
+import { categories, hostOf, mediaSrc, projects, projectIndex } from '../data/projects';
+import { storyOf } from '../data/stories';
+import { projectImage } from '../data/media';
 import { projectPath } from '../i18n/utils';
-import Section from './Section.astro';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 
-const note = {
-  en: 'Each entry reads as a short spec: what goes in, what happens in the middle, what comes out. Open one for the full sheet.',
-  id: 'Tiap entri dibaca sebagai spesifikasi singkat: apa yang masuk, apa yang terjadi di tengah, apa yang keluar. Buka salah satunya untuk lembar lengkapnya.',
-}[lang];
-
 // Hanya kategori yang benar-benar terpakai yang muncul sebagai tombol saring.
 const used = categories.filter((c) => projects.some((p) => p.categories.includes(c.key)));
 const countOf = (key: string) => projects.filter((p) => p.categories.includes(key as never)).length;
+
+// Pratinjau kecil yang dibawa kursor (desktop) — satu WebP 640px per proyek.
+const previews = await Promise.all(
+  projects.map(async (p) => {
+    const cover = p.media?.[0];
+    if (!cover) return undefined;
+    const img = await getImage({ src: projectImage(mediaSrc(cover.src, lang)), width: 640, format: 'webp', quality: 75 });
+    return img.src;
+  }),
+);
 ---
 
-<Section id="projects" num="04" title={sectionTitles.projects[lang]} note={note}>
-  <!-- Penyaring kategori. Tanpa JS semua entri tetap tampil. -->
-  <div class="reveal" data-filter-root>
-    <div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-rule pb-4">
+<!--
+  Indeks semua proyek: satu baris per sistem. Di desktop, kursor membawa pratinjau
+  sampulnya; di layar sentuh, sampul kecil tampil di dalam baris.
+  Tanpa JS, saringan tidak aktif dan semua entri tetap tampil.
+-->
+<section id="projects" class="scroll-mt-14">
+  <div class="mx-auto max-w-6xl px-gutter py-12 md:py-16" data-filter-root>
+    <div class="reveal flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-rule pb-4">
       <span class="label mr-1">{ui.filterLabel[lang]}</span>
       <div role="group" aria-label={ui.filterLabel[lang]} class="flex flex-wrap gap-x-1 gap-y-1">
         <button
@@ -55,70 +66,66 @@ const countOf = (key: string) => projects.filter((p) => p.categories.includes(ke
       </p>
     </div>
 
-    <ol class="divide-y divide-rule border-b border-rule">
+    <ol class="stagger border-b border-rule">
       {
-        projects.map((project) => (
-          <li
-            class="reveal crop-marks py-8"
-            data-project
-            data-categories={project.categories.join(' ')}
-          >
-            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span class="font-mono text-xs text-oxide">{projectIndex(project.slug)}</span>
-              <span class="label">
-                {project.categories.map((c) => categories.find((x) => x.key === c)!.code).join(' · ')}
-              </span>
-              {project.codename && <span class="label hidden sm:inline">{project.codename}</span>}
-              {project.live && (
-                <span class="border border-oxide px-1.5 font-mono text-[0.625rem] uppercase tracking-wider text-oxide">
-                  {ui.live[lang]}
+        projects.map((project, i) => {
+          const story = storyOf(project.slug);
+          const cover = project.media?.[0];
+          const fields = project.categories.map((c) => categories.find((x) => x.key === c)!.code).join(' · ');
+          return (
+            <li data-project data-categories={project.categories.join(' ')} class="border-t border-rule first:border-t-0">
+              <a
+                href={projectPath(project.slug, lang)}
+                data-cursor={ui.openSpec[lang]}
+                data-cursor-img={previews[i]}
+                class="group grid grid-cols-[3.25rem_1fr] gap-x-4 gap-y-3 py-6 md:grid-cols-[3.75rem_1fr_9rem_3.5rem] md:items-baseline md:gap-x-6"
+              >
+                <span class="font-mono text-xs text-oxide md:pt-1">{projectIndex(project.slug)}</span>
+                <span class="min-w-0">
+                  <span class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span
+                      class="text-[clamp(1.25rem,2.4vw,1.75rem)] leading-tight font-semibold tracking-[-0.02em] text-balance transition-colors group-hover:text-oxide"
+                      style={`view-transition-name: title-${project.slug}`}
+                    >
+                      {project.title[lang]}
+                    </span>
+                    {project.live && (
+                      <span class="border border-oxide px-1.5 font-mono text-[0.625rem] tracking-wider text-oxide uppercase">
+                        {ui.live[lang]}
+                      </span>
+                    )}
+                  </span>
+                  <span class="mt-2 block max-w-2xl text-muted text-pretty">
+                    {story ? story.hook[lang] : project.summary[lang]}
+                  </span>
+                  {project.live && <span class="label mt-2 block normal-case">{hostOf(project.live)}</span>}
                 </span>
-              )}
-              <span class="label ml-auto tabular-nums">{project.year}</span>
-            </div>
-
-            <h3 class="mt-2 text-xl font-semibold tracking-tight text-balance">
-              <a href={projectPath(project.slug, lang)} class="link-underline">
-                {project.title[lang]}
-              </a>
-            </h3>
-
-            <p class="mt-3 max-w-2xl text-muted text-pretty">{project.summary[lang]}</p>
-
-            <dl class="mt-5 grid gap-px border border-rule bg-rule md:grid-cols-3">
-              {project.spec.map((row) => (
-                <div class="bg-panel p-4">
-                  <dt class="label">{row.k[lang]}</dt>
-                  <dd class="mt-1.5 text-sm leading-relaxed">{row.v[lang]}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span class="label">{ui.stack[lang]}</span>
-              <ul class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted">
-                {project.stack.map((tech) => (
-                  <li class="before:mr-3 before:text-faint before:content-['/'] first:before:content-none">{tech}</li>
-                ))}
-              </ul>
-
-              <div class="ml-auto flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs">
-                {project.live && (
-                  <a href={project.live} rel="noopener noreferrer" target="_blank" class="link-underline text-oxide">
-                    {hostOf(project.live)} &nearr;
-                  </a>
+                {/* Sampul kecil untuk layar sentuh; di desktop kursor yang membawanya. */}
+                {cover && (
+                  <span class="thumb-touch col-start-2 block overflow-hidden border border-rule bg-panel md:hidden">
+                    <Picture
+                      src={projectImage(mediaSrc(cover.src, lang))}
+                      formats={['avif', 'webp']}
+                      widths={[480, 800]}
+                      sizes="(min-width: 640px) 560px, calc(100vw - 6rem)"
+                      alt=""
+                      width={cover.width}
+                      height={cover.height}
+                      loading="lazy"
+                      decoding="async"
+                      class="h-auto w-full"
+                    />
+                  </span>
                 )}
-                <a
-                  href={projectPath(project.slug, lang)}
-                  class="link-underline text-oxide"
-                  aria-label={`${ui.readEntry[lang]}: ${project.title[lang]}`}
-                >
-                  {ui.readEntry[lang]} &rarr;
-                </a>
-              </div>
-            </div>
-          </li>
-        ))
+                <span class="label col-start-2 md:col-start-auto">{fields}</span>
+                <span class="label col-start-2 tabular-nums md:col-start-auto md:text-right">
+                  {project.year}
+                  <span class="ml-2 hidden text-ink transition-transform group-hover:translate-x-1 md:inline-block">&rarr;</span>
+                </span>
+              </a>
+            </li>
+          );
+        })
       }
     </ol>
 
@@ -127,4 +134,4 @@ const countOf = (key: string) => projects.filter((p) => p.categories.includes(ke
       {lang === 'en' ? 'No entries in this field yet.' : 'Belum ada entri di bidang ini.'}
     </p>
   </div>
-</Section>
+</section>

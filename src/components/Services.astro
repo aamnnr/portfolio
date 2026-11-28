@@ -3,13 +3,17 @@ import type { Lang } from '../data/site';
 import { sectionTitles, ui } from '../data/content';
 import { services, workflow, servicesNote } from '../data/services';
 import { projectBySlug, projectIndex } from '../data/projects';
-import { projectPath } from '../i18n/utils';
+import { pagePath, projectPath } from '../i18n/utils';
 import Section from './Section.astro';
 
 interface Props {
   lang: Lang;
+  num?: string;
+  /** Di halaman Layanan, kepala halaman sudah menjelaskan; kolom kiri cukup judul pendek. */
+  title?: string;
+  showNote?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, num = '02', title, showNote = true } = Astro.props;
 
 const note = {
   en: 'Work I take on for clients. Each one is written as an order sheet: what is inside the scope, what you receive at the end, and where I have done it before.',
@@ -17,11 +21,11 @@ const note = {
 }[lang];
 ---
 
-<Section id="services" num="02" title={sectionTitles.services[lang]} note={note}>
+<Section id="services" num={num} title={title ?? sectionTitles.services[lang]} note={showNote ? note : undefined}>
   <ol class="space-y-px bg-rule">
     {
       services.map((service) => (
-        <li class="reveal bg-paper">
+        <li class="reveal bg-paper scroll-mt-24" id={service.code.toLowerCase()}>
           <article class="border border-rule">
             <!-- Kepala pesanan -->
             <header class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-rule bg-panel px-5 py-3">
@@ -108,7 +112,7 @@ const note = {
   <div class="reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 border border-rule bg-panel p-5">
     <p class="max-w-xl text-sm leading-relaxed text-muted text-pretty">{servicesNote[lang]}</p>
     <a
-      href="#contact"
+      href={pagePath('contact', lang)}
       class="ml-auto inline-flex items-center gap-2.5 border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:border-oxide hover:bg-oxide"
     >
       {ui.startBrief[lang]}

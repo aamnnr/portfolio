@@ -156,8 +156,8 @@ export const projects: Project[] = [
     media: [
       {
         src: { en: 'projects/kfg/en/01-cover.png', id: 'projects/kfg/id/01-cover.png' }, width: 1600, height: 900,
-        alt: { en: 'Kembar Futa Group title card with a desktop mockup of the home page hero and a phone showing open vacancies.', id: 'Kartu judul Kembar Futa Group dengan mockup desktop hero beranda dan ponsel berisi lowongan terbuka.' },
-        caption: { en: 'Forest, saffron and cream with Plus Jakarta Sans. Mockups redrawn from the site with sample data; the site itself is in Indonesian.', id: 'Forest, saffron, dan cream dengan Plus Jakarta Sans. Mockup digambar ulang dari situs dengan data contoh.' },
+        alt: { en: 'Kembar Futa Group title card with screenshots of the live home page hero on desktop and the open vacancies on a phone.', id: 'Kartu judul Kembar Futa Group dengan tangkapan layar hero beranda di desktop dan daftar lowongan di ponsel, diambil dari situs live.' },
+        caption: { en: 'Forest, saffron and cream with Plus Jakarta Sans. Screenshots taken from the live site, which is in Indonesian.', id: 'Forest, saffron, dan cream dengan Plus Jakarta Sans. Tangkapan layar diambil langsung dari situs live.' },
       },
       {
         src: { en: 'projects/kfg/en/02-headless.png', id: 'projects/kfg/id/02-headless.png' }, width: 1200, height: 1200,
@@ -177,7 +177,7 @@ export const projects: Project[] = [
       {
         src: { en: 'projects/kfg/en/05-mobile.png', id: 'projects/kfg/id/05-mobile.png' }, width: 1200, height: 1200,
         alt: { en: 'Three phone screens: the home hero with business units, the open vacancies list, and the application form.', id: 'Tiga layar ponsel: hero beranda dengan unit bisnis, daftar lowongan terbuka, dan form lamaran.' },
-        caption: { en: 'Home, careers and the application form on a phone.', id: 'Beranda, karir, dan form lamaran di ponsel.' },
+        caption: { en: 'Home, careers and the application form on a phone, captured from the live site.', id: 'Beranda, karir, dan form lamaran di ponsel, diambil dari situs live.' },
       },
     ],
   },
@@ -247,8 +247,8 @@ export const projects: Project[] = [
     media: [
       {
         src: { en: 'projects/jasa-cor-logam/en/01-cover.png', id: 'projects/jasa-cor-logam/id/01-cover.png' }, width: 1600, height: 900,
-        alt: { en: 'Jasa Cor Logam title card with a desktop mockup of the navy-and-orange home page hero and a phone showing the casting process steps.', id: 'Kartu judul Jasa Cor Logam dengan mockup desktop hero beranda bernuansa navy dan oranye, serta ponsel berisi tahapan pengecoran.' },
-        caption: { en: 'Navy and orange with Be Vietnam Pro. Mockups redrawn from the site with sample data; the site itself is in Indonesian.', id: 'Navy dan oranye dengan Be Vietnam Pro. Mockup digambar ulang dari situs dengan data contoh.' },
+        alt: { en: 'Jasa Cor Logam title card with screenshots of the live navy-and-orange home page on desktop and its “why us” section on a phone.', id: 'Kartu judul Jasa Cor Logam dengan tangkapan layar beranda bernuansa navy dan oranye di desktop, serta bagian “mengapa kami” di ponsel, diambil dari situs live.' },
+        caption: { en: 'Navy and orange with Be Vietnam Pro. Screenshots taken from the live site, which is in Indonesian.', id: 'Navy dan oranye dengan Be Vietnam Pro. Tangkapan layar diambil langsung dari situs live.' },
       },
       {
         src: { en: 'projects/jasa-cor-logam/en/02-seo-fallback.png', id: 'projects/jasa-cor-logam/id/02-seo-fallback.png' }, width: 1200, height: 1200,
@@ -1105,8 +1105,8 @@ export const projects: Project[] = [
     media: [
       {
         src: { en: 'projects/tani-solution/en/01-cover.png', id: 'projects/tani-solution/id/01-cover.png' }, width: 1600, height: 900,
-        alt: { en: 'Tani Solution title card with a desktop mockup of the home page and its news slider, and a phone in dark mode.', id: 'Kartu judul Tani Solution dengan mockup desktop beranda beserta slider beritanya, dan ponsel dalam mode gelap.' },
-        caption: { en: 'Green #388E3C with Inter, in light and dark mode. Mockups redrawn from the site; the site itself is in Indonesian.', id: 'Hijau #388E3C dengan Inter, dalam mode terang dan gelap. Mockup digambar ulang dari situs.' },
+        alt: { en: 'Tani Solution title card with screenshots of the live home page and its news slider on desktop, and the same page in dark mode on a phone.', id: 'Kartu judul Tani Solution dengan tangkapan layar beranda beserta slider beritanya di desktop, dan halaman yang sama dalam mode gelap di ponsel, diambil dari situs live.' },
+        caption: { en: 'Green #388E3C with Inter, in light and dark mode. Screenshots taken from the live site, which is in Indonesian.', id: 'Hijau #388E3C dengan Inter, dalam mode terang dan gelap. Tangkapan layar diambil langsung dari situs live.' },
       },
       {
         src: { en: 'projects/tani-solution/en/02-content-flow.png', id: 'projects/tani-solution/id/02-content-flow.png' }, width: 1200, height: 1200,

@@ -220,7 +220,7 @@ export const experience: {
     org: 'Kembar Futa Group',
     period: { en: 'Jul 2026 — present', id: 'Jul 2026 — sekarang' },
     end: 999999,
-    projects: ['kembar-futagroup-site', 'jasa-cor-logam-site'],
+    projects: ['kembar-futagroup-site', 'jasa-cor-logam-site', 'futastone-site'],
     current: true,
     points: {
       en: [

@@ -102,6 +102,46 @@ export const stories: Record<string, Story> = {
   },
 
   /* ---------------------------------------------------------------- */
+  'futastone-site': {
+    hook: {
+      en: 'A buyer finds the right stone for a park, then asks for a quote on WhatsApp.',
+      id: 'Pembeli menemukan batu yang cocok untuk taman, lalu meminta penawaran lewat WhatsApp.',
+    },
+    status: {
+      en: 'Live at futastone.com',
+      id: 'Live di futastone.com',
+    },
+    problem: {
+      en: 'Futastone sells terrazzo, natural stone, precast concrete and clay products to councils, contractors and homeowners. Its website is the catalogue, and it needed a new look that matched the products.',
+      id: 'Futastone menjual teraso, batu alam, beton precast, dan produk tanah liat kepada pemerintah daerah, kontraktor, dan pemilik rumah. Situsnya adalah katalog, dan butuh tampilan baru yang sepadan dengan produknya.',
+    },
+    goals: {
+      en: [
+        'Bring the designer’s new look to every page.',
+        'Keep products, projects and articles editable by marketing.',
+        'Make asking for a quote one tap away.',
+      ],
+      id: [
+        'Menerapkan tampilan baru dari desainer ke seluruh halaman.',
+        'Produk, proyek, dan artikel tetap bisa disunting marketing.',
+        'Meminta penawaran cukup satu ketukan.',
+      ],
+    },
+    challenge: {
+      en: 'The site was already live and in daily use, with marketing publishing new articles and products while the new design was being built.',
+      id: 'Situsnya sudah live dan dipakai setiap hari, dengan marketing terus menerbitkan artikel dan produk baru selama desain baru dibangun.',
+    },
+    solution: {
+      en: 'I built the new design into the existing WordPress and Elementor site, with listings that read from the database and phone layouts of my own, then brought it live together with everything marketing had added in the meantime.',
+      id: 'Saya membangun desain baru di situs WordPress dan Elementor yang sudah ada, dengan daftar yang membaca dari database dan tata letak ponsel rancangan sendiri, lalu menayangkannya bersama semua isi yang sempat ditambahkan marketing.',
+    },
+    result: {
+      en: 'The new design has been live at futastone.com since November 2026, and marketing still updates it without a developer.',
+      id: 'Desain baru tayang di futastone.com sejak November 2026, dan marketing tetap memperbaruinya tanpa developer.',
+    },
+  },
+
+  /* ---------------------------------------------------------------- */
   generus: {
     hook: {
       en: 'Officers scan 300 QR cards at the door with no signal; it all syncs later.',

@@ -275,6 +275,74 @@ export const projects: Project[] = [
 
   /* ---------------------------------------------------------------- */
   {
+    slug: 'futastone-site',
+    codename: 'Futastone Redesign',
+    categories: ['web'],
+    year: '2026',
+    title: { en: 'Futastone Product Site Redesign', id: 'Redesain Situs Produk Futastone' },
+    summary: {
+      en: 'A new design for the product site of Futastone — terrazzo, natural stone, precast concrete and clay — rebuilt in WordPress and Elementor Pro and released onto the live site.',
+      id: 'Desain baru untuk situs produk Futastone — teraso, batu alam, beton precast, dan tanah liat — dibangun ulang di WordPress dan Elementor Pro lalu dirilis ke situs live.',
+    },
+    role: {
+      en: 'Developer — turned the designer’s Figma into the live WordPress site. Visual design by the group’s UI/UX designer.',
+      id: 'Pengembang — mewujudkan desain Figma dari desainer menjadi situs WordPress live. Desain visual oleh desainer UI/UX grup.',
+    },
+    spec: [
+      { k: { en: 'Platform', id: 'Platform' }, v: { en: 'WordPress, Elementor Pro and WooCommerce', id: 'WordPress, Elementor Pro, dan WooCommerce' } },
+      { k: { en: 'Pages', id: 'Halaman' }, v: { en: 'Home, products, categories, product detail, projects, articles, contact', id: 'Beranda, produk, kategori, detail produk, proyek, artikel, kontak' } },
+      { k: { en: 'Leads', id: 'Prospek' }, v: { en: 'Quote requests and questions go straight to WhatsApp', id: 'Permintaan penawaran dan pertanyaan langsung ke WhatsApp' } },
+    ],
+    stack: ['WordPress', 'Elementor Pro', 'WooCommerce', 'PHP', 'ACF', 'Yoast SEO'],
+    live: 'https://futastone.com',
+    privateSource: true,
+    overview: {
+      en: [
+        'Futastone is the stone business of Kembar Futa Group: terrazzo, natural stone, precast concrete and clay products made in Klaten and installed in pedestrian ways and city parks across Indonesia. Its website is both the catalogue and the way buyers ask for a quote.',
+        'The group’s designer delivered a fresh look in Figma; I built it into the existing WordPress site — every page, the product and project listings, and the mobile layouts the design did not include — so that the marketing team can keep updating products, projects and articles themselves. The new design went live in November 2026.',
+      ],
+      id: [
+        'Futastone adalah lini usaha batu dari Kembar Futa Group: teraso, batu alam, beton precast, dan produk tanah liat yang dibuat di Klaten dan terpasang di pedestrian serta taman kota di berbagai daerah. Situsnya menjadi katalog sekaligus tempat pembeli meminta penawaran.',
+        'Desainer grup menyerahkan tampilan baru di Figma; saya membangunnya di situs WordPress yang sudah ada — seluruh halaman, daftar produk dan proyek, serta tata letak ponsel yang tidak ada di desain — supaya tim marketing tetap bisa memperbarui produk, proyek, dan artikel sendiri. Desain baru ini tayang pada November 2026.',
+      ],
+    },
+    features: {
+      en: [
+        'New design across home, products, categories, product detail, projects, articles and contact.',
+        'Product counts, project listings and article cards pulled from the database, so they update themselves.',
+        'Product categories with search, filters and a clear breadcrumb.',
+        'Quote and question buttons that open WhatsApp with the product already named.',
+        'Mobile layouts designed during the build and checked on phones, tablets and desktops.',
+      ],
+      id: [
+        'Desain baru di beranda, produk, kategori, detail produk, proyek, artikel, dan kontak.',
+        'Jumlah produk, daftar proyek, dan kartu artikel diambil dari database, sehingga diperbarui sendiri.',
+        'Kategori produk dengan pencarian, filter, dan breadcrumb yang jelas.',
+        'Tombol penawaran dan pertanyaan yang membuka WhatsApp dengan nama produknya sudah terisi.',
+        'Tata letak ponsel dirancang saat membangun dan dicek di ponsel, tablet, dan desktop.',
+      ],
+    },
+    media: [
+      {
+        src: { en: 'projects/futastone/en/01-cover.png', id: 'projects/futastone/id/01-cover.png' }, width: 1600, height: 900,
+        alt: { en: 'Futastone title card with screenshots of the live home page on desktop and the projects page on a phone.', id: 'Kartu judul Futastone dengan tangkapan layar beranda live di desktop dan halaman proyek di ponsel.' },
+        caption: { en: 'Olive, sand and cream with Cormorant Garamond and Instrument Sans. Screenshots taken from the live site.', id: 'Olive, sand, dan cream dengan Cormorant Garamond dan Instrument Sans. Tangkapan layar diambil langsung dari situs live.' },
+      },
+      {
+        src: { en: 'projects/futastone/en/02-pages.png', id: 'projects/futastone/id/02-pages.png' }, width: 1200, height: 1200,
+        alt: { en: 'Six live pages in browser frames: home, products, the precast category, a product detail, projects and the company profile.', id: 'Enam halaman live dalam bingkai browser: beranda, produk, kategori beton precast, detail produk, proyek, dan profil perusahaan.' },
+        caption: { en: 'The main pages of the new design, captured from the live site.', id: 'Halaman-halaman utama desain baru, diambil dari situs live.' },
+      },
+      {
+        src: { en: 'projects/futastone/en/03-mobile.png', id: 'projects/futastone/id/03-mobile.png' }, width: 1200, height: 1200,
+        alt: { en: 'Three phones showing the live home page, the precast category and a product detail.', id: 'Tiga ponsel menampilkan beranda live, kategori beton precast, dan detail produk.' },
+        caption: { en: 'The same pages on a phone.', id: 'Halaman yang sama di ponsel.' },
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     slug: 'generus',
     codename: 'Generus',
     categories: ['web'],

@@ -155,3 +155,6 @@ if (menuButton && menuPanel) {
     if (event.key === 'Escape') setOpen(false);
   });
 }
+
+// Menjadikan file ini modul: variabelnya tidak berbagi scope global dengan skrip lain.
+export {};

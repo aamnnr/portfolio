@@ -53,3 +53,6 @@ if (root) {
   window.addEventListener('resize', onScroll, { passive: true });
   update();
 }
+
+// Menjadikan file ini modul: variabelnya tidak berbagi scope global dengan skrip lain.
+export {};

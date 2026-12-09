@@ -84,3 +84,6 @@ if (el && tag && fine && !reduce) {
   document.documentElement.addEventListener('pointerleave', () => toggle('is-on', false));
   document.documentElement.addEventListener('pointerenter', () => seen && toggle('is-on', true));
 }
+
+// Menjadikan file ini modul: variabelnya tidak berbagi scope global dengan skrip lain.
+export {};

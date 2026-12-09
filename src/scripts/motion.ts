@@ -155,3 +155,6 @@ if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
   );
   counters.forEach((el) => io.observe(el));
 }
+
+// Menjadikan file ini modul: variabelnya tidak berbagi scope global dengan skrip lain.
+export {};

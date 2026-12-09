@@ -36,7 +36,7 @@ const tagOf = (kind: (typeof experience)[number]['kind'], current?: boolean): Ta
   return { label: aboutUi.kindWork[lang], tone: current ? 'oxide' : 'ink' };
 };
 
-const entries: Entry[] = [
+const unsorted: Entry[] = [
   ...experience.map((job) => ({
     end: job.end,
     tag: tagOf(job.kind, job.current),
@@ -68,7 +68,8 @@ const entries: Entry[] = [
         },
       ]
     : []),
-].sort((a, b) => b.end - a.end);
+];
+const entries = unsorted.sort((a, b) => b.end - a.end);
 
 // Penanda di kolom kiri: "Kini" untuk yang masih berjalan, selain itu tahun akhirnya.
 // Tahun yang sama dengan entri sebelumnya tidak diulang.

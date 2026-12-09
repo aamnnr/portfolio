@@ -144,43 +144,42 @@ export const stories: Record<string, Story> = {
   /* ---------------------------------------------------------------- */
   generus: {
     hook: {
-      en: 'Officers scan 300 QR cards at the door with no signal; it all syncs later.',
-      id: 'Petugas memindai 300 kartu QR di pintu tanpa sinyal; semuanya tersinkron belakangan.',
+      en: 'Three or four officers scan 300 people at the door, and every record still lands once the signal returns.',
+      id: 'Tiga atau empat petugas memindai 300 orang di pintu, dan setiap catatan tetap masuk begitu sinyal kembali.',
     },
     status: {
-      en: 'Live PWA · source on GitHub',
-      id: 'PWA tayang · kode di GitHub',
+      en: 'Live · in daily use',
+      id: 'Tayang · dipakai harian',
     },
     problem: {
-      en: 'Attendance, monthly curriculum targets and Qur’an reading progress lived in notebooks, spreadsheets and group chats. Nobody above group level could see what was happening below them.',
-      id: 'Presensi, target kurikulum bulanan, dan progres bacaan Al-Qur’an tersebar di buku, spreadsheet, dan grup chat. Pengurus di atas tingkat kelompok tidak bisa melihat kondisi di bawahnya.',
+      en: 'Attendance, monthly curriculum targets and Qur’an reading progress lived in notebooks, spreadsheets and group chats. Nobody above group level could see what was happening below them, and the 300-person village gathering had no reliable way to record who came.',
+      id: 'Presensi, target kurikulum bulanan, dan progres bacaan Al-Qur’an tersebar di buku, spreadsheet, dan grup chat. Pengurus di atas tingkat kelompok tidak bisa melihat kondisi di bawahnya, dan pengajian desa dengan 300 peserta tidak punya cara yang andal untuk mencatat siapa yang datang.',
     },
     goals: {
       en: [
-        'One app for admins on phones and the curriculum team on laptops.',
-        'Fast attendance at a 300-person gathering, with or without signal.',
-        'Each account sees only its own unit and the units below it.',
+        'One installable app for admins on phones and the curriculum team on laptops.',
+        'A 300-person gathering scanned by several officers at once, offline, without duplicates.',
+        'Access enforced in the database, so the curriculum team sees aggregates and never an individual row.',
       ],
       id: [
-        'Satu aplikasi untuk admin di HP dan tim kurikulum di laptop.',
-        'Presensi cepat di pengajian 300 orang, ada sinyal atau tidak.',
-        'Setiap akun hanya melihat unitnya sendiri dan unit di bawahnya.',
+        'Satu aplikasi yang bisa dipasang untuk admin di HP dan tim kurikulum di laptop.',
+        'Pengajian 300 peserta dipindai beberapa petugas sekaligus, offline, tanpa duplikasi.',
+        'Hak akses ditegakkan di database, sehingga tim kurikulum melihat angka agregat dan tidak pernah baris data pribadi.',
       ],
     },
     challenge: {
-      en: 'A village gathering means several officers scanning at once in a hall with weak signal. Access also had to hold across 1 district, 10 villages and 60 groups, without trusting the interface to hide what it should.',
-      id: 'Pengajian desa berarti beberapa petugas memindai bersamaan di aula dengan sinyal lemah. Hak akses juga harus berlaku untuk 1 daerah, 10 desa, dan 60 kelompok, tanpa mengandalkan antarmuka untuk menyembunyikan data.',
+      en: 'The hard requirement was the village gathering: no dependable signal, cheap phones, and 300 people arriving at once. Each scan had to confirm locally in under a second, survive a closed tab, and sync idempotently later. Permissions were just as awkward — six roles bound to a unit and everything beneath it.',
+      id: 'Kebutuhan terberatnya adalah pengajian desa: sinyal tidak bisa diandalkan, HP murah, dan 300 orang datang bersamaan. Setiap scan harus terkonfirmasi lokal dalam kurang dari satu detik, bertahan saat tab ditutup, dan tersinkron secara idempoten kemudian. Hak aksesnya sama rumitnya — enam peran yang terikat pada satu unit dan seluruh turunannya.',
     },
     solution: {
-      en: 'I made it a PWA so iPhones and laptops share one codebase. Each scan is confirmed on the device in under a second, queued in IndexedDB, de-duplicated, and synced idempotently when the signal returns. Who sees what lives in Postgres: every unit carries an ltree path, and row-level security applies “this unit and everything under it” to every table.',
-      id: 'Saya menjadikannya PWA agar iPhone dan laptop memakai satu codebase. Setiap scan dikonfirmasi di perangkat dalam kurang dari satu detik, diantrikan di IndexedDB, dibuang duplikasinya, dan disinkronkan secara idempoten saat sinyal kembali. Siapa melihat apa ditegakkan di Postgres: setiap unit punya path ltree, dan row-level security menerapkan “unit ini dan semua turunannya” di setiap tabel.',
+      en: 'I built a Next.js PWA: scanning is handled by the browser’s BarcodeDetector with a zxing WASM fallback, every scan is queued in IndexedDB through Dexie, duplicates are dropped, and the queue syncs with ON CONFLICT DO NOTHING. Each unit carries an ltree path, so “this unit and everything below it” is one indexed condition; Postgres row-level security applies it to every table, and the curriculum team reads aggregates through security-definer functions. The data model, migrations and RLS are covered by 137 tests running on PGlite, with no Docker in the loop.',
+      id: 'Saya membangun PWA Next.js: pemindaian memakai BarcodeDetector bawaan browser dengan cadangan zxing WASM, setiap scan diantrikan di IndexedDB lewat Dexie, duplikasi diabaikan, dan antrean disinkronkan dengan ON CONFLICT DO NOTHING. Setiap unit punya path ltree, sehingga “unit ini dan semua turunannya” cukup satu kondisi ber-indeks; row-level security Postgres menerapkannya di setiap tabel, dan tim kurikulum membaca angka agregat lewat fungsi security-definer. Model data, migrasi, dan RLS ditutup 137 test yang berjalan di PGlite, tanpa Docker.',
     },
     result: {
-      en: 'The app is live at pantau-generus.vercel.app, with 137 tests covering migrations and access rules. Its one weak spot, background sending on iOS, led to the native Android app.',
-      id: 'Aplikasinya tayang di pantau-generus.vercel.app, dengan 137 test yang mencakup migrasi dan aturan akses. Satu kelemahannya, pengiriman di latar pada iOS, menjadi alasan dibuatnya aplikasi Android native.',
+      en: 'The app is live at pantau-generus.vercel.app and used across one district — 10 villages, 60 groups, about 5,000 members. A 300-person gathering is now recorded by three or four officers on their own phones, and the curriculum team finally reads achievement figures without touching individual records.',
+      id: 'Aplikasinya tayang di pantau-generus.vercel.app dan dipakai di satu daerah — 10 desa, 60 kelompok, sekitar 5.000 generus. Pengajian 300 peserta kini tercatat oleh tiga atau empat petugas di HP masing-masing, dan tim kurikulum akhirnya membaca angka capaian tanpa menyentuh data pribadi.',
     },
   },
-
   /* ---------------------------------------------------------------- */
   'generus-mobile': {
     hook: {
@@ -541,45 +540,6 @@ export const stories: Record<string, Story> = {
     },
   },
 
-  /* ---------------------------------------------------------------- */
-  'generus': {
-    hook: {
-      en: 'Three or four officers scan 300 people at the door, and every record still lands once the signal returns.',
-      id: 'Tiga atau empat petugas memindai 300 orang di pintu, dan setiap catatan tetap masuk begitu sinyal kembali.',
-    },
-    status: {
-      en: 'Live · in daily use',
-      id: 'Tayang · dipakai harian',
-    },
-    problem: {
-      en: 'Attendance, monthly curriculum targets and Qur’an reading progress lived in notebooks, spreadsheets and group chats. Nobody above group level could see what was happening below them, and the 300-person village gathering had no reliable way to record who came.',
-      id: 'Presensi, target kurikulum bulanan, dan progres bacaan Al-Qur’an tersebar di buku, spreadsheet, dan grup chat. Pengurus di atas tingkat kelompok tidak bisa melihat kondisi di bawahnya, dan pengajian desa dengan 300 peserta tidak punya cara yang andal untuk mencatat siapa yang datang.',
-    },
-    goals: {
-      en: [
-        'One installable app for admins on phones and the curriculum team on laptops.',
-        'A 300-person gathering scanned by several officers at once, offline, without duplicates.',
-        'Access enforced in the database, so the curriculum team sees aggregates and never an individual row.',
-      ],
-      id: [
-        'Satu aplikasi yang bisa dipasang untuk admin di HP dan tim kurikulum di laptop.',
-        'Pengajian 300 peserta dipindai beberapa petugas sekaligus, offline, tanpa duplikasi.',
-        'Hak akses ditegakkan di database, sehingga tim kurikulum melihat angka agregat dan tidak pernah baris data pribadi.',
-      ],
-    },
-    challenge: {
-      en: 'The hard requirement was the village gathering: no dependable signal, cheap phones, and 300 people arriving at once. Each scan had to confirm locally in under a second, survive a closed tab, and sync idempotently later. Permissions were just as awkward — six roles bound to a unit and everything beneath it.',
-      id: 'Kebutuhan terberatnya adalah pengajian desa: sinyal tidak bisa diandalkan, HP murah, dan 300 orang datang bersamaan. Setiap scan harus terkonfirmasi lokal dalam kurang dari satu detik, bertahan saat tab ditutup, dan tersinkron secara idempoten kemudian. Hak aksesnya sama rumitnya — enam peran yang terikat pada satu unit dan seluruh turunannya.',
-    },
-    solution: {
-      en: 'I built a Next.js PWA: scanning is handled by the browser’s BarcodeDetector with a zxing WASM fallback, every scan is queued in IndexedDB through Dexie, duplicates are dropped, and the queue syncs with ON CONFLICT DO NOTHING. Each unit carries an ltree path, so “this unit and everything below it” is one indexed condition; Postgres row-level security applies it to every table, and the curriculum team reads aggregates through security-definer functions. The data model, migrations and RLS are covered by 137 tests running on PGlite, with no Docker in the loop.',
-      id: 'Saya membangun PWA Next.js: pemindaian memakai BarcodeDetector bawaan browser dengan cadangan zxing WASM, setiap scan diantrikan di IndexedDB lewat Dexie, duplikasi diabaikan, dan antrean disinkronkan dengan ON CONFLICT DO NOTHING. Setiap unit punya path ltree, sehingga “unit ini dan semua turunannya” cukup satu kondisi ber-indeks; row-level security Postgres menerapkannya di setiap tabel, dan tim kurikulum membaca angka agregat lewat fungsi security-definer. Model data, migrasi, dan RLS ditutup 137 test yang berjalan di PGlite, tanpa Docker.',
-    },
-    result: {
-      en: 'The app is live at pantau-generus.vercel.app and used across one district — 10 villages, 60 groups, about 5,000 members. A 300-person gathering is now recorded by three or four officers on their own phones, and the curriculum team finally reads achievement figures without touching individual records.',
-      id: 'Aplikasinya tayang di pantau-generus.vercel.app dan dipakai di satu daerah — 10 desa, 60 kelompok, sekitar 5.000 generus. Pengajian 300 peserta kini tercatat oleh tiga atau empat petugas di HP masing-masing, dan tim kurikulum akhirnya membaca angka capaian tanpa menyentuh data pribadi.',
-    },
-  },
 };
 
 export const storyOf = (slug: string): Story | undefined => stories[slug];

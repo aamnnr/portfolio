@@ -18,7 +18,7 @@
   --color-panel: #fbfaf6;
   --color-ink: #17191c;
   --color-muted: #5b5f64;
-  --color-faint: #8a8d92;
+  --color-faint: #666b70;
   --color-rule: #d7d3c6;
   --color-rule-soft: #e5e1d6;
   --color-oxide: #a8481c;
@@ -35,7 +35,7 @@
   --color-panel: #161b20;
   --color-ink: #e7e5df;
   --color-muted: #9ba1a7;
-  --color-faint: #6f767d;
+  --color-faint: #8b9299;
   --color-rule: #2a3138;
   --color-rule-soft: #212830;
   --color-oxide: #d97a4a;
@@ -55,7 +55,9 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    /* Satu sumber offset untuk semua jangkar: tinggi header (3.5rem) + jarak
+       napas 1rem. Komponen tidak perlu scroll-margin sendiri. */
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -321,18 +323,9 @@
     transform: none;
   }
 
-  /* Sebelum reveal.ts memecahnya, judul ditahan tak terlihat. Pengaman: bila skrip
-     gagal dimuat, judul tetap muncul sendiri setelah 2,5 detik. */
-  html:not(.no-js) [data-split]:not(.is-split) {
-    opacity: 0;
-    animation: split-failsafe 0s 2.5s forwards;
-  }
-
-  @keyframes split-failsafe {
-    to {
-      opacity: 1;
-    }
-  }
+  /* Judul tetap terbaca sebelum reveal.ts memecahnya (penting untuk LCP).
+     Setelah dipecah, setiap kata disembunyikan oleh overflow .sw dan naik
+     dengan transform — tanpa opacity pada h1. */
 
   /* Diagram lima lapisan: satu pulsa menempuh jalurnya, tiap lapisan menyala saat dilewati. */
   .signal-track {
@@ -389,10 +382,9 @@
    * Kursor probe (scripts/cursor.ts). Bingkai bidik empat sudut; melebar
    * menjadi label mono di atas tautan, dan membawa pratinjau gambar di indeks.
    * ---------------------------------------------------------------- */
-  .has-probe,
-  .has-probe * {
-    cursor: none !important;
-  }
+  /* Kursor probe bersifat tambahan: kursor bawaan tetap terlihat, sehingga
+     pengguna mouse dengan gangguan motorik/penglihatan tidak kehilangan
+     penunjuk sistem. Bingkai hanya menandai posisi dan memperluas label. */
 
   .probe {
     position: fixed;

@@ -2,15 +2,17 @@ export const site = {
   name: 'Nur Amin',
   handle: 'aamnnr',
   role: {
-    en: 'System Engineer — web, mobile & connected devices',
-    id: 'System Engineer — web, mobile & perangkat terhubung',
+    en: 'Software Engineer — web, mobile & connected devices',
+    id: 'Software Engineer — web, mobile & perangkat terhubung',
   },
   /** Label pendek untuk kepala halaman, di samping nama. */
   roleShort: {
-    en: 'System Engineer',
-    id: 'System Engineer',
+    en: 'Software Engineer',
+    id: 'Software Engineer',
   },
   location: { en: 'Klaten, Central Java, Indonesia', id: 'Klaten, Jawa Tengah, Indonesia' },
+  // Alamat domain (hello@nuramin.my.id) bisa dipakai setelah mailbox-nya aktif;
+  // sampai itu terjadi, alamat ini tetap yang benar-benar menerima surat.
   email: 'noeramin354@gmail.com',
   phone: '+62 858-6910-6314',
   phoneHref: '+6285869106314',
@@ -22,7 +24,7 @@ export const site = {
   ],
   // Dokumen revisi — dipakai di header sebagai penanda versi dokumen.
   revision: '02',
-  updated: '2026-10',
+  updated: '2026-12',
 } as const;
 
 export type Lang = 'en' | 'id';

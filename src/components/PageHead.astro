@@ -4,15 +4,16 @@ import Accent from './Accent.astro';
 
 interface Props {
   lang: Lang;
-  num: string;
   title: string;
   lead: string;
   body: string;
 }
-const { num, title, lead, body } = Astro.props;
+const { title, lead, body } = Astro.props;
 ---
 
-<!-- Kepala halaman: nomor & nama halaman, satu kalimat besar, satu paragraf pengantar -->
+<!-- Kepala halaman: nama halaman, satu kalimat besar, satu paragraf pengantar.
+     Nomor tidak dipakai di sini: penomoran hanya menandai urutan bagian di
+     dalam satu halaman, supaya tidak ada dua sistem nomor yang bertabrakan. -->
 <header class="relative overflow-hidden border-b border-rule">
   <div
     class="grid-paper pointer-events-none absolute inset-0 opacity-[0.45] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
@@ -21,7 +22,6 @@ const { num, title, lead, body } = Astro.props;
   </div>
   <div class="relative mx-auto max-w-6xl px-gutter pt-28 pb-14 md:pt-36 md:pb-20">
     <div class="flex items-baseline gap-3 border-b border-rule pb-4">
-      <span class="font-mono text-xs text-oxide">{num}</span>
       <span class="label">{title}</span>
     </div>
     <h1

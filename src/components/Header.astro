@@ -39,11 +39,8 @@ const items = nav.map((item) => {
               <a
                 href={item.href}
                 aria-current={item.current ? 'page' : undefined}
-                class="group flex items-baseline gap-1.5 py-1 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
+                class="group flex items-baseline gap-1.5 border-b border-transparent py-1 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:border-ink aria-[current=page]:text-ink"
               >
-                <span class="font-mono text-[0.625rem] text-faint group-aria-[current=page]:text-oxide">
-                  {item.num}
-                </span>
                 {item.label[lang]}
               </a>
             </li>
@@ -97,7 +94,7 @@ const items = nav.map((item) => {
   <div
     data-scroll-progress
     aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 -bottom-px h-px origin-left bg-oxide"
+    class="pointer-events-none absolute inset-x-0 -bottom-px h-px origin-left bg-ink/30"
     style="transform: scaleX(0)"
   >
   </div>
@@ -108,8 +105,7 @@ const items = nav.map((item) => {
       {
         items.map((item) => (
           <li>
-            <a href={item.href} aria-current={item.current ? 'page' : undefined} class="flex items-baseline gap-3 py-3 text-base">
-              <span class="font-mono text-xs text-oxide">{item.num}</span>
+            <a href={item.href} aria-current={item.current ? 'page' : undefined} class="flex items-baseline gap-3 py-3 text-base aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-4">
               {item.label[lang]}
             </a>
           </li>

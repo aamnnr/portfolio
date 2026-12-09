@@ -33,13 +33,25 @@ const rows = [
     <dl class="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2">
       {
         contact.paths.map((path) => (
-          <div class="bg-panel p-5">
+          <div class="flex flex-col bg-panel p-5">
             <dt class="label">{path.who[lang]}</dt>
-            <dd class="mt-1.5 text-sm leading-relaxed text-muted">{path.line[lang]}</dd>
+            <dd class="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{path.line[lang]}</dd>
+            <dd class="mt-3">
+              <a
+                href={`mailto:${site.email}?subject=${encodeURIComponent(
+                  lang === 'en' ? `${path.who.en} — Nur Amin` : `${path.who.id} — Nur Amin`,
+                )}`}
+                class="link-underline inline-flex items-center gap-1.5 font-mono text-xs text-oxide"
+              >
+                {lang === 'en' ? 'Write about this' : 'Tulis soal ini'}
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </dd>
           </div>
         ))
       }
     </dl>
+    <p class="mt-3 text-sm text-muted">{ui.references[lang]}</p>
 
     <!-- Isi pesan yang mempercepat balasan -->
     <div class="mt-6 border border-rule p-5">

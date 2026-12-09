@@ -8,12 +8,12 @@ type TL = Record<Lang, string[]>;
  * ------------------------------------------------------------------ */
 export const meta: Record<Lang, { title: string; description: string }> = {
   en: {
-    title: 'Nur Amin — System Engineer: Web, Mobile & IoT',
+    title: 'Nur Amin — Software Engineer: Web, Mobile & IoT',
     description:
-      'System engineer in Klaten, Central Java, building web apps (Laravel, Next.js), mobile apps (Flutter, Kotlin) and ESP32 IoT systems end to end. Portfolio and services.',
+      'Software engineer in Klaten, Central Java, building web apps (Laravel, Next.js), mobile apps (Flutter, Kotlin) and ESP32 IoT systems end to end. Portfolio and services.',
   },
   id: {
-    title: 'Nur Amin — System Engineer: Web, Mobile & IoT',
+    title: 'Nur Amin — Software Engineer: Web, Aplikasi Mobile & IoT',
     description:
       'Jasa pembuatan aplikasi web, aplikasi mobile, dan sistem IoT di Klaten, Jawa Tengah: Laravel, Next.js, Flutter, ESP32. Lihat portofolio, layanan, dan kontak.',
   },
@@ -77,7 +77,7 @@ export const pageMeta: Record<'projects' | 'services' | 'about' | 'contact', Rec
 export const hero: {
   status: T; statement: T; sub: T; ctaWork: T; ctaContact: T; ctaServices: T; figure: T;
 } = {
-  status: { en: 'Open to work · taking projects', id: 'Terbuka untuk peluang · menerima proyek' },
+  status: { en: 'Open to a role · or a commission', id: 'Terbuka untuk posisi · atau proyek' },
   // Bagian di dalam [kurung siku] menjadi aksen (lihat components/Accent.astro).
   statement: {
     en: 'From the sensor to the screen, built as [one system].',
@@ -85,8 +85,8 @@ export const hero: {
   },
   // {n} diganti jumlah proyek saat build, supaya angkanya tidak pernah basi.
   sub: {
-    en: 'I’m Nur Amin, a system engineer in Klaten. I build web apps, Flutter and Kotlin apps, and the ESP32 devices that feed them — {n} systems so far, and I have written every layer at least once.',
-    id: 'Saya Nur Amin, system engineer di Klaten. Saya membangun aplikasi web, aplikasi Flutter dan Kotlin, serta perangkat ESP32 yang memasok datanya — sejauh ini {n} sistem, dan setiap lapisannya pernah saya tulis sendiri.',
+    en: 'I’m Nur Amin, a software engineer in Klaten. I build web apps, Flutter and Kotlin apps, and the ESP32 devices that feed them — {n} systems so far, and I have written every layer at least once.',
+    id: 'Saya Nur Amin, software engineer di Klaten. Saya membangun aplikasi web, aplikasi Flutter dan Kotlin, serta perangkat ESP32 yang memasok datanya — sejauh ini {n} sistem, dan setiap lapisannya pernah saya tulis sendiri.',
   },
   ctaWork: { en: 'See the work', id: 'Lihat karyanya' },
   ctaServices: { en: 'Have something built', id: 'Bangunkan sesuatu untuk Anda' },
@@ -113,18 +113,18 @@ export const layers: { node: T; note: T }[] = [
 export const about: { short: T; body: TL; facts: { k: T; v: T }[] } = {
   // Versi beranda: dua kalimat. Versi lengkap (body) tinggal di halaman Profil.
   short: {
-    en: 'I describe myself by the whole system rather than by one stack. A record, a request or a reading is only useful once it reaches someone who can act on it — and I like being the one responsible for that whole trip.',
-    id: 'Saya memperkenalkan diri lewat sistemnya yang utuh, bukan lewat satu tumpukan teknologi. Catatan, permintaan, atau bacaan baru berguna ketika sampai ke orang yang bisa menindaklanjutinya — dan saya suka menjadi orang yang bertanggung jawab atas seluruh perjalanan itu.',
+    en: 'I describe myself by the system rather than by one stack. A record, a request or a reading only becomes useful when it reaches someone who can act on it — and I would rather own that path than one layer of it.',
+    id: 'Saya memperkenalkan diri lewat sistemnya, bukan lewat satu tumpukan teknologi. Catatan, permintaan, atau bacaan baru berguna ketika sampai ke orang yang bisa menindaklanjutinya — dan saya lebih suka memegang jalur itu daripada satu lapisannya saja.',
   },
   body: {
     en: [
       'I graduated in Computer Engineering from Universitas Teknologi Yogyakarta with a 3.74 GPA. Most of what I know came from finishing things: taking a system from an empty repository to something people use, and fixing whatever broke on the way — a slow query, an API that refused its payload, a layout that fell apart on a cheap phone.',
-      'That is why I describe myself by the whole system rather than by one stack. Data is only useful once it survives the trip to a database and arrives somewhere a person can act on it — whether it started in a form, an app or a device. I am comfortable being the one responsible for that entire trip.',
+      'That is why I describe myself by the whole system rather than by one stack. The interesting part is never the framework: it is what happens between a reading and a decision — validation, storage, permissions, and the screen that finally shows it. I like holding all of those at once, whether the data starts in a form, an app or a sensor.',
       'From November 2025 to May 2026 I did that in R&D at PT Global Tani Solution: the company site, Flutter apps, the firmware behind them, and the documentation for all of it. Since July 2026 I have been a Web Developer at Kembar Futa Group, building company sites from the database to the page. What I want to get right next is the part that has to keep running when nobody is watching: backend architecture and system design.',
     ],
     id: [
       'Saya lulus dari Teknik Komputer Universitas Teknologi Yogyakarta dengan IPK 3,74. Sebagian besar yang saya kuasai datang dari menuntaskan sesuatu: membawa sebuah sistem dari repositori kosong sampai dipakai orang, dan membereskan apa pun yang rusak di tengah jalan — query yang lambat, API yang menolak datanya, tata letak yang berantakan di ponsel murah.',
-      'Karena itu saya memperkenalkan diri lewat sistemnya yang utuh, bukan lewat satu tumpukan teknologi. Data baru berguna ketika ia selamat sampai basis data dan tiba di tempat yang bisa ditindaklanjuti manusia — entah bermula dari formulir, aplikasi, atau perangkat. Saya nyaman menjadi orang yang bertanggung jawab atas seluruh perjalanan itu.',
+      'Karena itu saya memperkenalkan diri lewat sistemnya yang utuh, bukan lewat satu tumpukan teknologi. Bagian yang menarik bukan framework-nya: yang menarik adalah apa yang terjadi antara sebuah bacaan dan sebuah keputusan — validasi, penyimpanan, hak akses, dan layar yang akhirnya menampilkannya. Saya suka memegang semuanya sekaligus, entah datanya bermula dari formulir, aplikasi, atau sensor.',
       'Dari November 2025 sampai Mei 2026 saya melakukannya di R&D PT Global Tani Solution: situs perusahaan, aplikasi Flutter, firmware di belakangnya, dan dokumentasi untuk semuanya. Sejak Juli 2026 saya menjadi Web Developer di Kembar Futa Group, membangun situs perusahaan dari basis data sampai halamannya. Yang ingin saya kuasai berikutnya adalah bagian yang harus tetap hidup saat tidak ada yang mengawasi: arsitektur backend dan desain sistem.',
     ],
   },
@@ -132,7 +132,7 @@ export const about: { short: T; body: TL; facts: { k: T; v: T }[] } = {
     { k: { en: 'Degree', id: 'Pendidikan' }, v: { en: 'B.Eng. Computer Engineering, UTY', id: 'S1 Teknik Komputer, UTY' } },
     { k: { en: 'GPA', id: 'IPK' }, v: { en: '3.74 / 4.00', id: '3,74 / 4,00' } },
     { k: { en: 'Based in', id: 'Domisili' }, v: { en: 'Klaten, Central Java', id: 'Klaten, Jawa Tengah' } },
-    { k: { en: 'Languages', id: 'Bahasa' }, v: { en: 'Indonesian (native), English (TOEFL 480)', id: 'Indonesia (ibu), Inggris (TOEFL 480)' } },
+    { k: { en: 'Languages', id: 'Bahasa' }, v: { en: 'Indonesian (native), English (working proficiency)', id: 'Indonesia (ibu), Inggris (kemampuan kerja)' } },
   ],
 };
 
@@ -162,7 +162,7 @@ export const capabilities: { layer: T; items: { name: string; core?: boolean; ma
       { name: 'JavaScript', match: ['JavaScript', 'Alpine.js'] },
       { name: 'Tailwind CSS', match: ['Tailwind CSS'] },
       { name: 'HTML / CSS', match: [] },
-      { name: 'WordPress', match: [] },
+      { name: 'WordPress', match: ['WordPress', 'Elementor Pro', 'WooCommerce'] },
     ]
   },
   {
@@ -407,10 +407,10 @@ export const contact: {
  * ------------------------------------------------------------------ */
 export const principles: { title: T; body: T }[] = [
   {
-    title: { en: 'One owner for the whole trip', id: 'Satu penanggung jawab untuk seluruh perjalanan' },
+    title: { en: 'One owner, start to finish', id: 'Satu penanggung jawab, awal sampai akhir' },
     body: {
-      en: 'From the database to the screen, one person answers for the data arriving intact. No gap between back end and front end to argue about.',
-      id: 'Dari basis data sampai layar, satu orang menjawab untuk data yang tiba utuh. Tidak ada celah antara back end dan front end yang perlu diperdebatkan.',
+      en: 'From schema to screen, one person answers for the data arriving intact. No gap between back end and front end to argue about.',
+      id: 'Dari skema sampai layar, satu orang menjawab untuk data yang tiba utuh. Tidak ada celah antara back end dan front end yang perlu diperdebatkan.',
     },
   },
   {
@@ -455,7 +455,7 @@ export const aboutUi: Record<string, T> = {
   kindStudy: { en: 'Study', id: 'Studi' },
   kindShipped: { en: 'Shipped', id: 'Selesai' },
   statSystems: { en: 'Systems shipped', id: 'Sistem selesai' },
-  statLive: { en: 'Live on the web', id: 'Live di web' },
+  statLive: { en: 'Live on the web', id: 'Tayang di web' },
   statLayers: { en: 'System layers covered', id: 'Lapisan sistem dikuasai' },
   statOpen: { en: 'Open-source repositories', id: 'Repositori terbuka' },
   closing: { en: 'What I hold on to', id: 'Yang saya pegang' },
@@ -470,11 +470,11 @@ export const quote: T = {
  * NAV
  * ------------------------------------------------------------------ */
 /** Menu utama: empat halaman, masing-masing dengan pasangan EN/ID. */
-export const nav: { key: 'projects' | 'services' | 'about' | 'contact'; num: string; label: T }[] = [
-  { key: 'projects', num: '01', label: { en: 'Work', id: 'Karya' } },
-  { key: 'services', num: '02', label: { en: 'Services', id: 'Layanan' } },
-  { key: 'about', num: '03', label: { en: 'About', id: 'Profil' } },
-  { key: 'contact', num: '04', label: { en: 'Contact', id: 'Kontak' } },
+export const nav: { key: 'projects' | 'services' | 'about' | 'contact'; label: T }[] = [
+  { key: 'projects', label: { en: 'Work', id: 'Karya' } },
+  { key: 'services', label: { en: 'Services', id: 'Layanan' } },
+  { key: 'about', label: { en: 'About', id: 'Profil' } },
+  { key: 'contact', label: { en: 'Contact', id: 'Kontak' } },
 ];
 
 /** Proyek yang tampil di "Karya terpilih" beranda, sesuai urutan ini. Sisanya di arsip. */
@@ -514,7 +514,7 @@ export const pageIntro: Record<'projects' | 'services' | 'about' | 'contact', { 
   },
   about: {
     title: { en: 'About', id: 'Profil' },
-    lead: { en: 'Responsible for [the whole trip].', id: 'Bertanggung jawab atas [seluruh perjalanannya].' },
+    lead: { en: 'Responsible for [the whole build].', id: 'Bertanggung jawab atas [seluruh jalurnya].' },
     body: {
       en: 'Background, the tools I reach for, where I have worked, and what I studied.',
       id: 'Latar belakang, alat yang saya pakai, tempat saya bekerja, dan apa yang saya pelajari.',
@@ -609,6 +609,8 @@ export const ui: Record<string, T> = {
     id: 'Deskripsi singkat sudah cukup untuk memulai. Anda akan menerima lingkup tertulis dan angkanya.',
   },
   ctaButton: { en: 'Start a conversation', id: 'Mulai percakapan' },
-  forClients: { en: 'For clients', id: 'Untuk klien' },
-  forEmployers: { en: 'For employers', id: 'Untuk perusahaan' },
+  references: {
+    en: 'References from past clients are available on request.',
+    id: 'Referensi dari klien sebelumnya tersedia atas permintaan.',
+  },
 };

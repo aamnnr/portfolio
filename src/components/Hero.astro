@@ -85,7 +85,7 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
             [
               { k: lang === 'en' ? 'Systems shipped' : 'Sistem selesai', v: String(projects.length).padStart(2, '0'), from: 0 },
               { k: lang === 'en' ? 'Services offered' : 'Layanan ditawarkan', v: String(services.length).padStart(2, '0'), from: 0 },
-              { k: lang === 'en' ? 'Building since' : 'Membangun sejak', v: '2024', from: 2000 },
+              { k: lang === 'en' ? 'Building since' : 'Membangun sejak', v: '2024' },
               { k: lang === 'en' ? 'Base' : 'Domisili', v: 'Klaten, ID' },
             ].map((row) => (
               <div class="flex items-baseline justify-between gap-4 px-4 py-2.5">
@@ -113,7 +113,7 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
           {
             layers.map((step, i) => (
               <li class="signal-node relative bg-paper p-4 lg:p-5" style={`--n: ${i}`}>
-                <span class="signal-num font-mono text-[0.625rem] text-oxide">{String(i + 1).padStart(2, '0')}</span>
+                <span class="signal-num font-mono text-[0.625rem] text-faint">{String(i + 1).padStart(2, '0')}</span>
                 <p class="mt-1 font-medium">{step.node[lang]}</p>
                 <p class="mt-1 font-mono text-xs leading-relaxed text-muted">{step.note[lang]}</p>
                 {i < layers.length - 1 && (

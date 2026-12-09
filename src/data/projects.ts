@@ -90,10 +90,10 @@ export const projects: Project[] = [
   /* ---------------------------------------------------------------- */
   {
     slug: 'kembar-futagroup-site',
-    codename: 'Kembar Futagroup Corporate Site',
+    codename: 'Kembar Futa Group Corporate Site',
     categories: ['web'],
     year: '2026',
-    title: { en: 'Kembar Futagroup Group Site', id: 'Situs Grup Kembar Futagroup' },
+    title: { en: 'Kembar Futa Group — Corporate Site', id: 'Kembar Futa Group — Situs Korporat' },
     summary: {
       en: 'A headless corporate site for an eight-unit group: Laravel and Filament hold every word, Nuxt renders it server-side, and the careers page runs on Odoo’s recruitment API.',
       id: 'Situs korporat headless untuk grup dengan delapan unit bisnis: Laravel dan Filament menyimpan seluruh isinya, Nuxt merendernya di server, dan halaman karir berjalan di atas API rekrutmen Odoo.',
@@ -112,13 +112,13 @@ export const projects: Project[] = [
     privateSource: true,
     overview: {
       en: [
-        'Kembar Futagroup is eight business units under one roof — foundry, construction, stone, agribusiness and more — and a group site has to speak for all of them without becoming eight sites. The public pages are Nuxt, rendered on the server; every string, image and meta tag they show comes from Laravel over an API. Nothing is hard-coded in the frontend, so the marketing team can change the group profile without a deploy.',
+        'Kembar Futa Group is eight business units under one roof — foundry, construction, stone, agribusiness and more — and a group site has to speak for all of them without becoming eight sites. The public pages are Nuxt, rendered on the server; every string, image and meta tag they show comes from Laravel over an API. Nothing is hard-coded in the frontend, so the marketing team can change the group profile without a deploy.',
         'The half nobody sees is the bigger half. Filament runs the whole content model: page blocks that can be reordered, articles, milestones, partners, leadership profiles and photo albums. Alongside it sit the operational tools — 301 redirects, a 404 log, a link checker that rebuilds its report from scratch on every run, and a Search Console sync that pulls daily metrics into the panel so the client sees traffic where they already work.',
         'Recruitment started inside the panel and later moved to Odoo, where HR already worked. Vacancies are now pulled from Odoo every ten minutes into a shadow table, and every application is forwarded to an Odoo applicant card; the site keeps only a technical trace with a hashed email. The page renders from the copy, so Odoo being down stops updates, not the careers page. Odoo gives a reopened position a new id, so vacancies are matched on a hash of title, department and company instead — the URL already shared in WhatsApp groups stays alive.',
         'Careers launched first, on the main domain, while the rest of the site waits for approval: nginx answers 503 everywhere except /karir. A subdomain would have been simpler on day one and would have moved every vacancy URL on launch day.',
       ],
       id: [
-        'Kembar Futagroup adalah delapan unit bisnis di bawah satu atap — pengecoran, konstruksi, batu, agribisnis, dan lainnya — dan situs grup harus mewakili semuanya tanpa berubah menjadi delapan situs. Halaman publiknya adalah Nuxt yang dirender di server; setiap teks, gambar, dan meta tag yang tampil berasal dari Laravel lewat API. Tidak ada yang ditulis mati di frontend, sehingga tim pemasaran bisa mengubah profil grup tanpa deploy.',
+        'Kembar Futa Group adalah delapan unit bisnis di bawah satu atap — pengecoran, konstruksi, batu, agribisnis, dan lainnya — dan situs grup harus mewakili semuanya tanpa berubah menjadi delapan situs. Halaman publiknya adalah Nuxt yang dirender di server; setiap teks, gambar, dan meta tag yang tampil berasal dari Laravel lewat API. Tidak ada yang ditulis mati di frontend, sehingga tim pemasaran bisa mengubah profil grup tanpa deploy.',
         'Bagian yang tidak terlihat justru yang lebih besar. Filament menjalankan seluruh model kontennya: blok halaman yang bisa diurutkan ulang, artikel, tonggak sejarah, mitra, profil kepemimpinan, dan album foto. Di sampingnya ada perkakas operasional — pengalihan 301, log 404, pemeriksa tautan yang menyusun ulang laporannya dari nol setiap kali berjalan, dan sinkronisasi Search Console yang menarik metrik harian ke dalam panel supaya klien melihat trafiknya di tempat mereka sudah bekerja.',
         'Rekrutmen awalnya berjalan di panel, lalu dipindahkan ke Odoo, tempat HRD memang sudah bekerja. Lowongan kini ditarik dari Odoo setiap sepuluh menit ke tabel bayangan, dan setiap lamaran diteruskan menjadi kartu pelamar di Odoo; situs hanya menyimpan jejak teknis dengan email yang di-hash. Halamannya dirender dari salinan, sehingga Odoo yang mati hanya menghentikan pembaruan, bukan halaman karirnya. Odoo memberi id baru pada posisi yang dibuka ulang, jadi lowongan dicocokkan lewat hash judul, departemen, dan perusahaan — URL yang sudah tersebar di grup WhatsApp tetap hidup.',
         'Karir diluncurkan lebih dulu, di domain utama, sementara sisa situs menunggu persetujuan: nginx menjawab 503 di semua alamat kecuali /karir. Subdomain memang lebih mudah di hari pertama, tetapi akan memindahkan setiap URL lowongan pada hari peluncuran.',

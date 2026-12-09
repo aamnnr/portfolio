@@ -29,7 +29,7 @@ export const stories: Record<string, Story> = {
     },
     status: {
       en: 'Careers live · rest awaiting approval',
-      id: 'Karir live · sisanya belum disetujui',
+      id: 'Karir tayang · sisanya menunggu persetujuan',
     },
     problem: {
       en: 'Eight business units needed one group site that spoke for all of them. The marketing team had to be able to change it without a developer, and HR already ran hiring in Odoo.',
@@ -57,7 +57,7 @@ export const stories: Record<string, Story> = {
     },
     result: {
       en: 'The careers page is live at kembarfutagroup.co.id/karir, and it keeps rendering from its copy if Odoo goes down. The rest of the site is built, covered by more than 360 backend tests, and waiting for approval.',
-      id: 'Halaman karir sudah live di kembarfutagroup.co.id/karir, dan tetap tampil dari salinannya walau Odoo sedang mati. Sisa situs sudah selesai dibangun, ditutup lebih dari 360 test backend, dan sedang menunggu persetujuan.',
+      id: 'Halaman karir sudah tayang di kembarfutagroup.co.id/karir, dan tetap tampil dari salinannya walau Odoo sedang mati. Sisa situs sudah selesai dibangun, ditutup lebih dari 360 test backend, dan sedang menunggu persetujuan.',
     },
   },
 
@@ -69,7 +69,7 @@ export const stories: Record<string, Story> = {
     },
     status: {
       en: 'Live at jasacorlogam.co.id',
-      id: 'Live di jasacorlogam.co.id',
+      id: 'Tayang di jasacorlogam.co.id',
     },
     problem: {
       en: 'A metal foundry in Klaten wanted to be found for the work it does. On most company sites, SEO depends on whoever edits next remembering the rules.',
@@ -97,7 +97,7 @@ export const stories: Record<string, Story> = {
     },
     result: {
       en: 'The site is live at jasacorlogam.co.id, backed by 93 backend tests run on MySQL. I have no ranking figures to report here.',
-      id: 'Situsnya live di jasacorlogam.co.id, didukung 93 test backend yang berjalan di MySQL. Saya tidak punya angka peringkat untuk dilaporkan di sini.',
+      id: 'Situsnya tayang di jasacorlogam.co.id, didukung 93 test backend yang berjalan di MySQL. Saya tidak punya angka peringkat untuk dilaporkan di sini.',
     },
   },
 
@@ -109,7 +109,7 @@ export const stories: Record<string, Story> = {
     },
     status: {
       en: 'Live at futastone.com',
-      id: 'Live di futastone.com',
+      id: 'Tayang di futastone.com',
     },
     problem: {
       en: 'Futastone sells terrazzo, natural stone, precast concrete and clay products to councils, contractors and homeowners. Its website is the catalogue, and it needed a new look that matched the products.',
@@ -129,7 +129,7 @@ export const stories: Record<string, Story> = {
     },
     challenge: {
       en: 'The site was already live and in daily use, with marketing publishing new articles and products while the new design was being built.',
-      id: 'Situsnya sudah live dan dipakai setiap hari, dengan marketing terus menerbitkan artikel dan produk baru selama desain baru dibangun.',
+      id: 'Situsnya sudah tayang dan dipakai setiap hari, dengan marketing terus menerbitkan artikel dan produk baru selama desain baru dibangun.',
     },
     solution: {
       en: 'I built the new design into the existing WordPress and Elementor site, with listings that read from the database and phone layouts of my own, then brought it live together with everything marketing had added in the meantime.',
@@ -149,7 +149,7 @@ export const stories: Record<string, Story> = {
     },
     status: {
       en: 'Live PWA · source on GitHub',
-      id: 'PWA live · kode di GitHub',
+      id: 'PWA tayang · kode di GitHub',
     },
     problem: {
       en: 'Attendance, monthly curriculum targets and Qur’an reading progress lived in notebooks, spreadsheets and group chats. Nobody above group level could see what was happening below them.',
@@ -177,7 +177,7 @@ export const stories: Record<string, Story> = {
     },
     result: {
       en: 'The app is live at pantau-generus.vercel.app, with 137 tests covering migrations and access rules. Its one weak spot, background sending on iOS, led to the native Android app.',
-      id: 'Aplikasinya live di pantau-generus.vercel.app, dengan 137 test yang mencakup migrasi dan aturan akses. Satu kelemahannya, pengiriman di latar pada iOS, menjadi alasan dibuatnya aplikasi Android native.',
+      id: 'Aplikasinya tayang di pantau-generus.vercel.app, dengan 137 test yang mencakup migrasi dan aturan akses. Satu kelemahannya, pengiriman di latar pada iOS, menjadi alasan dibuatnya aplikasi Android native.',
     },
   },
 
@@ -373,7 +373,7 @@ export const stories: Record<string, Story> = {
     },
     solution: {
       en: 'An ESP32 times an ultrasonic echo from above the water and writes the distance to a single Firebase node about once a second, overwriting the last value. A mobile app built with MIT App Inventor listens for changes and shows Safe, Alert, Standby or Danger next to the live distance. A buzzer on the post sounds more urgently as the level climbs.',
-      id: 'ESP32 mengukur waktu pantulan ultrasonik dari atas air dan menulis jaraknya ke satu node Firebase kira-kira tiap detik, menimpa nilai sebelumnya. Aplikasi mobile buatan MIT App Inventor mendengarkan perubahannya dan menampilkan Aman, Waspada, Siaga, atau Bahaya di samping jarak live. Buzzer di tiang berbunyi makin mendesak seiring naiknya air.',
+      id: 'ESP32 mengukur waktu pantulan ultrasonik dari atas air dan menulis jaraknya ke satu node Firebase kira-kira tiap detik, menimpa nilai sebelumnya. Aplikasi mobile buatan MIT App Inventor mendengarkan perubahannya dan menampilkan Aman, Waspada, Siaga, atau Bahaya di samping jarak terkini. Buzzer di tiang berbunyi makin mendesak seiring naiknya air.',
     },
     result: {
       en: 'The sensor, firmware and app worked end to end as a prototype. The original app is no longer available, so the images on this page are illustrations with example thresholds. The source is on GitHub.',
@@ -509,7 +509,7 @@ export const stories: Record<string, Story> = {
     },
     status: {
       en: 'Live at tanisolution.id',
-      id: 'Live di tanisolution.id',
+      id: 'Tayang di tanisolution.id',
     },
     problem: {
       en: 'Company sites tend to go stale: nobody can change a sentence without asking a developer, and the news page stops moving. The brief was to avoid exactly that.',
@@ -537,7 +537,47 @@ export const stories: Record<string, Story> = {
     },
     result: {
       en: 'The site is live at tanisolution.id, and the source is on GitHub.',
-      id: 'Situsnya live di tanisolution.id, dan kodenya ada di GitHub.',
+      id: 'Situsnya tayang di tanisolution.id, dan kodenya ada di GitHub.',
+    },
+  },
+
+  /* ---------------------------------------------------------------- */
+  'generus': {
+    hook: {
+      en: 'Three or four officers scan 300 people at the door, and every record still lands once the signal returns.',
+      id: 'Tiga atau empat petugas memindai 300 orang di pintu, dan setiap catatan tetap masuk begitu sinyal kembali.',
+    },
+    status: {
+      en: 'Live · in daily use',
+      id: 'Tayang · dipakai harian',
+    },
+    problem: {
+      en: 'Attendance, monthly curriculum targets and Qur’an reading progress lived in notebooks, spreadsheets and group chats. Nobody above group level could see what was happening below them, and the 300-person village gathering had no reliable way to record who came.',
+      id: 'Presensi, target kurikulum bulanan, dan progres bacaan Al-Qur’an tersebar di buku, spreadsheet, dan grup chat. Pengurus di atas tingkat kelompok tidak bisa melihat kondisi di bawahnya, dan pengajian desa dengan 300 peserta tidak punya cara yang andal untuk mencatat siapa yang datang.',
+    },
+    goals: {
+      en: [
+        'One installable app for admins on phones and the curriculum team on laptops.',
+        'A 300-person gathering scanned by several officers at once, offline, without duplicates.',
+        'Access enforced in the database, so the curriculum team sees aggregates and never an individual row.',
+      ],
+      id: [
+        'Satu aplikasi yang bisa dipasang untuk admin di HP dan tim kurikulum di laptop.',
+        'Pengajian 300 peserta dipindai beberapa petugas sekaligus, offline, tanpa duplikasi.',
+        'Hak akses ditegakkan di database, sehingga tim kurikulum melihat angka agregat dan tidak pernah baris data pribadi.',
+      ],
+    },
+    challenge: {
+      en: 'The hard requirement was the village gathering: no dependable signal, cheap phones, and 300 people arriving at once. Each scan had to confirm locally in under a second, survive a closed tab, and sync idempotently later. Permissions were just as awkward — six roles bound to a unit and everything beneath it.',
+      id: 'Kebutuhan terberatnya adalah pengajian desa: sinyal tidak bisa diandalkan, HP murah, dan 300 orang datang bersamaan. Setiap scan harus terkonfirmasi lokal dalam kurang dari satu detik, bertahan saat tab ditutup, dan tersinkron secara idempoten kemudian. Hak aksesnya sama rumitnya — enam peran yang terikat pada satu unit dan seluruh turunannya.',
+    },
+    solution: {
+      en: 'I built a Next.js PWA: scanning is handled by the browser’s BarcodeDetector with a zxing WASM fallback, every scan is queued in IndexedDB through Dexie, duplicates are dropped, and the queue syncs with ON CONFLICT DO NOTHING. Each unit carries an ltree path, so “this unit and everything below it” is one indexed condition; Postgres row-level security applies it to every table, and the curriculum team reads aggregates through security-definer functions. The data model, migrations and RLS are covered by 137 tests running on PGlite, with no Docker in the loop.',
+      id: 'Saya membangun PWA Next.js: pemindaian memakai BarcodeDetector bawaan browser dengan cadangan zxing WASM, setiap scan diantrikan di IndexedDB lewat Dexie, duplikasi diabaikan, dan antrean disinkronkan dengan ON CONFLICT DO NOTHING. Setiap unit punya path ltree, sehingga “unit ini dan semua turunannya” cukup satu kondisi ber-indeks; row-level security Postgres menerapkannya di setiap tabel, dan tim kurikulum membaca angka agregat lewat fungsi security-definer. Model data, migrasi, dan RLS ditutup 137 test yang berjalan di PGlite, tanpa Docker.',
+    },
+    result: {
+      en: 'The app is live at pantau-generus.vercel.app and used across one district — 10 villages, 60 groups, about 5,000 members. A 300-person gathering is now recorded by three or four officers on their own phones, and the curriculum team finally reads achievement figures without touching individual records.',
+      id: 'Aplikasinya tayang di pantau-generus.vercel.app dan dipakai di satu daerah — 10 desa, 60 kelompok, sekitar 5.000 generus. Pengajian 300 peserta kini tercatat oleh tiga atau empat petugas di HP masing-masing, dan tim kurikulum akhirnya membaca angka capaian tanpa menyentuh data pribadi.',
     },
   },
 };

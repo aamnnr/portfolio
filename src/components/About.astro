@@ -2,6 +2,7 @@
 import { site, type Lang } from '../data/site';
 import { about, aboutUi, experience, hero, sectionTitles } from '../data/content';
 import Section from './Section.astro';
+import DotPortrait from './DotPortrait.astro';
 
 interface Props {
   lang: Lang;
@@ -36,19 +37,25 @@ const bars = Array.from(`${site.name} ${site.handle}`).map((ch, i) => ({
       </div>
     </div>
 
-    <!-- Pelat nama -->
-    <aside class="reveal self-start border border-ink/80 bg-panel lg:sticky lg:top-24" aria-label={aboutUi.nameplate[lang]}>
+    <!-- Pelat nama. Sticky hanya bila layar cukup tinggi untuk memuat seluruh pelat beserta potretnya. -->
+    <aside
+      class="reveal self-start border border-ink/80 bg-panel lg:[@media(min-height:54rem)]:sticky lg:top-24"
+      aria-label={aboutUi.nameplate[lang]}
+      data-dot-scope
+    >
       <div class="flex items-center justify-between border-b border-ink/80 px-4 py-2">
         <span class="label !text-ink">{aboutUi.nameplate[lang]}</span>
-        <span class="font-mono text-[0.625rem] text-oxide">NA-{site.revision}</span>
+        <span class="font-mono text-[0.625rem] text-oxide tabular-nums" data-dot-readout>NA-{site.revision}</span>
       </div>
 
-      <div class="grid-paper relative grid aspect-[16/9] place-items-center border-b border-rule">
-        <span class="font-mono text-[3.5rem] leading-none font-medium tracking-[-0.06em]">
-          N<span class="text-oxide">·</span>A
-        </span>
-        <span class="label absolute bottom-2 left-3">{site.handle}</span>
-        <span class="absolute right-3 bottom-2 flex items-center gap-1.5">
+      <DotPortrait
+        class="max-lg:mx-auto max-lg:max-w-[20rem]"
+        label={lang === 'en' ? `Dot-matrix portrait of ${site.name}` : `Potret dot-matrix ${site.name}`}
+      />
+
+      <div class="flex items-center justify-between border-y border-rule px-3 py-2">
+        <span class="label">{site.handle}</span>
+        <span class="flex items-center gap-1.5">
           <span class="relative flex size-1.5">
             <span class="absolute inline-flex size-full animate-ping rounded-full bg-oxide opacity-60"></span>
             <span class="relative inline-flex size-1.5 rounded-full bg-oxide"></span>

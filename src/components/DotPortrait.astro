@@ -1,0 +1,30 @@
+---
+/**
+ * Potret dot-matrix interaktif. Titik digambar di canvas oleh scripts/portrait.ts
+ * dari data nada (src/data/portrait.ts, dibuat oleh scripts/dot-portrait.py).
+ *
+ * Wadah memakai rasio 4:5, sama dengan grid data. Readout opsional: elemen
+ * [data-dot-readout] di dalam leluhur [data-dot-scope] terdekat.
+ */
+interface Props {
+  label: string;
+  class?: string;
+}
+const { label, class: className } = Astro.props;
+---
+
+<div
+  class:list={['relative aspect-[4/5] w-full touch-manipulation select-none', className]}
+  role="img"
+  aria-label={label}
+  data-dot-portrait
+>
+  <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+  <noscript>
+    <img src="/portrait-dots.png" alt="" width="672" height="840" class="absolute inset-0 size-full" />
+  </noscript>
+</div>
+
+<script>
+  import '../scripts/portrait';
+</script>

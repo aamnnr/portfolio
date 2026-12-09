@@ -5,6 +5,7 @@ import { projects } from '../data/projects';
 import { services } from '../data/services';
 import { pagePath } from '../i18n/utils';
 import Accent from './Accent.astro';
+import DotPortrait from './DotPortrait.astro';
 
 interface Props {
   lang: Lang;
@@ -50,7 +51,7 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
 
     <h1
       data-split
-      class="mt-5 max-w-5xl text-[clamp(2.5rem,7.2vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-balance"
+      class="mt-5 max-w-5xl lg:max-xl:max-w-[calc(100%-20rem)] text-[clamp(2.5rem,7.2vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-balance"
     >
       <Accent text={hero.statement[lang]} />
     </h1>
@@ -77,6 +78,20 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
         </div>
       </div>
 
+      <!-- Potret dot-matrix tanpa bingkai, berdiri di atas blok judul.
+           lg+: diangkat keluar dari alur (absolute) supaya blok judul tetap di tempatnya
+           dan potret naik sejajar headline. md: di atas blok judul dalam alur.
+           Layar kecil: bersebelahan dengan blok judul. -->
+      <div class="grid grid-cols-[7.5rem_1fr] items-end gap-4 sm:grid-cols-[10rem_1fr] md:block lg:relative" data-dot-scope>
+        <div class="group relative md:mb-4 lg:absolute lg:right-0 lg:bottom-full lg:mb-0 lg:w-full lg:max-xl:inset-x-6 lg:max-xl:w-auto">
+          <DotPortrait label={lang === 'en' ? `Dot-matrix portrait of ${site.name}` : `Potret dot-matrix ${site.name}`} />
+          <span
+            class="pointer-events-none absolute top-0 right-0 hidden font-mono text-[0.625rem] text-faint tabular-nums opacity-0 transition-opacity group-hover:opacity-100 md:block"
+            aria-hidden="true"
+            data-dot-readout
+          ></span>
+        </div>
+
       <!-- Blok judul ala gambar teknik: ringkasan angka -->
       <aside class="border border-rule bg-panel">
         <p class="label border-b border-rule px-4 py-2">{lang === 'en' ? 'Summary' : 'Ringkasan'}</p>
@@ -97,6 +112,7 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
           }
         </dl>
       </aside>
+      </div>
     </div>
 
     <!-- Diagram lapisan sistem. Satu pulsa berjalan dari masukan ke antarmuka,

@@ -68,7 +68,12 @@ const items = nav.map((item) => {
         title={ui.theme[lang]}
         class="grid size-8 place-items-center text-muted transition-colors hover:text-oxide"
       >
-        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <!-- Ikon menunjukkan tema tujuan: bulan saat terang, matahari saat gelap.
+             Diatur CSS lewat data-theme, jadi sudah benar sejak paint pertama. -->
+        <svg viewBox="0 0 24 24" class="size-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" class="hidden size-4 dark:block" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <circle cx="12" cy="12" r="4.5"></circle>
           <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"
           ></path>

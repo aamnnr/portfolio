@@ -156,5 +156,41 @@ if (menuButton && menuPanel) {
   });
 }
 
+/* Jam Klaten (UTC +7) --------------------------------------------------- */
+
+// Waktu berjalan tiap menit. Format mengikuti permintaan: 2:35 p.m. UTC +7.
+// Pembaruan diselaraskan ke pergantian menit supaya angka tidak telat satu menit.
+const localTime = document.querySelector<HTMLTimeElement>('[data-local-time]');
+
+if (localTime) {
+  const clock = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Jakarta',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  });
+
+  const render = () => {
+    const now = new Date();
+    const parts = clock.formatToParts(now);
+    const hour = parts.find((part) => part.type === 'hour')?.value ?? '--';
+    const minute = parts.find((part) => part.type === 'minute')?.value ?? '--';
+    const meridiem =
+      parts.find((part) => part.type === 'dayPeriod')?.value.toUpperCase() === 'PM' ? 'p.m.' : 'a.m.';
+    localTime.textContent = `${hour}:${minute} ${meridiem} UTC +7`;
+    localTime.dateTime = now.toISOString();
+  };
+
+  render();
+
+  const now = new Date();
+  const msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
+
+  window.setTimeout(() => {
+    render();
+    window.setInterval(render, 60_000);
+  }, msToNextMinute);
+}
+
 // Menjadikan file ini modul: variabelnya tidak berbagi scope global dengan skrip lain.
 export {};

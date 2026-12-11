@@ -11,11 +11,26 @@ const year = new Date().getFullYear();
 
 <footer class="border-t border-rule">
   <div class="mx-auto max-w-6xl px-gutter py-8">
-    <div class="flex flex-wrap items-baseline gap-x-6 gap-y-3">
+    <!-- Baris identitas: hak cipta di kiri, kembali ke atas tetap di kanan. -->
+    <div class="flex items-baseline justify-between gap-4">
       <p class="label">© {year} {site.name}. {ui.rights[lang]}</p>
+      <a
+        href="#main"
+        class="label shrink-0 whitespace-nowrap transition-colors hover:!text-oxide"
+      >
+        {ui.backToTop[lang]} &uarr;
+      </a>
+    </div>
+
+    <!-- Baris meta: pembaruan, perkakas, lalu lokasi & jam di ujung kanan. -->
+    <div class="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-rule-soft pt-4">
       <p class="label">{ui.updated[lang]} {site.updated}</p>
       <p class="label hidden md:block">{ui.builtWith[lang]}</p>
-      <a href="#main" class="label ml-auto transition-colors hover:!text-oxide">{ui.backToTop[lang]} &uarr;</a>
+      <p class="label whitespace-nowrap md:ml-auto">
+        <span>Klaten, ID</span>
+        <span aria-hidden="true" class="mx-1.5">·</span>
+        <time data-local-time class="font-mono tabular-nums">--:-- -- UTC +7</time>
+      </p>
     </div>
   </div>
 </footer>

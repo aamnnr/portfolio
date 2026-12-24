@@ -16,6 +16,8 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: 'always',
+  // Halaman tujuan diambil saat tautan disorot, jadi transisi antarhalaman langsung mulai saat diklik.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'id'],

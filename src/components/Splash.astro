@@ -1,0 +1,37 @@
+---
+import { site, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<!-- Splash + preloader kunjungan pertama. Tersembunyi secara bawaan; tampil hanya bila
+     skrip di <head> memasang kelas `splash` (sekali per sesi, bukan untuk reduced motion).
+     Dekoratif: isi halaman di bawahnya sudah lengkap untuk pembaca layar dan mesin pencari. -->
+<div class="splash-screen" data-splash aria-hidden="true">
+  <div class="absolute inset-0 bg-paper" data-splash-sheet>
+    <div class="grid-paper absolute inset-0 opacity-[0.55]"></div>
+  </div>
+
+  <div class="absolute inset-0 grid place-content-center justify-items-center gap-5">
+    <svg viewBox="4 8 24 16" class="splash-fade h-16 w-24 overflow-visible" fill="none" stroke-width="1.5">
+      <circle class="splash-node" cx="9" cy="16" r="3" stroke="var(--color-oxide)"></circle>
+      <path class="splash-wire" pathLength="1" d="M12 16h8" stroke="var(--color-oxide)"></path>
+      <path class="splash-wire splash-wire-b" pathLength="1" d="M20 10v12" stroke="var(--color-oxide)"></path>
+      <rect class="splash-block" x="20" y="12" width="6" height="8" fill="var(--color-ink)"></rect>
+    </svg>
+    <span class="splash-name-in">
+      <span class="splash-name inline-block font-mono text-2xl font-medium tracking-tight" data-splash-name>{site.name}</span>
+    </span>
+  </div>
+
+  <div class="splash-fade absolute inset-x-0 bottom-0 mx-auto flex max-w-6xl items-center gap-4 px-gutter pb-8">
+    <span class="label">{lang === 'en' ? 'Loading' : 'Memuat'}</span>
+    <span class="relative h-px flex-1 bg-rule">
+      <span class="absolute inset-0 origin-left bg-oxide" style="transform: scaleX(0)" data-splash-bar></span>
+    </span>
+    <span class="label !text-ink tabular-nums"><span data-splash-pct>000</span>%</span>
+  </div>
+</div>

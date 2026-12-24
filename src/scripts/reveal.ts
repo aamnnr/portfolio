@@ -1,9 +1,11 @@
 /**
- * Reveal halus saat elemen masuk viewport, plus penanda section aktif di nav.
+ * Elemen muncul saat masuk viewport: fade + spring, stagger, judul per kata, dan
+ * pindaian gambar. Kurva dan durasinya di styles/motion.css.
  * Semuanya progresif: tanpa JS halaman tetap lengkap (lihat `.no-js .reveal`).
  */
-
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reduceMotion } from './lib/env';
+import { mountRoll, roll } from './lib/roll';
+import { splashDone } from './splash';
 
 /* Judul yang naik kata demi kata ---------------------------------------- */
 
@@ -46,15 +48,40 @@ const splitWords = (el: HTMLElement) => {
 // lalu menghilang sebelum animasinya mulai.
 document
   .querySelectorAll<HTMLElement>('[data-split]')
-  .forEach((el) => (reduceMotion ? el.classList.add('is-split') : splitWords(el)));
+  .forEach((el) => {
+    // Judul yang datang sebagai shared element sudah bergerak dari halaman asal;
+    // memecahnya lagi akan menyembunyikannya di tengah perjalanan.
+    const arriving = el.hasAttribute('data-vt-title') && document.documentElement.classList.contains('vt-arrive');
+    if (reduceMotion || arriving) el.classList.add('is-split');
+    else splitWords(el);
+  });
 
 // `.stagger` memunculkan anak-anaknya berurutan; `.scan` membuka gambar dari atas;
 // `[data-split]` menaikkan kata-kata judul; `.accent` menggambar garis ukurnya.
 const revealables = document.querySelectorAll<HTMLElement>('.reveal, .stagger, .scan, [data-split], .accent');
 
 document.querySelectorAll<HTMLElement>('.stagger').forEach((group) => {
-  Array.from(group.children).forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));
+  // Urutan dibatasi supaya butir terakhir daftar panjang tidak menunggu lebih dari ±0,6 detik.
+  Array.from(group.children).forEach((child, i) =>
+    (child as HTMLElement).style.setProperty('--i', String(Math.min(i, 9))),
+  );
 });
+
+/** Gambar pindaian menunggu berkasnya termuat; sementara itu bingkainya berpendar (skeleton). */
+const show = (el: HTMLElement) => {
+  const img = el.classList.contains('scan') ? el.querySelector('img') : null;
+  if (!img || img.complete) {
+    el.classList.add('is-visible');
+    return;
+  }
+  el.classList.add('is-waiting');
+  const ready = () => {
+    el.classList.remove('is-waiting');
+    el.classList.add('is-visible');
+  };
+  img.addEventListener('load', ready, { once: true });
+  img.addEventListener('error', ready, { once: true });
+};
 
 if (reduceMotion || !('IntersectionObserver' in window)) {
   revealables.forEach((el) => el.classList.add('is-visible'));
@@ -63,7 +90,7 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
+        show(entry.target as HTMLElement);
         observer.unobserve(entry.target);
       }
     },
@@ -72,88 +99,21 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
     // pun selain 0 membuatnya terkunci pada opacity 0.
     { rootMargin: '0px 0px -12% 0px', threshold: 0 },
   );
-  revealables.forEach((el) => observer.observe(el));
-}
+  // Gambar yang terpotong habis oleh clip-path dianggap "tak terlihat" oleh pemuat lazy
+  // browser dan tidak pernah diunduh. Jadi unduhannya dipicu di sini, satu layar lebih awal.
+  const fetcher = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.querySelector('img')?.setAttribute('loading', 'eager');
+        fetcher.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '100% 0px' },
+  );
+  document.querySelectorAll('.scan').forEach((el) => fetcher.observe(el));
 
-/* Tema ------------------------------------------------------------------- */
-
-const root = document.documentElement;
-
-document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
-  const sync = () => {
-    const dark = root.getAttribute('data-theme') === 'dark';
-    button.setAttribute('aria-pressed', String(dark));
-  };
-  sync();
-  button.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      /* penyimpanan diblokir — tema tetap berlaku untuk sesi ini */
-    }
-    sync();
-  });
-});
-
-/* Penyaring kategori proyek ---------------------------------------------- */
-
-const filterRoot = document.querySelector<HTMLElement>('[data-filter-root]');
-
-if (filterRoot) {
-  const buttons = Array.from(filterRoot.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-  const items = Array.from(filterRoot.querySelectorAll<HTMLElement>('[data-project]'));
-  const counter = filterRoot.querySelector<HTMLElement>('[data-filter-count]');
-  const empty = filterRoot.querySelector<HTMLElement>('[data-filter-empty]');
-  const template = counter?.textContent?.trim().split(/\s+/) ?? [];
-  // "Showing 12 of 12" → simpan kata pembuka dan kata penghubungnya.
-  const showingWord = template[0] ?? 'Showing';
-  const ofWord = template[2] ?? 'of';
-
-  const apply = (key: string) => {
-    let shown = 0;
-    for (const item of items) {
-      const cats = (item.dataset.categories ?? '').split(' ');
-      const on = key === 'all' || cats.includes(key);
-      item.toggleAttribute('hidden', !on);
-      if (on) shown++;
-    }
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.filter === key));
-    }
-    if (counter) counter.textContent = `${showingWord} ${shown} ${ofWord} ${items.length}`;
-    empty?.toggleAttribute('hidden', shown > 0);
-  };
-
-  for (const button of buttons) {
-    button.addEventListener('click', () => apply(button.dataset.filter!));
-  }
-}
-
-/* Menu mobile ------------------------------------------------------------ */
-
-const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-const menuPanel = document.querySelector<HTMLElement>('[data-menu-panel]');
-
-if (menuButton && menuPanel) {
-  const setOpen = (open: boolean) => {
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuPanel.toggleAttribute('hidden', !open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
-
-  menuButton.addEventListener('click', () => {
-    setOpen(menuButton.getAttribute('aria-expanded') !== 'true');
-  });
-
-  menuPanel.addEventListener('click', (event) => {
-    if ((event.target as HTMLElement).closest('a')) setOpen(false);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setOpen(false);
-  });
+  void splashDone.then(() => revealables.forEach((el) => observer.observe(el)));
 }
 
 /* Jam Klaten (UTC +7) --------------------------------------------------- */
@@ -177,10 +137,13 @@ if (localTime) {
     const minute = parts.find((part) => part.type === 'minute')?.value ?? '--';
     const meridiem =
       parts.find((part) => part.type === 'dayPeriod')?.value.toUpperCase() === 'PM' ? 'p.m.' : 'a.m.';
-    localTime.textContent = `${hour}:${minute} ${meridiem} UTC +7`;
+    // Hanya digit yang berubah yang berputar.
+    roll(localTime, `${hour}:${minute} ${meridiem} UTC +7`);
     localTime.dateTime = now.toISOString();
   };
 
+  localTime.textContent = '0:00 a.m. UTC +7';
+  mountRoll(localTime, true);
   render();
 
   const now = new Date();
@@ -191,6 +154,3 @@ if (localTime) {
     window.setInterval(render, 60_000);
   }, msToNextMinute);
 }
-
-// Menjadikan file ini modul: variabelnya tidak berbagi scope global dengan skrip lain.
-export {};

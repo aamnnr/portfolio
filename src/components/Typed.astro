@@ -1,0 +1,16 @@
+---
+/**
+ * Teks dengan efek ketik (scripts/typed.ts). Teks lengkapnya selalu ada di HTML: ia mengunci
+ * ruang supaya tata letak tidak bergeser, dan itulah yang dibaca pembaca layar & Google.
+ *
+ * Tanpa `phrases` teks diketik sekali. Dengan `phrases`, bagian setelah " — " diketik
+ * bergantian, ditutup teks lengkap yang diam lebih lama sebelum berputar lagi.
+ */
+interface Props {
+  text: string;
+  phrases?: readonly string[];
+}
+const { text, phrases } = Astro.props;
+---
+
+<span class="typed" data-typed data-phrases={phrases && JSON.stringify(phrases)}><span class="typed-full">{text}</span></span>

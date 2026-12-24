@@ -22,7 +22,7 @@ const note = {
 ---
 
 <Section id="services" num={num} title={title ?? sectionTitles.services[lang]} note={showNote ? note : undefined}>
-  <ol class="space-y-px bg-rule">
+  <ol class="space-y-px">
     {
       services.map((service) => (
         <li class="reveal bg-paper" id={service.code.toLowerCase()}>
@@ -30,7 +30,7 @@ const note = {
             <!-- Kepala pesanan -->
             <header class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-rule bg-panel px-5 py-3">
               <span class="font-mono text-xs text-oxide">{service.code}</span>
-              <h3 class="text-lg font-semibold tracking-tight">{service.title[lang]}</h3>
+              <h3 class="text-lg font-semibold tracking-tight" data-vt-title={service.code.toLowerCase()}>{service.title[lang]}</h3>
               <span class="label ml-auto">{service.timeline[lang]}</span>
             </header>
 
@@ -40,7 +40,7 @@ const note = {
               <div class="mt-6 grid gap-px bg-rule md:grid-cols-2">
                 <div class="bg-paper pt-4 md:pt-0 md:pr-5">
                   <h4 class="label">{ui.scopeBlock[lang]}</h4>
-                  <ul class="mt-2.5 space-y-1.5">
+                  <ul class="stagger mt-2.5 space-y-1.5">
                     {service.scope[lang].map((entry) => (
                       <li class="flex gap-3 text-sm leading-relaxed">
                         <span class="mt-2 size-1 shrink-0 bg-faint" aria-hidden="true" />
@@ -52,7 +52,7 @@ const note = {
 
                 <div class="bg-paper pt-4 md:pt-0 md:pl-5">
                   <h4 class="label">{ui.deliverablesBlock[lang]}</h4>
-                  <ul class="mt-2.5 space-y-1.5">
+                  <ul class="stagger mt-2.5 space-y-1.5">
                     {service.deliverables[lang].map((entry) => (
                       <li class="flex gap-3 text-sm leading-relaxed">
                         <span class="mt-1.5 font-mono text-[0.625rem] text-oxide" aria-hidden="true">
@@ -78,10 +78,10 @@ const note = {
                   return project ? (
                     <a
                       href={projectPath(slug, lang)}
-                      class="group inline-flex items-baseline gap-2 border border-rule px-2.5 py-1 text-xs transition-colors hover:border-ink"
+                      class="chip inline-flex items-baseline gap-2 border border-rule px-2.5 py-1 text-xs hover:border-ink"
                     >
                       <span class="font-mono text-[0.625rem] text-oxide">{projectIndex(slug)}</span>
-                      <span>{project.title[lang]}</span>
+                      <span data-vt-title={slug}>{project.title[lang]}</span>
                     </a>
                   ) : null;
                 })}
@@ -96,7 +96,7 @@ const note = {
   <!-- Cara kerja: satu alur untuk semua layanan -->
   <div class="reveal mt-12 border-t border-rule pt-6">
     <p class="label mb-6">{ui.howItWorks[lang]}</p>
-    <ol class="grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-4">
+    <ol class="stagger grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-4">
       {
         workflow.map((phase, i) => (
           <li class="bg-paper p-4">
@@ -113,10 +113,11 @@ const note = {
     <p class="max-w-xl text-sm leading-relaxed text-muted text-pretty">{servicesNote[lang]}</p>
     <a
       href={pagePath('contact', lang)}
-      class="ml-auto inline-flex items-center gap-2.5 border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:border-oxide hover:bg-oxide"
+      data-magnetic
+      class="btn group ml-auto inline-flex items-center gap-2.5 border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper hover:border-oxide hover:bg-oxide"
     >
       {ui.startBrief[lang]}
-      <span class="font-mono">&rarr;</span>
+      <span class="nudge font-mono">&rarr;</span>
     </a>
   </div>
 </Section>

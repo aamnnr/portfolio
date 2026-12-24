@@ -6,6 +6,7 @@ import { services } from '../data/services';
 import { pagePath } from '../i18n/utils';
 import Accent from './Accent.astro';
 import DotPortrait from './DotPortrait.astro';
+import Typed from './Typed.astro';
 
 interface Props {
   lang: Lang;
@@ -47,7 +48,7 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
       </span>
     </div>
 
-    <p class="label mt-10 md:mt-14">{site.role[lang]}</p>
+    <p class="label mt-10 md:mt-14"><Typed text={site.role[lang]} phrases={site.rolePhrases[lang]} /></p>
 
     <h1
       data-split
@@ -64,14 +65,15 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
           <a
             href={pagePath('projects', lang)}
             data-cursor={ui.allWork[lang]}
-            class="group inline-flex items-center gap-2.5 border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:border-oxide hover:bg-oxide"
+            data-magnetic
+            class="btn group inline-flex items-center gap-2.5 border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper hover:border-oxide hover:bg-oxide"
           >
             {hero.ctaWork[lang]}
-            <span class="font-mono transition-transform group-hover:translate-x-0.5">&rarr;</span>
+            <span class="nudge font-mono">&rarr;</span>
           </a>
           <a
             href={pagePath('services', lang)}
-            class="inline-flex items-center gap-2.5 border border-rule px-5 py-2.5 text-sm font-medium transition-colors hover:border-ink"
+            class="btn inline-flex items-center gap-2.5 border border-rule px-5 py-2.5 text-sm font-medium hover:border-ink"
           >
             {hero.ctaServices[lang]}
           </a>
@@ -98,15 +100,15 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
         <dl class="stagger divide-y divide-rule-soft">
           {
             [
-              { k: lang === 'en' ? 'Systems shipped' : 'Sistem selesai', v: String(projects.length).padStart(2, '0'), from: 0 },
-              { k: lang === 'en' ? 'Services offered' : 'Layanan ditawarkan', v: String(services.length).padStart(2, '0'), from: 0 },
-              { k: lang === 'en' ? 'Building since' : 'Membangun sejak', v: '2024' },
+              { k: lang === 'en' ? 'Systems shipped' : 'Sistem selesai', v: String(projects.length).padStart(2, '0'), roll: true },
+              { k: lang === 'en' ? 'Services offered' : 'Layanan ditawarkan', v: String(services.length).padStart(2, '0'), roll: true },
+              { k: lang === 'en' ? 'Building since' : 'Membangun sejak', v: '2024', roll: true },
               { k: lang === 'en' ? 'Base' : 'Domisili', v: 'Klaten, ID' },
             ].map((row) => (
               <div class="flex items-baseline justify-between gap-4 px-4 py-2.5">
                 <dt class="text-sm text-muted">{row.k}</dt>
-                {/* Angka "dibaca" naik seperti alat ukur saat pertama terlihat */}
-                <dd class="font-mono text-sm tabular-nums" data-count={row.from !== undefined ? row.from : undefined}>{row.v}</dd>
+                {/* Angka berputar ke nilainya saat pertama terlihat (motion.ts) */}
+                <dd class="font-mono text-sm tabular-nums" data-roll={row.roll}>{row.v}</dd>
               </div>
             ))
           }

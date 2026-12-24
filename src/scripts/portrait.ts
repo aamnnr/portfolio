@@ -15,6 +15,7 @@
  * Loop requestAnimationFrame hanya berjalan selama ada yang berubah.
  */
 import { portrait } from '../data/portrait';
+import { splashDone } from './splash';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -237,7 +238,7 @@ function mount(root: HTMLElement) {
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   if (!reduceMotion) {
-    new IntersectionObserver(
+    const seen = new IntersectionObserver(
       (entries) => {
         visible = entries.some((e) => e.isIntersecting);
         // Cetak pertama dimulai saat potret benar-benar terlihat.
@@ -247,7 +248,8 @@ function mount(root: HTMLElement) {
         }
       },
       { threshold: 0.3 },
-    ).observe(root);
+    );
+    void splashDone.then(() => seen.observe(root));
 
     // Sapuan berkala: tidak saat cetak pertama, di-hover, tak terlihat, atau tab disembunyikan.
     window.setInterval(() => {

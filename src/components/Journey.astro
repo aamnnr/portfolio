@@ -89,7 +89,15 @@ const toneClass: Record<Tag['tone'], string> = {
 ---
 
 <Section id="journey" num={num} title={aboutUi.journey[lang]} note={aboutUi.journeyNote[lang]}>
-  <ol class="relative">
+  <ol class="relative" data-timeline>
+    {/* Garis oksida tergambar mengikuti gulir, di atas garis kolom yang samar */}
+    <li
+      class="timeline-line pointer-events-none absolute inset-y-0 left-[calc(6.5rem-1px)] z-[1] hidden w-px bg-oxide md:block"
+      data-timeline-line
+      role="presentation"
+      aria-hidden="true"
+    >
+    </li>
     {
       rows.map((row) => (
         <li class="reveal grid gap-4 md:grid-cols-[6.5rem_1fr] md:gap-8">
@@ -106,7 +114,7 @@ const toneClass: Record<Tag['tone'], string> = {
             <span
               aria-hidden="true"
               class:list={[
-                'absolute top-3 -right-[4.5px] hidden size-2 rotate-45 border md:block',
+                'timeline-dot absolute top-3 -right-[4.5px] z-10 hidden size-2 rotate-45 border md:block',
                 row.tag.tone === 'oxide' ? 'border-oxide bg-oxide' : 'border-faint bg-paper',
               ]}
             />
@@ -139,16 +147,16 @@ const toneClass: Record<Tag['tone'], string> = {
             {row.built.length > 0 && (
               <div class="mt-4">
                 <p class="label">{aboutUi.built[lang]}</p>
-                <ul class="mt-2 flex flex-wrap gap-2">
+                <ul class="stagger mt-2 flex flex-wrap gap-2">
                   {row.built.map((project) => (
                     <li>
                       <a
                         href={projectPath(project.slug, lang)}
                         data-cursor={projectIndex(project.slug)}
-                        class="group inline-flex items-baseline gap-2 border border-rule bg-panel px-2.5 py-1.5 text-sm transition-colors hover:border-oxide"
+                        class="chip group inline-flex items-baseline gap-2 border border-rule bg-panel px-2.5 py-1.5 text-sm hover:border-oxide"
                       >
                         <span class="font-mono text-[0.625rem] text-oxide">{projectIndex(project.slug)}</span>
-                        <span class="transition-colors group-hover:text-oxide">{project.title[lang]}</span>
+                        <span class="transition-colors group-hover:text-oxide" data-vt-title={project.slug}>{project.title[lang]}</span>
                       </a>
                     </li>
                   ))}

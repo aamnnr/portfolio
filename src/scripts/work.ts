@@ -8,6 +8,8 @@
  * pernah melaporkannya.
  */
 
+import { mountRoll, roll } from './lib/roll';
+
 const root = document.querySelector<HTMLElement>('[data-work]');
 
 if (root) {
@@ -16,14 +18,22 @@ if (root) {
   const bar = root.querySelector<HTMLElement>('[data-work-progress]');
   const counter = root.querySelector<HTMLElement>('[data-work-current]');
   const list = items[0]?.parentElement;
+  const marker = root.querySelector<HTMLElement>('[data-work-marker]');
   let active = -1;
+  if (counter) mountRoll(counter);
 
   const setActive = (i: number) => {
     if (i === active) return;
     active = i;
     const slug = items[i]?.dataset.workItem;
     links.forEach((link) => link.toggleAttribute('data-active', link.dataset.workLink === slug));
-    if (counter) counter.textContent = String(i + 1).padStart(2, '0');
+    if (counter) roll(counter, String(i + 1).padStart(2, '0'));
+    // Satu penanda yang meluncur dari baris ke baris (layout animation).
+    const link = links.find((l) => l.dataset.workLink === slug);
+    if (marker && link) {
+      marker.style.translate = `0 ${link.offsetTop}px`;
+      marker.style.height = `${link.offsetHeight}px`;
+    }
   };
 
   let queued = false;
@@ -53,6 +63,3 @@ if (root) {
   window.addEventListener('resize', onScroll, { passive: true });
   update();
 }
-
-// Menjadikan file ini modul: variabelnya tidak berbagi scope global dengan skrip lain.
-export {};

@@ -33,15 +33,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </h2>
       </div>
       <p class="label pb-1">{note}</p>
-      <a href={pagePath('projects', lang)} class="link-underline ml-auto pb-1 font-mono text-sm text-oxide">
-        {ui.allWork[lang]} <span class="text-faint">{pad(projects.length)}</span> &rarr;
+      <a href={pagePath('projects', lang)} class="group link-underline ml-auto pb-1 font-mono text-sm text-oxide">
+        {ui.allWork[lang]} <span class="text-faint">{pad(projects.length)}</span> <span class="nudge">&rarr;</span>
       </a>
     </div>
 
     <div class="mt-12 grid gap-12 md:grid-cols-[15rem_1fr] md:gap-14" data-work>
       <!-- Indeks yang menempel -->
       <nav class="hidden md:sticky md:top-24 md:block md:self-start" aria-label={sectionTitles.projects[lang]}>
-        <ol class="border-t border-rule">
+        <ol class="relative border-t border-rule">
+          <li class="work-marker" data-work-marker role="presentation" aria-hidden="true"></li>
           {
             picks.map((project) => (
               <li>
@@ -88,8 +89,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
                         height={cover.height}
                         loading="lazy"
                         decoding="async"
-                        class="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
-                        style={`view-transition-name: cover-${project.slug}`}
+                        class="h-auto w-full group-hover:scale-[1.02]"
+                        data-vt-cover={project.slug}
                       />
                       <span class="absolute top-3 left-3 border border-rule bg-paper/90 px-1.5 py-0.5 font-mono text-[0.625rem] text-oxide">
                         {projectIndex(project.slug)}
@@ -104,7 +105,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   </div>
                   <h3
                     class="mt-2 text-[clamp(1.5rem,2.8vw,2.125rem)] leading-tight font-semibold tracking-[-0.02em] text-balance transition-colors group-hover:text-oxide"
-                    style={`view-transition-name: title-${project.slug}`}
+                    data-vt-title={project.slug}
                   >
                     {project.title[lang]}
                   </h3>
@@ -113,7 +114,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   </p>
                   <span class="mt-4 inline-flex items-center gap-2 font-mono text-xs text-oxide">
                     {ui.openSpec[lang]}
-                    <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                    <span class="nudge">&rarr;</span>
                   </span>
                 </a>
               </li>

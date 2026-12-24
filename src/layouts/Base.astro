@@ -1,11 +1,13 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
 import { site, type Lang } from '../data/site';
 import { meta } from '../data/content';
 import { services } from '../data/services';
 import { localePath, absolute, clampDescription, personId } from '../i18n/utils';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Splash from '../components/Splash.astro';
 
 interface Props {
   lang: Lang;
@@ -176,6 +178,127 @@ const ld = { '@context': 'https://schema.org', '@graph': [personLd, websiteLd, .
         } catch (e) {}
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        // Splash sekali per sesi tab. Bila penyimpanan diblokir, splash dilewati
+        // daripada muncul lagi di setiap halaman. Jaringan 2G / hemat data juga dilewati.
+        try {
+          if (!sessionStorage.getItem('splash')) {
+            sessionStorage.setItem('splash', '1');
+            var net = navigator.connection || {};
+            var slow = net.saveData || /2g/.test(net.effectiveType || '');
+            if (!slow && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('splash');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Opt-in transisi antarhalaman harus inline: di berkas CSS eksternal aturannya bisa
+         terlambat terbaca saat paint pertama, lalu Chrome membatalkan transisinya. -->
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <script is:inline>
+      // Shared element antarhalaman. Harus berada di <head>: `pagereveal` terjadi sebelum
+      // paint pertama. Hanya pasangan yang relevan yang diberi view-transition-name:
+      // proyek (dari slug di URL) atau layanan (dari #kode) yang dituju atau ditinggalkan.
+      (function () {
+        if (!('onpagereveal' in window)) return;
+        var KINDS = ['cover', 'title'];
+        var ORDER = [['projects', 'proyek'], ['services', 'layanan'], ['about', 'profil'], ['contact', 'kontak']];
+        var clicked = null;
+
+        function parse(href) {
+          var url = new URL(href, location.href);
+          var parts = url.pathname.split('/').filter(Boolean);
+          var lang = parts[0] === 'id' ? 'id' : 'en';
+          if (lang === 'id') parts.shift();
+          var rank = 0;
+          ORDER.forEach(function (names, i) {
+            if (names.indexOf(parts[0]) >= 0) rank = i + 1;
+          });
+          var slug = rank === 1 && parts[1];
+          return { lang: lang, rank: rank, detail: !!slug, key: slug || (rank === 2 && url.hash.slice(1)) || null };
+        }
+        function direction(from, to) {
+          if (from.lang !== to.lang) return 'swap';
+          if (from.detail !== to.detail) return to.detail ? 'deeper' : 'shallower';
+          return to.rank < from.rank ? 'back' : 'forward';
+        }
+        function clear() {
+          document.querySelectorAll('.vt-live').forEach(function (el) {
+            el.classList.remove('vt-live');
+            el.style.viewTransitionName = '';
+          });
+        }
+        function name(key) {
+          clear();
+          if (!key) return;
+          KINDS.forEach(function (kind) {
+            var all = [].slice.call(document.querySelectorAll('[data-vt-' + kind + '="' + CSS.escape(key) + '"]'));
+            all = all.filter(function (el) {
+              return el.getClientRects().length > 0;
+            });
+            var pick =
+              all.find(function (el) {
+                return clicked && clicked.contains(el);
+              }) ||
+              all.find(function (el) {
+                var r = el.getBoundingClientRect();
+                return r.bottom > 0 && r.top < innerHeight;
+              });
+            if (!pick) return;
+            pick.classList.add('vt-live');
+            pick.style.viewTransitionName = 'vt-' + kind;
+          });
+        }
+        function arriving() {
+          try {
+            var from = sessionStorage.getItem('vt-from');
+            return from && parse(from);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        var here = parse(location.href);
+        var origin = arriving();
+        if (origin && here.detail && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('vt-arrive');
+        }
+
+        addEventListener('click', function (event) {
+          clicked = event.target.closest && event.target.closest('a');
+        }, true);
+
+        addEventListener('pageswap', function (event) {
+          if (!event.viewTransition || !event.activation) return;
+          var to = parse(event.activation.entry.url);
+          var from = parse(location.href);
+          try {
+            sessionStorage.setItem('vt-from', location.href);
+          } catch (e) {}
+          name(to.key || from.key);
+        });
+
+        addEventListener('pagereveal', function (event) {
+          var from = arriving();
+          try {
+            sessionStorage.removeItem('vt-from');
+          } catch (e) {}
+          clicked = null;
+          if (!event.viewTransition || !from) return clear();
+          var to = parse(location.href);
+          // Lembar layanan yang dituju harus sudah di layar agar judulnya bisa berpasangan.
+          var target = to.rank === 2 && to.key && document.getElementById(to.key);
+          if (target) target.scrollIntoView({ behavior: 'instant' });
+          if (event.viewTransition.types) event.viewTransition.types.add(direction(from, to));
+          name(to.key || from.key);
+          event.viewTransition.finished.then(clear, clear);
+        });
       })();
     </script>
 
@@ -183,6 +306,9 @@ const ld = { '@context': 'https://schema.org', '@graph': [personLd, websiteLd, .
   </head>
 
   <body class="bg-paper text-ink antialiased">
+    <Splash lang={lang} />
+    <div class="page-loader" aria-hidden="true"></div>
+
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-panel focus:px-4 focus:py-2 focus:border focus:border-ink"
@@ -212,10 +338,13 @@ const ld = { '@context': 'https://schema.org', '@graph': [personLd, websiteLd, .
     </div>
 
     <script>
+      import '../scripts/splash';
+      import '../scripts/nav';
       import '../scripts/reveal';
       import '../scripts/motion';
       import '../scripts/cursor';
       import '../scripts/work';
+      import '../scripts/typed';
     </script>
   </body>
 </html>

@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<dialog class="lightbox text-ink" data-lightbox aria-label={lang === 'en' ? 'Enlarged figure' : 'Gambar diperbesar'}>
+  <div class="lightbox-stage self-center" data-lightbox-stage></div>
+  <p class="lightbox-ui max-w-2xl text-center text-sm text-muted" data-lightbox-caption></p>
+  <button
+    type="button"
+    class="btn lightbox-ui absolute top-3 right-4 border border-rule bg-panel px-3 py-1.5 font-mono text-xs hover:border-ink"
+  >
+    {lang === 'en' ? 'Close' : 'Tutup'} <span aria-hidden="true">&times;</span>
+  </button>
+</dialog>
+
+<script>
+  import '../scripts/lightbox';
+</script>

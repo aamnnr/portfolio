@@ -30,7 +30,7 @@ const rows = [
     <p class="label mt-3">{contact.note[lang]}</p>
 
     <!-- Dua pembaca, dua pintu masuk, satu alamat yang sama -->
-    <dl class="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2">
+    <dl class="stagger mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2">
       {
         contact.paths.map((path) => (
           <div class="flex flex-col bg-panel p-5">
@@ -41,10 +41,10 @@ const rows = [
                 href={`mailto:${site.email}?subject=${encodeURIComponent(
                   lang === 'en' ? `${path.who.en} — Nur Amin` : `${path.who.id} — Nur Amin`,
                 )}`}
-                class="link-underline inline-flex items-center gap-1.5 font-mono text-xs text-oxide"
+                class="group link-underline inline-flex items-center gap-1.5 font-mono text-xs text-oxide"
               >
                 {lang === 'en' ? 'Write about this' : 'Tulis soal ini'}
-                <span aria-hidden="true">&rarr;</span>
+                <span class="nudge" aria-hidden="true">&rarr;</span>
               </a>
             </dd>
           </div>
@@ -56,7 +56,7 @@ const rows = [
     <!-- Isi pesan yang mempercepat balasan -->
     <div class="mt-6 border border-rule p-5">
       <p class="label">{contact.briefTitle[lang]}</p>
-      <ol class="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+      <ol class="stagger mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
         {
           contact.brief[lang].map((entry, i) => (
             <li class="flex gap-3 text-sm leading-relaxed">
@@ -68,7 +68,7 @@ const rows = [
       </ol>
     </div>
 
-    <dl class="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-3">
+    <dl class="stagger mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-3">
       {
         rows.map((row) => (
           <div class="bg-panel p-4">

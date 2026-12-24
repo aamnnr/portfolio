@@ -23,7 +23,7 @@ const usedIn = (match: string[]) => projects.filter((p) => p.stack.some((s) => m
             <span class="font-mono text-[0.625rem] text-oxide">{String(i + 1).padStart(2, '0')}</span>
             <span class="label !text-ink">{group.layer[lang]}</span>
           </h3>
-          <ul class="flex flex-wrap gap-2">
+          <ul class="stagger flex flex-wrap gap-2">
             {group.items.map((item) => {
               const count = usedIn(item.match);
               return (

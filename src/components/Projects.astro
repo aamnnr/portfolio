@@ -36,12 +36,13 @@ const previews = await Promise.all(
   <div class="mx-auto max-w-6xl px-gutter py-12 md:py-16" data-filter-root>
     <div class="reveal flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-rule pb-4">
       <span class="label mr-1">{ui.filterLabel[lang]}</span>
-      <div role="group" aria-label={ui.filterLabel[lang]} class="flex flex-wrap gap-x-1 gap-y-1">
+      <div role="group" aria-label={ui.filterLabel[lang]} class="relative flex flex-wrap gap-x-1 gap-y-1" data-filter-group>
+        <span class="filter-pill" data-filter-pill aria-hidden="true"></span>
         <button
           type="button"
           data-filter="all"
           aria-pressed="true"
-          class="border border-rule px-2.5 py-1 font-mono text-xs transition-colors hover:border-ink aria-[pressed=true]:border-ink aria-[pressed=true]:bg-ink aria-[pressed=true]:text-paper"
+          class="btn relative border border-rule px-2.5 py-1 font-mono text-xs hover:border-ink aria-[pressed=true]:border-ink aria-[pressed=true]:bg-ink aria-[pressed=true]:text-paper"
         >
           {ui.filterAll[lang]}
           <span class="ml-1 text-[0.625rem] opacity-60">{projects.length}</span>
@@ -53,7 +54,7 @@ const previews = await Promise.all(
               data-filter={cat.key}
               aria-pressed="false"
               title={cat.blurb[lang]}
-              class="border border-rule px-2.5 py-1 font-mono text-xs transition-colors hover:border-ink aria-[pressed=true]:border-ink aria-[pressed=true]:bg-ink aria-[pressed=true]:text-paper"
+              class="btn relative border border-rule px-2.5 py-1 font-mono text-xs hover:border-ink aria-[pressed=true]:border-ink aria-[pressed=true]:bg-ink aria-[pressed=true]:text-paper"
             >
               {cat.label[lang]}
               <span class="ml-1 text-[0.625rem] opacity-60">{countOf(cat.key)}</span>
@@ -62,11 +63,11 @@ const previews = await Promise.all(
         }
       </div>
       <p class="label ml-auto tabular-nums" data-filter-count aria-live="polite">
-        {ui.showing[lang]} {projects.length} {ui.of[lang]} {projects.length}
+        {ui.showing[lang]} <span data-filter-shown>{projects.length}</span> {ui.of[lang]} {projects.length}
       </p>
     </div>
 
-    <ol class="stagger border-b border-rule">
+    <ol class="stagger relative border-b border-rule">
       {
         projects.map((project, i) => {
           const story = storyOf(project.slug);
@@ -78,6 +79,7 @@ const previews = await Promise.all(
                 href={projectPath(project.slug, lang)}
                 data-cursor={ui.openSpec[lang]}
                 data-cursor-img={previews[i]}
+                data-vt-key={project.slug}
                 class="group grid grid-cols-[3.25rem_1fr] gap-x-4 gap-y-3 py-6 md:grid-cols-[3.75rem_1fr_9rem_3.5rem] md:items-baseline md:gap-x-6"
               >
                 <span class="font-mono text-xs text-oxide md:pt-1">{projectIndex(project.slug)}</span>
@@ -85,7 +87,7 @@ const previews = await Promise.all(
                   <span class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span
                       class="text-[clamp(1.25rem,2.4vw,1.75rem)] leading-tight font-semibold tracking-[-0.02em] text-balance transition-colors group-hover:text-oxide"
-                      style={`view-transition-name: title-${project.slug}`}
+                      data-vt-title={project.slug}
                     >
                       {project.title[lang]}
                     </span>
@@ -114,13 +116,14 @@ const previews = await Promise.all(
                       loading="lazy"
                       decoding="async"
                       class="h-auto w-full"
+                      data-vt-cover={project.slug}
                     />
                   </span>
                 )}
                 <span class="label col-start-2 md:col-start-auto">{fields}</span>
                 <span class="label col-start-2 tabular-nums md:col-start-auto md:text-right">
                   {project.year}
-                  <span class="ml-2 hidden text-ink transition-transform group-hover:translate-x-1 md:inline-block">&rarr;</span>
+                  <span class="nudge ml-2 text-ink max-md:hidden">&rarr;</span>
                 </span>
               </a>
             </li>
@@ -135,3 +138,7 @@ const previews = await Promise.all(
     </p>
   </div>
 </section>
+
+<script>
+  import '../scripts/filter';
+</script>

@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../data/site';
 import Accent from './Accent.astro';
+import Typed from './Typed.astro';
 
 interface Props {
   lang: Lang;
@@ -22,7 +23,7 @@ const { title, lead, body } = Astro.props;
   </div>
   <div class="relative mx-auto max-w-6xl px-gutter pt-28 pb-14 md:pt-36 md:pb-20">
     <div class="flex items-baseline gap-3 border-b border-rule pb-4">
-      <span class="label">{title}</span>
+      <span class="label"><Typed text={title} /></span>
     </div>
     <h1
       data-split

@@ -20,7 +20,6 @@ const page = pagePath('services', lang);
         <li>
           <a
             href={`${page}#${service.code.toLowerCase()}`}
-            data-cursor={ui.allServices[lang]}
             class="group grid gap-x-6 gap-y-2 border-b border-rule py-6 md:grid-cols-[3.5rem_1fr_auto]"
           >
             <span class="font-mono text-xs text-oxide md:pt-1.5">{service.code}</span>

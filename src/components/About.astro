@@ -1,6 +1,6 @@
 ---
 import { site, type Lang } from '../data/site';
-import { about, aboutUi, experience, hero, sectionTitles } from '../data/content';
+import { about, aboutUi, experience, sectionTitles } from '../data/content';
 import Section from './Section.astro';
 import DotPortrait from './DotPortrait.astro';
 
@@ -19,11 +19,6 @@ const plate = [
   ...about.facts.map((f) => ({ k: f.k[lang], v: f.v[lang] })),
 ];
 
-// "Kode batang" dekoratif yang diturunkan dari nama — tetap sama di setiap build.
-const bars = Array.from(`${site.name} ${site.handle}`).map((ch, i) => ({
-  w: (ch.charCodeAt(0) % 3) + 1,
-  gap: ((ch.charCodeAt(0) + i) % 2) + 1,
-}));
 ---
 
 <Section id="about" num={num} title={sectionTitles.about[lang]}>
@@ -45,7 +40,7 @@ const bars = Array.from(`${site.name} ${site.handle}`).map((ch, i) => ({
     >
       <div class="flex items-center justify-between border-b border-ink/80 px-4 py-2">
         <span class="label !text-ink">{aboutUi.nameplate[lang]}</span>
-        <span class="font-mono text-[0.625rem] text-oxide tabular-nums" data-dot-readout>NA-{site.revision}</span>
+        <span class="font-mono text-xs text-oxide tabular-nums" data-dot-readout>NA-{site.revision}</span>
       </div>
 
       <DotPortrait
@@ -55,19 +50,16 @@ const bars = Array.from(`${site.name} ${site.handle}`).map((ch, i) => ({
 
       <div class="flex items-center justify-between border-y border-rule px-3 py-2">
         <span class="label">{site.handle}</span>
-        <span class="flex items-center gap-1.5">
-          <span class="relative flex size-1.5">
-            <span class="absolute inline-flex size-full animate-ping rounded-full bg-oxide opacity-60"></span>
-            <span class="relative inline-flex size-1.5 rounded-full bg-oxide"></span>
-          </span>
-          <span class="font-mono text-[0.5625rem] tracking-widest text-oxide uppercase">{aboutUi.status[lang]}</span>
+        <span class="flex items-center gap-2">
+          <span class="size-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
+          <span class="font-mono text-xs text-oxide">{aboutUi.status[lang]}</span>
         </span>
       </div>
 
       <dl class="stagger divide-y divide-rule-soft">
         {
           plate.map((row) => (
-            <div class="px-4 py-2.5">
+            <div class="px-4 py-3">
               <dt class="label">{row.k}</dt>
               <dd class="mt-0.5 text-sm">{row.v}</dd>
             </div>
@@ -75,12 +67,6 @@ const bars = Array.from(`${site.name} ${site.handle}`).map((ch, i) => ({
         }
       </dl>
 
-      <div class="flex items-end justify-between gap-3 border-t border-rule px-4 py-3" aria-hidden="true">
-        <span class="flex h-7 items-stretch">
-          {bars.map((bar) => <span class="bg-ink" style={`width:${bar.w}px; margin-right:${bar.gap}px`} />)}
-        </span>
-        <span class="font-mono text-[0.5625rem] leading-tight text-faint">{hero.status[lang]}</span>
-      </div>
     </aside>
   </div>
 </Section>

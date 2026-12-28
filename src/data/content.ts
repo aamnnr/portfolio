@@ -80,8 +80,8 @@ export const hero: {
   status: { en: 'Open to a role · or a commission', id: 'Terbuka untuk posisi · atau proyek' },
   // Bagian di dalam [kurung siku] menjadi aksen (lihat components/Accent.astro).
   statement: {
-    en: 'From the sensor to the screen, built as [one system].',
-    id: 'Dari sensor sampai layar, dibangun sebagai [satu sistem].',
+    en: 'From the sensor to the screen, built as [one system]',
+    id: 'Dari sensor sampai layar, dibangun sebagai [satu sistem]',
   },
   // {n} diganti jumlah proyek saat build, supaya angkanya tidak pernah basi.
   sub: {
@@ -364,8 +364,8 @@ export const contact: {
     id: 'Ada dua jenis pesan yang sampai ke sini. Yang pertama tawaran posisi — idealnya yang memperlakukan data, sistem di sekitarnya, dan orang yang membacanya sebagai satu persoalan. Yang kedua sesuatu yang perlu Anda bangun. Apa pun itu, deskripsi singkat sudah cukup untuk memulai — satu alamat, tanpa formulir.',
   },
   note: {
-    en: 'Usually replies within a day.',
-    id: 'Biasanya dibalas dalam sehari.',
+    en: 'Usually replies within a day',
+    id: 'Biasanya dibalas dalam sehari',
   },
   paths: [
     {
@@ -490,7 +490,7 @@ export const featured: string[] = [
 export const pageIntro: Record<'projects' | 'services' | 'about' | 'contact', { title: T; lead: T; body: T }> = {
   projects: {
     title: { en: 'Work', id: 'Karya' },
-    lead: { en: 'Every system, [one sheet each].', id: 'Setiap sistem, [satu lembar].' },
+    lead: { en: 'Every system, [one sheet each]', id: 'Setiap sistem, [satu lembar]' },
     body: {
       en: 'All {n} projects on one index. Each opens to the problem it solved, how it was built, and the spec sheet behind it.',
       id: 'Seluruh {n} proyek dalam satu indeks. Masing-masing terbuka ke persoalan yang diselesaikan, cara membangunnya, dan lembar spesifikasinya.',
@@ -498,7 +498,7 @@ export const pageIntro: Record<'projects' | 'services' | 'about' | 'contact', { 
   },
   services: {
     title: { en: 'Services', id: 'Layanan' },
-    lead: { en: 'Work I take on, [written as order sheets].', id: 'Pekerjaan yang saya terima, [ditulis sebagai lembar pesanan].' },
+    lead: { en: 'Work I take on, [written as order sheets]', id: 'Pekerjaan yang saya terima, [ditulis sebagai lembar pesanan]' },
     body: {
       en: 'What is inside the scope, what you receive at the end, where it stops, and where I have done it before.',
       id: 'Apa yang ada di dalam lingkup, apa yang Anda terima di akhir, di mana batasnya, dan di mana saya pernah mengerjakannya.',
@@ -506,7 +506,7 @@ export const pageIntro: Record<'projects' | 'services' | 'about' | 'contact', { 
   },
   contact: {
     title: { en: 'Contact', id: 'Kontak' },
-    lead: { en: 'Tell me what has to [talk to what].', id: 'Ceritakan apa yang harus [terhubung ke apa].' },
+    lead: { en: 'Tell me what has to [talk to what]', id: 'Ceritakan apa yang harus [terhubung ke apa]' },
     body: {
       en: 'Two kinds of message land here: a role, or something you need built. A short description is enough to start — one address, no form to fill in.',
       id: 'Ada dua jenis pesan yang sampai ke sini: tawaran posisi, atau sesuatu yang perlu Anda bangun. Deskripsi singkat sudah cukup untuk memulai — satu alamat, tanpa formulir.',
@@ -514,7 +514,7 @@ export const pageIntro: Record<'projects' | 'services' | 'about' | 'contact', { 
   },
   about: {
     title: { en: 'About', id: 'Profil' },
-    lead: { en: 'Responsible for [the whole build].', id: 'Bertanggung jawab atas [seluruh jalurnya].' },
+    lead: { en: 'Responsible for [the whole build]', id: 'Bertanggung jawab atas [seluruh jalurnya]' },
     body: {
       en: 'Background, the tools I reach for, where I have worked, and what I studied.',
       id: 'Latar belakang, alat yang saya pakai, tempat saya bekerja, dan apa yang saya pelajari.',

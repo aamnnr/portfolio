@@ -1,6 +1,6 @@
 /**
  * Indeks "Karya terpilih" di beranda: menandai proyek yang sedang terlihat,
- * memperbarui penghitung 01 / 05, dan mengisi garis progres sepanjang daftar.
+ * memperbarui penghitung 1 / 5, dan mengisi garis progres sepanjang daftar.
  * Tanpa JS, indeks tetap berupa daftar jangkar biasa.
  *
  * Dihitung dari posisi gulir, bukan IntersectionObserver: gulir cepat bisa
@@ -27,7 +27,7 @@ if (root) {
     active = i;
     const slug = items[i]?.dataset.workItem;
     links.forEach((link) => link.toggleAttribute('data-active', link.dataset.workLink === slug));
-    if (counter) roll(counter, String(i + 1).padStart(2, '0'));
+    if (counter) roll(counter, String(i + 1));
     // Satu penanda yang meluncur dari baris ke baris (layout animation).
     const link = links.find((l) => l.dataset.workLink === slug);
     if (marker && link) {

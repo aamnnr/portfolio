@@ -1,9 +1,9 @@
 /**
  * Perbesar gambar proyek (shared element): gambar terangkat dari halaman ke tengah
- * layar dengan spring, dan kembali ke tempat asalnya saat ditutup. Memakai <dialog>
+ * layar, dan kembali ke tempat asalnya saat ditutup. Memakai <dialog>
  * supaya fokus, Esc, dan pembaca layar ditangani browser.
  */
-import { reduceMotion, springEase } from './lib/env';
+import { reduceMotion, EASE } from './lib/env';
 
 const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
 
@@ -60,7 +60,7 @@ if (dialog) {
     if (reduceMotion) return;
     const from = onto(img);
     img.style.visibility = 'hidden';
-    stage.animate([{ transform: from }, { transform: 'none' }], { duration: 620, easing: springEase() });
+    stage.animate([{ transform: from }, { transform: 'none' }], { duration: 620, easing: EASE });
   };
 
   const close = () => {

@@ -40,7 +40,7 @@ const note = {
               <div class="mt-6 grid gap-px bg-rule md:grid-cols-2">
                 <div class="bg-paper pt-4 md:pt-0 md:pr-5">
                   <h4 class="label">{ui.scopeBlock[lang]}</h4>
-                  <ul class="stagger mt-2.5 space-y-1.5">
+                  <ul class="stagger mt-3 space-y-2">
                     {service.scope[lang].map((entry) => (
                       <li class="flex gap-3 text-sm leading-relaxed">
                         <span class="mt-2 size-1 shrink-0 bg-faint" aria-hidden="true" />
@@ -52,10 +52,10 @@ const note = {
 
                 <div class="bg-paper pt-4 md:pt-0 md:pl-5">
                   <h4 class="label">{ui.deliverablesBlock[lang]}</h4>
-                  <ul class="stagger mt-2.5 space-y-1.5">
+                  <ul class="stagger mt-3 space-y-2">
                     {service.deliverables[lang].map((entry) => (
                       <li class="flex gap-3 text-sm leading-relaxed">
-                        <span class="mt-1.5 font-mono text-[0.625rem] text-oxide" aria-hidden="true">
+                        <span class="mt-1 font-mono text-xs text-oxide" aria-hidden="true">
                           &#10003;
                         </span>
                         <span>{entry}</span>
@@ -78,9 +78,9 @@ const note = {
                   return project ? (
                     <a
                       href={projectPath(slug, lang)}
-                      class="chip inline-flex items-baseline gap-2 border border-rule px-2.5 py-1 text-xs hover:border-ink"
+                      class="chip inline-flex items-baseline gap-2 border border-rule px-3 py-1 text-xs hover:border-ink"
                     >
-                      <span class="font-mono text-[0.625rem] text-oxide">{projectIndex(slug)}</span>
+                      <span class="font-mono text-xs text-oxide">{projectIndex(slug)}</span>
                       <span data-vt-title={slug}>{project.title[lang]}</span>
                     </a>
                   ) : null;
@@ -100,7 +100,7 @@ const note = {
       {
         workflow.map((phase, i) => (
           <li class="bg-paper p-4">
-            <span class="font-mono text-[0.625rem] text-oxide">{String(i + 1).padStart(2, '0')}</span>
+            <span class="font-mono text-xs text-oxide">{String(i + 1).padStart(2, '0')}</span>
             <p class="mt-1 font-medium">{phase.step[lang]}</p>
             <p class="mt-1 text-sm leading-relaxed text-muted">{phase.detail[lang]}</p>
           </li>
@@ -113,8 +113,7 @@ const note = {
     <p class="max-w-xl text-sm leading-relaxed text-muted text-pretty">{servicesNote[lang]}</p>
     <a
       href={pagePath('contact', lang)}
-      data-magnetic
-      class="btn group ml-auto inline-flex items-center gap-2.5 border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper hover:border-oxide hover:bg-oxide"
+      class="btn group ml-auto inline-flex items-center gap-2 border border-ink bg-ink px-5 py-3 text-sm font-medium text-paper hover:border-oxide hover:bg-oxide"
     >
       {ui.startBrief[lang]}
       <span class="nudge font-mono">&rarr;</span>

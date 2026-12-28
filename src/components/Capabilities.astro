@@ -20,7 +20,7 @@ const usedIn = (match: string[]) => projects.filter((p) => p.stack.some((s) => m
       capabilities.map((group, i) => (
         <li class="grid gap-3 border-b border-rule py-5 md:grid-cols-[13rem_1fr] md:gap-8">
           <h3 class="flex items-baseline gap-3">
-            <span class="font-mono text-[0.625rem] text-oxide">{String(i + 1).padStart(2, '0')}</span>
+            <span class="font-mono text-xs text-oxide">{String(i + 1).padStart(2, '0')}</span>
             <span class="label !text-ink">{group.layer[lang]}</span>
           </h3>
           <ul class="stagger flex flex-wrap gap-2">
@@ -29,17 +29,17 @@ const usedIn = (match: string[]) => projects.filter((p) => p.stack.some((s) => m
               return (
                 <li
                   class:list={[
-                    'inline-flex items-baseline gap-2 border px-2.5 py-1 text-sm',
+                    'inline-flex items-baseline gap-2 border px-3 py-1 text-sm',
                     item.core ? 'border-oxide' : 'border-rule',
                   ]}
                 >
                   <span>{item.name}</span>
                   {item.core && (
-                    <span class="font-mono text-[0.5625rem] tracking-widest text-oxide uppercase">{ui.core[lang]}</span>
+                    <span class="font-mono text-xs text-oxide">{ui.core[lang]}</span>
                   )}
                   {count > 0 && (
                     <span
-                      class="font-mono text-[0.625rem] text-faint tabular-nums"
+                      class="font-mono text-xs text-faint tabular-nums"
                       title={`${count} ${ui.projectsUsing[lang]}`}
                     >
                       ×{count}

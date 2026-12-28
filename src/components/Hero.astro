@@ -1,12 +1,11 @@
 ---
 import { site, type Lang } from '../data/site';
-import { hero, layers, ui } from '../data/content';
+import { hero, layers } from '../data/content';
 import { projects } from '../data/projects';
 import { services } from '../data/services';
 import { pagePath } from '../i18n/utils';
 import Accent from './Accent.astro';
 import DotPortrait from './DotPortrait.astro';
-import Typed from './Typed.astro';
 
 interface Props {
   lang: Lang;
@@ -20,60 +19,50 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
   <div
     class="grid-paper pointer-events-none absolute inset-0 opacity-[0.55] [mask-image:linear-gradient(to_bottom,black,transparent_92%)]"
     aria-hidden="true"
-    data-parallax="0.18"
   >
   </div>
 
   <!-- Kursor CAD: grid menyala di sekitar kursor + garis bantu yang menempel ke titik grid.
        Hanya aktif untuk mouse (lihat motion.ts); tersembunyi di layar sentuh. -->
   <div class="crosshair pointer-events-none absolute inset-0" aria-hidden="true" data-crosshair>
-    <div class="grid-paper grid-paper-lit absolute inset-0" data-parallax="0.18"></div>
+    <div class="grid-paper grid-paper-lit absolute inset-0"></div>
     <div class="crosshair-x absolute inset-x-0 top-0 h-px"></div>
     <div class="crosshair-y absolute inset-y-0 left-0 w-px"></div>
-    <span class="crosshair-readout absolute top-0 left-0 font-mono text-[0.625rem] tracking-wider tabular-nums" data-crosshair-readout></span>
+    <span class="crosshair-readout absolute top-0 left-0 font-mono text-xs tracking-wider tabular-nums" data-crosshair-readout></span>
   </div>
 
   <div class="relative mx-auto max-w-6xl px-gutter pt-24 pb-16 md:pt-32 md:pb-24">
-    <!-- Baris identitas dokumen -->
+    <!-- Baris identitas: peran di kiri, ketersediaan di kanan -->
     <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-rule pb-4">
-      <span class="label">{site.name}</span>
-      <span class="label">{ui.revision[lang]} {site.revision}</span>
-      <span class="label hidden sm:inline">{site.location[lang]}</span>
-      <span class="ml-auto flex items-center gap-2">
-        <span class="relative flex size-1.5">
-          <span class="absolute inline-flex size-full animate-ping rounded-full bg-oxide opacity-60"></span>
-          <span class="relative inline-flex size-1.5 rounded-full bg-oxide"></span>
-        </span>
-        <span class="label !text-oxide">{hero.status[lang]}</span>
-      </span>
+      <p class="label">{site.role[lang]}</p>
+      <p class="label flex items-center gap-2 !text-oxide sm:ml-auto">
+        <span class="size-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
+        {hero.status[lang]}
+      </p>
     </div>
-
-    <p class="label mt-10 md:mt-14"><Typed text={site.role[lang]} phrases={site.rolePhrases[lang]} /></p>
 
     <h1
       data-split
-      class="mt-5 max-w-5xl lg:max-xl:max-w-[calc(100%-20rem)] text-[clamp(2.5rem,7.2vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-balance"
+      class="mt-12 max-w-5xl md:mt-16 lg:mt-24 lg:max-w-[calc(100%-20rem)] text-[clamp(2.5rem,7.2vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-balance"
     >
       <Accent text={hero.statement[lang]} />
     </h1>
 
-    <div class="mt-10 grid gap-10 md:grid-cols-[1fr_18rem] md:items-end md:gap-16">
+    <div class="mt-10 grid gap-10 md:grid-cols-[1fr_18rem] md:gap-16 lg:items-end">
       <div>
         <p class="reveal max-w-2xl text-lg leading-relaxed text-muted text-pretty">{sub}</p>
 
         <div class="reveal mt-9 flex flex-wrap items-center gap-3">
           <a
             href={pagePath('projects', lang)}
-            data-cursor={ui.allWork[lang]}
-            data-magnetic
-            class="btn group inline-flex items-center gap-2.5 border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper hover:border-oxide hover:bg-oxide"
+            class="btn group inline-flex items-center gap-2 border border-ink bg-ink px-5 py-3 text-sm font-medium text-paper hover:border-oxide hover:bg-oxide"
           >
             {hero.ctaWork[lang]}
             <span class="nudge font-mono">&rarr;</span>
           </a>
           <a
             href={pagePath('services', lang)}
-            class="btn inline-flex items-center gap-2.5 border border-rule px-5 py-2.5 text-sm font-medium hover:border-ink"
+            class="btn inline-flex items-center gap-2 border border-rule px-5 py-3 text-sm font-medium hover:border-ink"
           >
             {hero.ctaServices[lang]}
           </a>
@@ -88,7 +77,7 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
         <div class="group relative md:mb-4 lg:absolute lg:right-0 lg:bottom-full lg:mb-0 lg:w-full lg:max-xl:inset-x-6 lg:max-xl:w-auto">
           <DotPortrait label={lang === 'en' ? `Dot-matrix portrait of ${site.name}` : `Potret dot-matrix ${site.name}`} />
           <span
-            class="pointer-events-none absolute top-0 right-0 hidden font-mono text-[0.625rem] text-faint tabular-nums opacity-0 transition-opacity group-hover:opacity-100 md:block"
+            class="pointer-events-none absolute top-0 right-0 hidden font-mono text-xs text-faint tabular-nums opacity-0 transition-opacity group-hover:opacity-100 md:block"
             aria-hidden="true"
             data-dot-readout
           ></span>
@@ -100,12 +89,12 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
         <dl class="stagger divide-y divide-rule-soft">
           {
             [
-              { k: lang === 'en' ? 'Systems shipped' : 'Sistem selesai', v: String(projects.length).padStart(2, '0'), roll: true },
-              { k: lang === 'en' ? 'Services offered' : 'Layanan ditawarkan', v: String(services.length).padStart(2, '0'), roll: true },
+              { k: lang === 'en' ? 'Systems shipped' : 'Sistem selesai', v: String(projects.length), roll: true },
+              { k: lang === 'en' ? 'Services offered' : 'Layanan ditawarkan', v: String(services.length), roll: true },
               { k: lang === 'en' ? 'Building since' : 'Membangun sejak', v: '2024', roll: true },
               { k: lang === 'en' ? 'Base' : 'Domisili', v: 'Klaten, ID' },
             ].map((row) => (
-              <div class="flex items-baseline justify-between gap-4 px-4 py-2.5">
+              <div class="flex items-baseline justify-between gap-4 px-4 py-3">
                 <dt class="text-sm text-muted">{row.k}</dt>
                 {/* Angka berputar ke nilainya saat pertama terlihat (motion.ts) */}
                 <dd class="font-mono text-sm tabular-nums" data-roll={row.roll}>{row.v}</dd>
@@ -117,21 +106,17 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
       </div>
     </div>
 
-    <!-- Diagram lapisan sistem. Satu pulsa berjalan dari masukan ke antarmuka,
-         menyalakan tiap lapisan yang dilewatinya — data yang sedang menempuh perjalanannya. -->
-    <figure class="signal relative mt-16 border-t border-rule pt-6 md:mt-24">
+    <!-- Diagram lapisan sistem: dari masukan sampai antarmuka -->
+    <figure class="relative mt-16 border-t border-rule pt-6 md:mt-24">
       <span class="reveal draw-line absolute inset-x-0 -top-px h-px bg-oxide" aria-hidden="true"></span>
       <figcaption class="label mb-6">{hero.figure[lang]}</figcaption>
 
       <div class="relative">
-        <span class="signal-track pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-px lg:block" aria-hidden="true">
-          <span class="signal-pulse absolute top-1/2 left-0 block h-[3px] w-14 -translate-y-1/2"></span>
-        </span>
         <ol class="stagger grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-5">
           {
             layers.map((step, i) => (
-              <li class="signal-node relative bg-paper p-4 lg:p-5" style={`--n: ${i}`}>
-                <span class="signal-num font-mono text-[0.625rem] text-faint">{String(i + 1).padStart(2, '0')}</span>
+              <li class="relative bg-paper p-4 sm:max-lg:last:col-span-2 lg:p-5">
+                <span class="font-mono text-xs text-faint">{String(i + 1).padStart(2, '0')}</span>
                 <p class="mt-1 font-medium">{step.node[lang]}</p>
                 <p class="mt-1 font-mono text-xs leading-relaxed text-muted">{step.note[lang]}</p>
                 {i < layers.length - 1 && (

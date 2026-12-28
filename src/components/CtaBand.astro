@@ -21,13 +21,12 @@ const { lang } = Astro.props;
     <div class="reveal mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
       <a
         href={pagePath('contact', lang)}
-        data-magnetic
-        class="btn group inline-flex items-center gap-2.5 border border-paper bg-paper px-5 py-2.5 text-sm font-medium text-ink hover:border-oxide hover:bg-oxide hover:text-paper"
+        class="btn group inline-flex items-center gap-2 border border-paper bg-paper px-5 py-3 text-sm font-medium text-ink hover:border-oxide hover:bg-oxide"
       >
         {ui.ctaButton[lang]}
         <span class="nudge font-mono">&rarr;</span>
       </a>
-      <a href={`mailto:${site.email}`} data-cursor={lang === 'en' ? 'Write' : 'Tulis'} class="link-underline font-mono text-sm text-paper/80">
+      <a href={`mailto:${site.email}`} class="link-underline font-mono text-sm text-paper/80">
         {site.email}
       </a>
     </div>

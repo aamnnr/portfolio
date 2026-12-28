@@ -1,15 +1,9 @@
-/** Preferensi pengguna & kurva spring yang dipakai bersama semua skrip motion. */
+/** Preferensi pengguna & kurva gerak yang dipakai bersama semua skrip motion. */
 export const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-const FALLBACK = 'cubic-bezier(0.22, 1, 0.36, 1)';
-const linearOk = CSS.supports('transition-timing-function', 'linear(0, 1)');
-
-/** Baca kurva spring dari token CSS (motion.css) supaya CSS dan JS memakai fisika yang sama. */
-export function springEase(name: '--spring' | '--spring-bouncy' | '--spring-smooth' = '--spring'): string {
-  if (!linearOk) return FALLBACK;
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || FALLBACK;
-}
+/** Satu kurva untuk semua gerakan WAAPI; sama dengan --ease di motion.css. */
+export const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 /**
  * Spring 2D yang bisa disela: target boleh berubah di tengah jalan tanpa kehilangan

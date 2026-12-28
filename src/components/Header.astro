@@ -39,7 +39,7 @@ const items = nav.map((item) => {
               <a
                 href={item.href}
                 aria-current={item.current ? 'page' : undefined}
-                class="relative flex items-baseline gap-1.5 py-1 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
+                class="relative flex items-baseline gap-2 py-1 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
               >
                 {item.label[lang]}
                 {/* Bernama view-transition: garisnya meluncur ke menu tujuan saat pindah halaman */}
@@ -58,7 +58,7 @@ const items = nav.map((item) => {
         hreflang={other}
         lang={other}
         title={ui.langSwitch[lang]}
-        class="px-2 py-1 font-mono text-xs tracking-widest text-muted uppercase transition-colors hover:text-oxide"
+        class="px-2 py-1 font-mono text-xs text-muted uppercase transition-colors hover:text-oxide"
       >
         {other}
       </a>

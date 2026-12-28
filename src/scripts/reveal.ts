@@ -1,5 +1,5 @@
 /**
- * Elemen muncul saat masuk viewport: fade + spring, stagger, judul per kata, dan
+ * Elemen muncul saat masuk viewport: fade + naik, stagger, judul per kata, dan
  * pindaian gambar. Kurva dan durasinya di styles/motion.css.
  * Semuanya progresif: tanpa JS halaman tetap lengkap (lihat `.no-js .reveal`).
  */

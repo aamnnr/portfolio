@@ -15,7 +15,6 @@ const { lang } = Astro.props;
 
 const picks = featured.map(projectBySlug).filter((p): p is Project => Boolean(p));
 const note = ui.selectedNote[lang].replace('{k}', String(picks.length)).replace('{n}', String(projects.length));
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <!--
@@ -34,7 +33,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
       <p class="label pb-1">{note}</p>
       <a href={pagePath('projects', lang)} class="group link-underline ml-auto pb-1 font-mono text-sm text-oxide">
-        {ui.allWork[lang]} <span class="text-faint">{pad(projects.length)}</span> <span class="nudge">&rarr;</span>
+        {ui.allWork[lang]} <span class="text-faint">{projects.length}</span> <span class="nudge">&rarr;</span>
       </a>
     </div>
 
@@ -49,9 +48,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <a
                   href={`#work-${project.slug}`}
                   data-work-link={project.slug}
-                  class="group flex items-baseline gap-3 border-b border-rule-soft py-2.5 text-sm text-faint transition-colors hover:text-ink data-[active]:text-ink"
+                  class="group flex items-baseline gap-3 border-b border-rule-soft py-3 text-sm text-faint transition-colors hover:text-ink data-[active]:text-ink"
                 >
-                  <span class="shrink-0 font-mono text-[0.625rem] whitespace-nowrap group-data-[active]:text-oxide">{projectIndex(project.slug)}</span>
+                  <span class="shrink-0 font-mono text-xs whitespace-nowrap group-data-[active]:text-oxide">{projectIndex(project.slug)}</span>
                   <span class="truncate">{project.title[lang]}</span>
                 </a>
               </li>
@@ -62,8 +61,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <span class="relative h-px flex-1 bg-rule">
             <span data-work-progress class="absolute inset-0 origin-left bg-oxide" style="transform: scaleX(0)"></span>
           </span>
-          <span class="font-mono text-[0.625rem] text-faint tabular-nums">
-            <span data-work-current>01</span> / {pad(picks.length)}
+          <span class="font-mono text-xs text-faint tabular-nums">
+            <span data-work-current>1</span> / {picks.length}
           </span>
         </div>
       </nav>
@@ -76,7 +75,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             const href = projectPath(project.slug, lang);
             return (
               <li id={`work-${project.slug}`} data-work-item={project.slug}>
-                <a href={href} class="group block" data-cursor={ui.openSpec[lang]}>
+                <a href={href} class="group block">
                   {cover && (
                     <div class="scan relative overflow-hidden border border-rule bg-panel">
                       <Picture
@@ -89,10 +88,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
                         height={cover.height}
                         loading="lazy"
                         decoding="async"
-                        class="h-auto w-full group-hover:scale-[1.02]"
+                        class="h-auto w-full"
                         data-vt-cover={project.slug}
                       />
-                      <span class="absolute top-3 left-3 border border-rule bg-paper/90 px-1.5 py-0.5 font-mono text-[0.625rem] text-oxide">
+                      <span class="absolute top-3 left-3 border border-rule bg-paper/90 px-2 py-0.5 font-mono text-xs text-oxide">
                         {projectIndex(project.slug)}
                       </span>
                     </div>

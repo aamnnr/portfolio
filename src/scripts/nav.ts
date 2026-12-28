@@ -5,7 +5,7 @@
  * - tema yang menyebar dari tombolnya,
  * - preloader antarhalaman bila navigasi terasa lambat.
  */
-import { finePointer, reduceMotion, springEase } from './lib/env';
+import { finePointer, reduceMotion, EASE } from './lib/env';
 
 const root = document.documentElement;
 
@@ -72,7 +72,7 @@ if (menuButton && menuPanel) {
     const full = { clipPath: 'inset(0 0 0% 0)' };
     const next = menuPanel.animate(open ? [shut, full] : [full, shut], {
       duration: open ? 520 : 220,
-      easing: open ? springEase('--spring-smooth') : 'cubic-bezier(0.4, 0, 1, 1)',
+      easing: open ? EASE : 'cubic-bezier(0.4, 0, 1, 1)',
       fill: 'both',
     });
     anim = next;
@@ -81,7 +81,7 @@ if (menuButton && menuPanel) {
         item.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], {
           duration: 520,
           delay: 50 + i * 45,
-          easing: springEase(),
+          easing: EASE,
           fill: 'backwards',
         }),
       );

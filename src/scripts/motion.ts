@@ -1,27 +1,23 @@
 /**
  * Motion interaktif bertema alat ukur:
  * - progres gulir di tepi bawah header,
- * - parallax halus pada grid hero,
  * - kursor CAD di hero (crosshair yang menempel ke titik grid + koordinat),
  * - rolling number pada angka ringkasan saat pertama terlihat,
- * - garis waktu yang tergambar mengikuti gulir,
- * - tombol utama yang tertarik ke kursor (magnetic) dengan spring.
+ * - garis waktu yang tergambar mengikuti gulir.
  *
  * Semuanya progresif dan diam bila pengguna memilih prefers-reduced-motion.
  * Satu loop requestAnimationFrame dipakai bersama dan hanya berjalan saat ada yang bergerak.
  */
 
-import { finePointer, reduceMotion, spring2d } from './lib/env';
+import { finePointer, reduceMotion } from './lib/env';
 import { mountRoll, roll } from './lib/roll';
 import { splashDone } from './splash';
 
-/* Progres gulir + parallax ------------------------------------------------ */
+/* Progres gulir + garis waktu ------------------------------------------------ */
 
 const progress = document.querySelector<HTMLElement>('[data-scroll-progress]');
-const parallaxLayers = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
 const timeline = document.querySelector<HTMLElement>('[data-timeline]');
 const timelineLine = timeline?.querySelector<HTMLElement>('[data-timeline-line]') ?? null;
-let parallaxOffset = 0; // dipakai crosshair untuk menyelaraskan sorotan grid
 
 function onScroll() {
   const y = window.scrollY;
@@ -34,16 +30,6 @@ function onScroll() {
     const rect = timeline.getBoundingClientRect();
     const p = reduceMotion ? 1 : (window.innerHeight * 0.6 - rect.top) / rect.height;
     timelineLine.style.transform = `scaleY(${Math.min(1, Math.max(0, p)).toFixed(4)})`;
-  }
-  if (!reduceMotion) {
-    for (const layer of parallaxLayers) {
-      const rect = layer.parentElement?.getBoundingClientRect();
-      // Hanya selama hero masih terlihat; di luar itu tidak perlu dihitung.
-      if (rect && rect.bottom < 0) continue;
-      const k = Number(layer.dataset.parallax) || 0;
-      parallaxOffset = Math.round(y * k);
-      layer.style.transform = `translate3d(0, ${parallaxOffset}px, 0)`;
-    }
   }
 }
 
@@ -86,7 +72,7 @@ if (zone && cross && finePointer && !reduceMotion) {
     cross.style.setProperty('--cx', `${pos.x.toFixed(1)}px`);
     cross.style.setProperty('--cy', `${pos.y.toFixed(1)}px`);
     cross.style.setProperty('--mx', `${glow.x}px`);
-    cross.style.setProperty('--my', `${glow.y - parallaxOffset}px`);
+    cross.style.setProperty('--my', `${glow.y}px`);
     // Loop berhenti begitu crosshair sampai di titiknya; gerakan kursor berikutnya memulainya lagi.
     if (Math.abs(target.x - pos.x) < 0.3 && Math.abs(target.y - pos.y) < 0.3) {
       running = false;
@@ -150,22 +136,4 @@ if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
     { threshold: 0.6 },
   );
   void splashDone.then(() => counters.forEach((el) => io.observe(el)));
-}
-
-/* Tombol magnetik ----------------------------------------------------------- */
-
-if (finePointer && !reduceMotion) {
-  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-    // Properti `translate` terpisah dari `transform`, jadi tidak bertabrakan dengan efek tekan.
-    const spring = spring2d((x, y) => (el.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`), {
-      stiffness: 220,
-      damping: 15,
-    });
-    el.addEventListener('pointermove', (event) => {
-      if (event.pointerType !== 'mouse') return;
-      const r = el.getBoundingClientRect();
-      spring.to((event.clientX - r.left - r.width / 2) * 0.18, (event.clientY - r.top - r.height / 2) * 0.28);
-    });
-    el.addEventListener('pointerleave', () => spring.to(0, 0));
-  });
 }

@@ -1,74 +1,47 @@
 /**
- * Kursor "probe": bingkai bidik kecil (empat sudut, bukan lingkaran) yang mengikuti
- * mouse dengan sedikit kelembaman. Di atas elemen ber-`data-cursor`, bingkai melebar
- * menjadi label mono; bila elemen punya `data-cursor-img`, label membawa pratinjau
- * gambarnya. Hanya untuk mouse presisi dan tanpa prefers-reduced-motion — di
- * selain itu kursor bawaan tidak disentuh sama sekali.
+ * Pratinjau sampul di indeks karya: gambar kecil yang mengikuti mouse di atas baris
+ * ber-`data-cursor-img`. Kursor sistem tidak disentuh. Hanya untuk mouse presisi dan
+ * tanpa prefers-reduced-motion; di layar sentuh sampulnya tampil di dalam baris.
  */
 
 import { finePointer, reduceMotion, spring2d } from './lib/env';
 
 const el = document.querySelector<HTMLElement>('[data-probe]');
-const tag = document.querySelector<HTMLElement>('[data-probe-tag]');
+const hasPreviews = document.querySelector('[data-cursor-img]') !== null;
 
-if (el && tag && finePointer && !reduceMotion) {
-  const label = tag.querySelector<HTMLElement>('[data-probe-label]')!;
-  const img = tag.querySelector<HTMLImageElement>('[data-probe-img]')!;
-  // Kedua lapisan bergerak bersama dan berbagi kelas status.
-  const layers = [el, tag];
-  const toggle = (name: string, on: boolean) => layers.forEach((layer) => layer.classList.toggle(name, on));
-  const root = document.documentElement;
-  root.classList.add('has-probe');
-
-  const follow = spring2d(
-    (x, y) => {
-      const t = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      el.style.transform = t;
-      tag.style.transform = t;
-    },
-    { stiffness: 420, damping: 34 },
-  );
-  let seen = false;
+if (el && hasPreviews && finePointer && !reduceMotion) {
+  const img = el.querySelector<HTMLImageElement>('[data-probe-img]')!;
+  // Redaman kritis: mengikuti mouse tanpa memantul.
+  const follow = spring2d((x, y) => (el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`), {
+    stiffness: 420,
+    damping: 41,
+  });
   let current: HTMLElement | null = null;
 
-  const setTarget = (next: HTMLElement | null) => {
+  const setTarget = (next: HTMLElement | null, x: number, y: number) => {
     if (next === current) return;
+    // Muncul langsung di bawah mouse, tanpa meluncur dari posisi lama.
+    if (!current) follow.jump(x, y);
     current = next;
-    const text = next?.dataset.cursor;
-    const src = next?.dataset.cursorImg;
-    toggle('is-label', Boolean(text));
-    toggle('is-image', Boolean(src));
-    toggle('is-link', Boolean(next) && !text);
-    // Teks lama dibiarkan sampai labelnya selesai memudar, supaya tidak menciut mendadak.
-    if (text) label.textContent = text;
-    if (src) {
-      if (img.getAttribute('src') !== src) img.src = src;
-      // Pratinjau ini tumbuh menjadi sampul halaman detail (shared element, lihat Base.astro).
-      img.dataset.vtCover = next?.dataset.vtKey ?? '';
-    } else {
+    el.classList.toggle('is-image', Boolean(next));
+    if (!next) {
       delete img.dataset.vtCover;
+      return;
     }
+    const src = next.dataset.cursorImg!;
+    if (img.getAttribute('src') !== src) img.src = src;
+    // Pratinjau ini tumbuh menjadi sampul halaman detail (shared element, lihat Base.astro).
+    img.dataset.vtCover = next.dataset.vtKey ?? '';
   };
 
   document.addEventListener(
     'pointermove',
     (event) => {
       if (event.pointerType !== 'mouse') return;
-      follow.to(event.clientX, event.clientY);
-      if (!seen) {
-        // Muncul pertama kali langsung di bawah mouse, tanpa meluncur dari pojok.
-        follow.jump(event.clientX, event.clientY);
-        seen = true;
-        toggle('is-on', true);
-      }
-      const hit = (event.target as Element | null)?.closest<HTMLElement>('[data-cursor], a, button');
-      setTarget(hit ?? null);
+      setTarget((event.target as Element | null)?.closest<HTMLElement>('[data-cursor-img]') ?? null, event.clientX, event.clientY);
+      if (current) follow.to(event.clientX, event.clientY);
     },
     { passive: true },
   );
-
-  document.addEventListener('pointerdown', () => toggle('is-down', true));
-  document.addEventListener('pointerup', () => toggle('is-down', false));
-  document.documentElement.addEventListener('pointerleave', () => toggle('is-on', false));
-  document.documentElement.addEventListener('pointerenter', () => seen && toggle('is-on', true));
+  document.documentElement.addEventListener('pointerleave', () => setTarget(null, 0, 0));
 }

@@ -7,8 +7,6 @@
  * - Hover (mouse): titik di sekitar kursor menghangat jadi oksida lalu mendingin perlahan,
  *   meninggalkan jejak seperti ujung pena plotter. Readout menampilkan sel & cakupan tinta.
  * - Klik/tap: cincin oksida merambat dari titik sentuh.
- * - Diam: setiap beberapa detik garis pindai menyapu turun dan mewarnai baris yang dilewati,
- *   seperti alat ukur yang membaca ulang. Hanya saat terlihat, tab aktif, dan tidak di-hover.
  * - Tema gelap: ukuran titik mengikuti kecerahan agar foto tidak menjadi negatif.
  *
  * Data nada dari scripts/dot-portrait.py. prefers-reduced-motion => gambar diam tanpa animasi.
@@ -37,8 +35,6 @@ const HEAT_STEPS = 8; // warna tinta→oksida dikuantisasi agar titik bisa digam
 
 const REVEAL_MS = 1400; // cetak pertama
 const RIPPLE_MS = 1100; // cincin klik/tap
-const SWEEP_MS = 2200; // sapuan saat diam
-const SWEEP_EVERY = 7000; // jeda antarsapuan
 
 function parseHex(value: string): [number, number, number] | null {
   const m = value.trim().match(/^#([0-9a-f]{6})$/i);
@@ -88,8 +84,6 @@ function mount(root: HTMLElement) {
   let pointer: { x: number; y: number } | null = null;
   const ripples: Ripple[] = [];
   let revealT0 = reduceMotion ? -Infinity : NaN; // NaN = belum mulai, -Infinity = selesai
-  let sweepT0 = NaN;
-  let visible = false;
   let running = false;
 
   const layout = () => {
@@ -136,16 +130,9 @@ function mount(root: HTMLElement) {
     if (!revealing && Number.isFinite(revealT0)) revealT0 = -Infinity;
     const revealRow = revealP * (rows + 8);
 
-    // Sapuan saat diam.
-    const sweepP = Number.isNaN(sweepT0) ? 2 : (now - sweepT0) / SWEEP_MS;
-    const sweeping = sweepP < 1;
-    if (!sweeping) sweepT0 = NaN;
-    const ease = sweepP < 0.5 ? 2 * sweepP * sweepP : 1 - Math.pow(-2 * sweepP + 2, 2) / 2;
-    const sweepRow = ease * (rows + 10) - 5;
-
     for (let i = ripples.length - 1; i >= 0; i--) if (now - ripples[i].t0 > RIPPLE_MS) ripples.splice(i, 1);
 
-    let changing = revealing || sweeping || ripples.length > 0;
+    let changing = revealing || ripples.length > 0;
     const paths = colors.map(() => new Path2D());
 
     for (let i = 0; i < n; i++) {
@@ -167,12 +154,6 @@ function mount(root: HTMLElement) {
         const band = pitch * 5;
         const off = Math.abs(Math.hypot(cx - rp.x, cy - rp.y) - ring);
         if (off < band) target = Math.max(target, (1 - off / band) * (1 - age));
-      }
-
-      if (sweeping) {
-        // Pita di bawah garis: baris yang baru terbaca menghangat sebentar.
-        const behind = sweepRow - cell.r;
-        if (behind > -1 && behind < 6) target = Math.max(target, (1 - Math.abs(behind - 1) / 5) * 0.75);
       }
 
       // Menghangat cepat, mendingin pelan: itulah yang membuat jejak kursor.
@@ -202,10 +183,6 @@ function mount(root: HTMLElement) {
     });
 
     if (revealing && revealP < 1.05) scanLine(y0 + Math.min(rows, revealRow) * pitch, 0.9);
-    if (sweeping && sweepRow > 0 && sweepRow < rows) {
-      // Garis sapuan lebih samar dari garis cetak, dan memudar di kedua ujung.
-      scanLine(y0 + sweepRow * pitch, 0.55 * Math.sin(Math.PI * Math.min(1, Math.max(0, sweepP))));
-    }
 
     return changing;
   };
@@ -240,9 +217,8 @@ function mount(root: HTMLElement) {
   if (!reduceMotion) {
     const seen = new IntersectionObserver(
       (entries) => {
-        visible = entries.some((e) => e.isIntersecting);
         // Cetak pertama dimulai saat potret benar-benar terlihat.
-        if (visible && Number.isNaN(revealT0)) {
+        if (entries.some((e) => e.isIntersecting) && Number.isNaN(revealT0)) {
           revealT0 = performance.now();
           kick();
         }
@@ -251,13 +227,6 @@ function mount(root: HTMLElement) {
     );
     void splashDone.then(() => seen.observe(root));
 
-    // Sapuan berkala: tidak saat cetak pertama, di-hover, tak terlihat, atau tab disembunyikan.
-    window.setInterval(() => {
-      if (!visible || pointer || document.hidden || !Number.isNaN(sweepT0) || Number.isFinite(revealT0)) return;
-      if (Number.isNaN(revealT0)) return;
-      sweepT0 = performance.now();
-      kick();
-    }, SWEEP_EVERY);
   }
 
   const local = (event: PointerEvent) => {

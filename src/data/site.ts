@@ -5,11 +5,6 @@ export const site = {
     en: 'Software Engineer — web, mobile & connected devices',
     id: 'Software Engineer — web, mobile & perangkat terhubung',
   },
-  /** Frasa yang diketik bergantian di label hero, menggantikan bagian setelah " — ". */
-  rolePhrases: {
-    en: ['web apps', 'mobile apps', 'connected devices'],
-    id: ['aplikasi web', 'aplikasi mobile', 'perangkat terhubung'],
-  },
   /** Label pendek untuk kepala halaman, di samping nama. */
   roleShort: {
     en: 'Software Engineer',

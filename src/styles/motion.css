@@ -1,28 +1,27 @@
 /* ------------------------------------------------------------------ *
  * MOTION
- * Satu tempat untuk semua gerakan antarmuka. Spring ditulis sebagai kurva
- * linear() hasil simulasi pegas teredam, jadi CSS dan WAAPI (scripts/lib/env.ts)
- * memakai fisika yang sama tanpa library.
+ * Satu tempat untuk semua gerakan antarmuka: satu kurva tanpa pantulan
+ * dan tiga durasi, dipakai CSS maupun WAAPI (scripts/lib/env.ts).
  *
- * Aturan pakainya:
- *   --spring         benda yang berpindah atau muncul (overshoot ±4%)
- *   --spring-bouncy  umpan balik kecil: tekan, ikon, penanda (±18%)
- *   --spring-smooth  permukaan besar: panel, tinggi daftar (tanpa overshoot)
- *   keluar           selalu lebih cepat dari masuk, ease-in, tanpa spring
+ *   --fast   umpan balik: sorot, tekan
+ *   --mid    penanda, ikon, panel kecil
+ *   --slow   elemen yang masuk atau berpindah tempat
+ *   --exit   keluar selalu lebih cepat dari masuk
  * prefers-reduced-motion mematikan semuanya (lihat blok base di global.css).
  * ------------------------------------------------------------------ */
 :root {
-  --spring: linear(0, 0.044, 0.15, 0.287, 0.431, 0.569, 0.691, 0.793, 0.874, 0.936, 0.98, 1.009, 1.027, 1.036, 1.038, 1.037, 1.033, 1.028, 1.022, 1.017, 1.012, 1.008, 1.005, 1.003, 1.001, 1, 0.999, 0.999, 1);
-  --spring-bouncy: linear(0, 0.058, 0.201, 0.39, 0.59, 0.776, 0.932, 1.049, 1.127, 1.168, 1.179, 1.167, 1.141, 1.106, 1.071, 1.038, 1.01, 0.99, 0.976, 0.969, 0.968, 0.97, 0.975, 0.981, 0.988, 0.994, 0.999, 1.002, 1.004, 1.006, 1.006, 1.005, 1.004, 1.003, 1.002, 1.001, 1);
-  --spring-smooth: linear(0, 0.052, 0.165, 0.298, 0.427, 0.543, 0.641, 0.722, 0.787, 0.838, 0.878, 0.908, 0.932, 0.949, 0.963, 0.972, 0.98, 0.985, 0.989, 0.992, 0.994, 0.996, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --exit: cubic-bezier(0.4, 0, 1, 1);
+  --fast: 0.16s;
+  --mid: 0.22s;
+  --slow: 0.5s;
 }
 
 @layer components {
   /* ---------------- Muncul saat digulir: reveal, stagger, pindaian ---------------- */
 
   /* Memakai animation (bukan transition) dengan fill backwards: setelah selesai tidak
-     ada yang tertinggal, sehingga hover dan spring pada elemen yang sama tetap bebas. */
+     ada yang tertinggal, sehingga hover dan tekan pada elemen yang sama tetap bebas. */
   @keyframes fade-in {
     from {
       opacity: 0;
@@ -31,7 +30,7 @@
 
   @keyframes rise-in {
     from {
-      transform: translateY(16px);
+      transform: translateY(12px);
     }
   }
 
@@ -44,7 +43,7 @@
     opacity: 1;
     animation:
       fade-in 0.45s ease-out backwards,
-      rise-in 0.8s var(--spring) backwards;
+      rise-in var(--slow) var(--ease) backwards;
   }
 
   .stagger.is-visible > * {
@@ -52,21 +51,11 @@
     opacity: 1;
     animation:
       fade-in 0.4s ease-out var(--delay) backwards,
-      rise-in 0.75s var(--spring) var(--delay) backwards;
+      rise-in var(--slow) var(--ease) var(--delay) backwards;
   }
 
   .reveal.draw-line.is-visible {
     animation: none;
-  }
-
-  /* Lapisan di diagram hero: muncul berurutan, lalu menyala bergantian dilewati pulsa. */
-  @media (min-width: 1024px) {
-    .stagger.is-visible > .signal-node {
-      animation:
-        fade-in 0.4s ease-out var(--delay) backwards,
-        rise-in 0.75s var(--spring) var(--delay) backwards,
-        signal-node 6s linear calc(var(--n) * 1.2s - 0.6s) infinite;
-    }
   }
 
   /* Gambar terbuka dari atas ke bawah seperti hasil pindaian. Yang dipotong
@@ -74,9 +63,7 @@
      clip-path, sehingga pembungkus yang terpotong habis tidak pernah "terlihat". */
   .scan img {
     clip-path: inset(0 0 100% 0);
-    transition:
-      clip-path 1s cubic-bezier(0.65, 0, 0.35, 1),
-      scale 0.8s var(--spring);
+    transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   .scan.is-visible img {
@@ -139,7 +126,7 @@
     white-space: pre;
     /* 20 baris: dua putaran 0–9 (lihat lib/roll.ts). */
     transform: translateY(calc(var(--d, 0) * -5%));
-    transition: transform 0.9s var(--spring) calc(var(--k, 0) * 70ms);
+    transition: transform 0.9s var(--ease) calc(var(--k, 0) * 70ms);
   }
 
   /* ---------------- Efek ketik ---------------- */
@@ -177,36 +164,29 @@
     }
   }
 
-  /* ---------------- Tekan, panah, chip: spring kecil ---------------- */
+  /* ---------------- Tekan, panah, chip ---------------- */
 
   .btn {
     transition:
       background-color 0.15s ease,
       border-color 0.15s ease,
       color 0.15s ease,
-      scale 0.5s var(--spring-bouncy);
+      scale var(--fast) var(--ease);
   }
 
   .btn:active {
-    scale: 0.96;
-    transition-duration: 0.15s, 0.15s, 0.15s, 0.08s;
+    scale: 0.98;
   }
 
   .chip {
     transition:
-      border-color 0.15s ease,
-      background-color 0.15s ease,
-      translate 0.5s var(--spring-bouncy),
-      scale 0.5s var(--spring-bouncy);
-  }
-
-  .chip:active {
-    scale: 0.95;
+      border-color var(--fast) ease,
+      background-color var(--fast) ease;
   }
 
   .nudge {
     display: inline-block;
-    transition: translate 0.55s var(--spring-bouncy);
+    transition: translate var(--fast) var(--ease);
   }
 
   .arrow-up:hover .nudge {
@@ -218,12 +198,8 @@
   }
 
   @media (hover: hover) {
-    .chip:hover {
-      translate: 0 -2px;
-    }
-
     .group:hover .nudge {
-      translate: 5px 0;
+      translate: 4px 0;
     }
   }
 
@@ -248,8 +224,8 @@
     opacity: 0;
     pointer-events: none;
     transition:
-      translate 0.5s var(--spring),
-      width 0.5s var(--spring);
+      translate var(--mid) var(--ease),
+      width var(--mid) var(--ease);
   }
 
   .is-roaming .nav-marker {
@@ -263,7 +239,7 @@
   /* Hamburger ↔ silang */
   .menu-icon path {
     transition:
-      transform 0.5s var(--spring-bouncy),
+      transform var(--mid) var(--ease),
       opacity 0.15s ease;
   }
 
@@ -296,7 +272,7 @@
   .theme-icon * {
     transform-origin: 12px 12px;
     transition:
-      transform 0.6s var(--spring-bouncy),
+      transform var(--mid) var(--ease),
       opacity 0.2s ease;
   }
 
@@ -328,9 +304,9 @@
     opacity: 0;
     pointer-events: none;
     transition:
-      translate 0.55s var(--spring),
-      width 0.55s var(--spring),
-      height 0.55s var(--spring);
+      translate var(--mid) var(--ease),
+      width var(--mid) var(--ease),
+      height var(--mid) var(--ease);
   }
 
   .has-pill .filter-pill {
@@ -344,8 +320,8 @@
     width: 2px;
     background: var(--color-oxide);
     transition:
-      translate 0.55s var(--spring),
-      height 0.55s var(--spring);
+      translate var(--mid) var(--ease),
+      height var(--mid) var(--ease);
   }
 
   /* ---------------- Garis waktu ---------------- */
@@ -357,23 +333,23 @@
 
   .timeline-dot {
     scale: 0;
-    transition: scale 0.7s var(--spring-bouncy) 0.2s;
+    transition: scale var(--slow) var(--ease) 0.2s;
   }
 
   .is-visible .timeline-dot {
     scale: 1;
   }
 
-  /* ---------------- Label kursor ---------------- */
+  /* ---------------- Pratinjau kursor ---------------- */
 
   .probe.is-image .probe-img {
-    animation: pop-in 0.5s var(--spring);
+    animation: pop-in var(--mid) var(--ease);
   }
 
   @keyframes pop-in {
     from {
       opacity: 0;
-      scale: 0.86;
+      scale: 0.98;
     }
   }
 
@@ -453,7 +429,7 @@
   /* Tanda situs tergambar seperti skema: simpul, jalur, lalu layar. */
   .splash-node {
     transform-origin: 9px 16px;
-    animation: splash-pop 0.7s var(--spring-bouncy) 0.05s backwards;
+    animation: splash-pop var(--slow) var(--ease) 0.05s backwards;
   }
 
   .splash-wire {
@@ -467,13 +443,13 @@
 
   .splash-block {
     transform-origin: 20px 16px;
-    animation: splash-pop 0.6s var(--spring) 0.75s backwards;
+    animation: splash-pop var(--slow) var(--ease) 0.75s backwards;
   }
 
   .splash-name-in {
     animation:
       fade-in 0.4s ease-out 0.15s backwards,
-      rise-in 0.8s var(--spring) 0.15s backwards;
+      rise-in var(--slow) var(--ease) 0.15s backwards;
   }
 
   @keyframes splash-pop {
@@ -597,7 +573,7 @@
 }
 
 ::view-transition-new(root) {
-  animation: vt-enter 0.6s var(--spring-smooth) 0.06s both;
+  animation: vt-enter var(--slow) var(--ease) 0.06s both;
 }
 
 :root:active-view-transition-type(forward) {
@@ -641,7 +617,7 @@
 
 ::view-transition-group(*) {
   animation-duration: 0.6s;
-  animation-timing-function: var(--spring);
+  animation-timing-function: var(--ease);
 }
 
 ::view-transition-group(site-header) {
@@ -674,10 +650,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .signal-pulse {
-    animation: none !important;
-  }
-
   .timeline-line {
     transform: none;
   }

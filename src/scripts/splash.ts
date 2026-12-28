@@ -9,7 +9,7 @@
  *
  * `splashDone` ditunggu reveal.ts dkk. agar animasi hero tidak habis di balik splash.
  */
-import { springEase } from './lib/env';
+import { EASE } from './lib/env';
 import { roll, mountRoll } from './lib/roll';
 
 const MIN_MS = 1100; // cukup untuk melihat tanda tergambar
@@ -61,7 +61,7 @@ function run(splash: HTMLElement): Promise<void> {
               { transform: 'none' },
               { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.height / from.height})` },
             ],
-            { duration: 750, delay: 120, easing: springEase('--spring-smooth'), fill: 'both' },
+            { duration: 750, delay: 120, easing: EASE, fill: 'both' },
           );
         }
         const sheet = splash.querySelector<HTMLElement>('[data-splash-sheet]')!;

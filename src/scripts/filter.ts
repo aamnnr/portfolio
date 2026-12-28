@@ -4,7 +4,7 @@
  * barunya (layout/FLIP), lalu baris yang kembali masuk berurutan (stagger).
  * Klik beruntun aman: animasi yang belum selesai dibereskan sebelum menghitung ulang.
  */
-import { reduceMotion, springEase } from './lib/env';
+import { reduceMotion, EASE } from './lib/env';
 import { mountRoll, roll } from './lib/roll';
 
 const root = document.querySelector<HTMLElement>('[data-filter-root]');
@@ -43,7 +43,7 @@ if (root) {
     const total = items.filter(matches).length;
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
     movePill(true);
-    if (shownEl) roll(shownEl, String(total).padStart(String(items.length).length, '0'));
+    if (shownEl) roll(shownEl, String(total));
 
     if (reduceMotion || !list) {
       items.forEach((item) => (item.hidden = !matches(item)));
@@ -71,7 +71,7 @@ if (root) {
           item.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], {
             duration: 620,
             delay: 90 + Math.min(entered++, 8) * 40,
-            easing: springEase(),
+            easing: EASE,
             fill: 'backwards',
           }),
         );
@@ -79,7 +79,7 @@ if (root) {
         running.push(
           item.animate([{ transform: `translateY(${was - item.offsetTop}px)` }, { transform: 'none' }], {
             duration: 700,
-            easing: springEase(),
+            easing: EASE,
           }),
         );
       }
@@ -96,7 +96,7 @@ if (root) {
     running.push(
       list.animate([{ height: `${heightBefore}px` }, { height: `${list.offsetHeight}px` }], {
         duration: 600,
-        easing: springEase('--spring-smooth'),
+        easing: EASE,
       }),
     );
 

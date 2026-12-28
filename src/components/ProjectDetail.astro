@@ -107,7 +107,6 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
                 href={project.live}
                 rel="noopener noreferrer"
                 target="_blank"
-                data-cursor={`${ui.live[lang]} ↗`}
                 class="link-underline text-oxide"
               >
                 {ui.live[lang]}: {hostOf(project.live)} &nearr;
@@ -120,7 +119,6 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
                 href={project.repo}
                 rel="noopener noreferrer"
                 target="_blank"
-                data-cursor="GitHub ↗"
                 class="link-underline text-oxide"
               >
                 {ui.repo[lang]} &nearr;
@@ -138,7 +136,7 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
   {
     cover && (
       <figure class="mx-auto max-w-6xl px-gutter">
-        <button type="button" data-zoom data-cursor={zoomLabel} data-caption={cover.caption?.[lang]} aria-label={`${zoomLabel}: ${cover.alt[lang]}`} class="block w-full cursor-zoom-in">
+        <button type="button" data-zoom data-caption={cover.caption?.[lang]} aria-label={`${zoomLabel}: ${cover.alt[lang]}`} class="block w-full cursor-zoom-in">
         <Picture
           src={projectImage(mediaSrc(cover.src, lang))}
           formats={['avif', 'webp']}
@@ -175,7 +173,7 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
               {chapters.map((chapter, i) => (
                 <li class="reveal grid gap-3 border-b border-rule py-7 md:grid-cols-[9rem_1fr] md:gap-8">
                   <h3 class="flex items-baseline gap-3">
-                    <span class="font-mono text-[0.625rem] text-oxide">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="font-mono text-xs text-oxide">{String(i + 1).padStart(2, '0')}</span>
                     <span class="label !text-ink">{chapter.k}</span>
                   </h3>
                   {chapter.list ? (
@@ -220,7 +218,7 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
               project.spec.map((row) => (
                 <div class="bg-panel p-4">
                   <dt class="label">{row.k[lang]}</dt>
-                  <dd class="mt-1.5 text-sm leading-relaxed">
+                  <dd class="mt-2 text-sm leading-relaxed">
                     <Inline text={row.v[lang]} />
                   </dd>
                 </div>
@@ -258,7 +256,7 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
                 const wide = all.length === 1 || (all.length % 2 === 1 && i === 0);
                 return (
                   <figure class:list={['scan', all.length > 1 && wide && 'sm:col-span-2']}>
-                    <button type="button" data-zoom data-cursor={zoomLabel} data-caption={item.caption?.[lang]} aria-label={`${zoomLabel}: ${item.alt[lang]}`} class="block w-full cursor-zoom-in">
+                    <button type="button" data-zoom data-caption={item.caption?.[lang]} aria-label={`${zoomLabel}: ${item.alt[lang]}`} class="block w-full cursor-zoom-in">
                     <Picture
                       src={projectImage(mediaSrc(item.src, lang))}
                       formats={['avif', 'webp']}
@@ -316,7 +314,7 @@ const specCols = ['', '', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 lg
   <!-- Proyek berikutnya: satu pintu besar, ditambah tautan kecil ke sebelumnya -->
   <nav class="border-t border-rule" aria-label={lang === 'en' ? 'More projects' : 'Proyek lainnya'}>
     <div class="mx-auto max-w-6xl px-gutter py-14 md:py-20">
-      <a href={projectPath(next.slug, lang)} class="group block" data-cursor={ui.nextProject[lang]}>
+      <a href={projectPath(next.slug, lang)} class="group block">
         <span class="label">{ui.nextProject[lang]} <span class="nudge">&rarr;</span> <span class="text-oxide">{projectIndex(next.slug)}</span></span>
         <span
           class="mt-3 block text-[clamp(2rem,5.5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance transition-colors group-hover:text-oxide"

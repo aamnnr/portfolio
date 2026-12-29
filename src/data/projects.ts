@@ -786,77 +786,6 @@ export const projects: Project[] = [
 
   /* ---------------------------------------------------------------- */
   {
-    slug: 'flood-early-warning',
-    codename: 'Sistem Peringatan Dini Banjir',
-    categories: ['iot'],
-    year: '2025',
-    title: { en: 'Flood Early Warning System', id: 'Sistem Peringatan Dini Banjir' },
-    summary: {
-      en: 'An ultrasonic sensor over the river, a buzzer on the post and a phone app that turns centimetres into Safe, Alert, Standby or Danger.',
-      id: 'Sensor ultrasonik di atas sungai, buzzer di tiang, dan aplikasi ponsel yang mengubah sentimeter menjadi Aman, Waspada, Siaga, atau Bahaya.',
-    },
-    role: { en: 'Device, firmware and the monitoring app.', id: 'Perangkat, firmware, dan aplikasi pemantau.' },
-    spec: [
-      { k: { en: 'Input', id: 'Masukan' }, v: { en: 'Ultrasonic distance from the sensor down to the water, about once a second', id: 'Jarak ultrasonik dari sensor ke permukaan air, kira-kira tiap detik' } },
-      { k: { en: 'Link', id: 'Jalur' }, v: { en: 'ESP32 writes the reading straight to Firebase Realtime Database', id: 'ESP32 menulis bacaan langsung ke Firebase Realtime Database' } },
-      { k: { en: 'Output', id: 'Keluaran' }, v: { en: 'Buzzer on site and a colour-coded status in the mobile app', id: 'Buzzer di lokasi dan status berwarna di aplikasi mobile' } },
-    ],
-    stack: ['ESP32', 'Arduino C++', 'HC-SR04', 'Buzzer', 'Firebase RTDB', 'MIT App Inventor'],
-    repo: 'https://github.com/aamnnr/Sistem-Peringatan-Dini-Banjir',
-    overview: {
-      en: [
-        'Riverside neighbourhoods usually learn about a flood from the water itself. The idea here was to hang a cheap sensor over the river and give people a few minutes of warning: the ESP32 sends an ultrasonic pulse down, times the echo, and converts it into the distance between the sensor and the surface. The smaller that distance, the higher the water.',
-        'There is no server of our own in the middle. The board writes each reading to a single node in Firebase Realtime Database, overwriting the last one, so the database always holds the current state of the river. The mobile app, built with MIT App Inventor, listens for that node to change and compares the new value against the thresholds.',
-        'A number in centimetres means little at two in the morning, so the app reduces it to one word and one colour (Safe, Alert, Standby, Danger) next to the live distance and a water gauge. A buzzer on the post covers the people who are not looking at a phone, sounding more urgently as the level climbs.',
-      ],
-      id: [
-        'Warga di bantaran sungai biasanya tahu ada banjir dari airnya sendiri. Gagasannya adalah menggantung sensor murah di atas sungai dan memberi warga beberapa menit peringatan: ESP32 mengirim pulsa ultrasonik ke bawah, mengukur waktu pantulannya, lalu mengubahnya menjadi jarak antara sensor dan permukaan air. Makin kecil jaraknya, makin tinggi airnya.',
-        'Tidak ada server sendiri di tengahnya. Board menulis setiap bacaan ke satu node di Firebase Realtime Database, menimpa bacaan sebelumnya, sehingga database selalu memegang kondisi sungai saat ini. Aplikasi mobile yang dibuat dengan MIT App Inventor mendengarkan perubahan node itu dan membandingkan nilai barunya dengan ambang batas.',
-        'Angka sentimeter tidak banyak berarti pukul dua pagi, jadi aplikasi meringkasnya menjadi satu kata dan satu warna (Aman, Waspada, Siaga, Bahaya) di samping jarak live dan gambar ketinggian air. Buzzer di tiang menjangkau warga yang tidak sedang memegang ponsel, berbunyi makin mendesak seiring naiknya air.',
-      ],
-    },
-    features: {
-      en: [
-        'Ultrasonic distance measurement from above the water, so nothing sits in the river.',
-        'Readings written to Firebase Realtime Database about once a second.',
-        'Mobile app that reacts to each change and shows the live distance and a water gauge.',
-        'Four colour-coded statuses: Safe, Alert, Standby and Danger.',
-        'Buzzer on site for people without a phone at hand.',
-      ],
-      id: [
-        'Pengukuran jarak ultrasonik dari atas air, sehingga tidak ada yang dipasang di dalam sungai.',
-        'Bacaan ditulis ke Firebase Realtime Database kira-kira tiap detik.',
-        'Aplikasi mobile yang bereaksi pada setiap perubahan dan menampilkan jarak live serta indikator ketinggian air.',
-        'Empat status berwarna: Aman, Waspada, Siaga, dan Bahaya.',
-        'Buzzer di lokasi untuk warga yang tidak sedang memegang ponsel.',
-      ],
-    },
-    notes: [
-      { k: { en: 'Firebase path', id: 'Path Firebase' }, v: { en: '/kondisi: {"jarak": 87}', id: '/kondisi: {"jarak": 87}' } },
-      { k: { en: 'Formula', id: 'Rumus' }, v: { en: 'distance = echo time × 0.0343 / 2 (cm)', id: 'jarak = durasi pantulan × 0,0343 / 2 (cm)' } },
-      { k: { en: 'Status', id: 'Status' }, v: { en: 'The original app is no longer available; images are illustrations', id: 'Aplikasi aslinya sudah tidak tersedia; gambar berupa ilustrasi' } },
-    ],
-    media: [
-      {
-        src: { en: 'projects/flood-early-warning/en/01-cover.png', id: 'projects/flood-early-warning/id/01-cover.png' }, width: 1600, height: 900,
-        alt: { en: 'Flood Early Warning System title next to an illustrated river with an ultrasonic sensor on a post, and a phone showing 87 cm and the status WASPADA.', id: 'Judul Sistem Peringatan Dini Banjir di samping ilustrasi sungai dengan sensor ultrasonik di tiang, dan ponsel yang menampilkan 87 cm dan status WASPADA.' },
-        caption: { en: 'Illustration: the original app is no longer available, and the thresholds are example values. The app UI is in Indonesian.', id: 'Ilustrasi: aplikasi aslinya sudah tidak tersedia, dan ambang batasnya adalah nilai contoh.' },
-      },
-      {
-        src: { en: 'projects/flood-early-warning/en/02-data-flow.png', id: 'projects/flood-early-warning/id/02-data-flow.png' }, width: 1200, height: 1200,
-        alt: { en: 'Three steps (ESP32 measures, Firebase stores /kondisi, the app compares thresholds) above a river cross-section with the sensor measuring distance down to the water.', id: 'Tiga langkah (ESP32 mengukur, Firebase menyimpan /kondisi, aplikasi membandingkan ambang) di atas penampang sungai dengan sensor yang mengukur jarak ke permukaan air.' },
-        caption: { en: 'The device only measures; Firebase holds the latest value and the app decides the status.', id: 'Perangkat hanya mengukur; Firebase memegang nilai terbaru dan aplikasi menentukan statusnya.' },
-      },
-      {
-        src: { en: 'projects/flood-early-warning/en/03-status.png', id: 'projects/flood-early-warning/id/03-status.png' }, width: 1200, height: 1200,
-        alt: { en: 'Four phones showing 142, 87, 44 and 21 cm as Aman, Waspada, Siaga and Bahaya, each with what it means and how the buzzer behaves.', id: 'Empat ponsel yang menampilkan 142, 87, 44, dan 21 cm sebagai Aman, Waspada, Siaga, dan Bahaya, masing-masing dengan artinya dan perilaku buzzer.' },
-        caption: { en: 'One word and one colour per level, with example thresholds.', id: 'Satu kata dan satu warna per tingkatan, dengan ambang contoh.' },
-      },
-    ],
-  },
-
-  /* ---------------------------------------------------------------- */
-  {
     slug: 'face-attendance-knn',
     codename: 'Sistem Presensi Pengenalan Wajah',
     categories: ['ml', 'iot', 'web'],
@@ -1194,6 +1123,77 @@ export const projects: Project[] = [
         src: { en: 'projects/rfid-esp32cam-attendance/en/05-admin.png', id: 'projects/rfid-esp32cam-attendance/id/05-admin.png' }, width: 1200, height: 1200,
         alt: { en: 'The record detail page with the enrolled, check-in and check-out snapshots side by side, plus card enrolment by tapping and the monthly report.', id: 'Halaman detail rekap dengan foto pendaftaran, foto masuk, dan foto pulang berdampingan, serta pendaftaran kartu dengan menempel dan laporan bulanan.' },
         caption: { en: 'A borrowed card shows up as a different face. Redrawn from the panel with illustrated faces.', id: 'Kartu yang dipinjamkan terlihat dari wajah yang berbeda. Digambar ulang dari panel dengan wajah ilustrasi.' },
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    slug: 'flood-early-warning',
+    codename: 'Sistem Peringatan Dini Banjir',
+    categories: ['iot'],
+    year: '2024',
+    title: { en: 'Flood Early Warning System', id: 'Sistem Peringatan Dini Banjir' },
+    summary: {
+      en: 'An ultrasonic sensor over the river, a buzzer on the post and a phone app that turns centimetres into Safe, Alert, Standby or Danger.',
+      id: 'Sensor ultrasonik di atas sungai, buzzer di tiang, dan aplikasi ponsel yang mengubah sentimeter menjadi Aman, Waspada, Siaga, atau Bahaya.',
+    },
+    role: { en: 'Device, firmware and the monitoring app.', id: 'Perangkat, firmware, dan aplikasi pemantau.' },
+    spec: [
+      { k: { en: 'Input', id: 'Masukan' }, v: { en: 'Ultrasonic distance from the sensor down to the water, about once a second', id: 'Jarak ultrasonik dari sensor ke permukaan air, kira-kira tiap detik' } },
+      { k: { en: 'Link', id: 'Jalur' }, v: { en: 'ESP32 writes the reading straight to Firebase Realtime Database', id: 'ESP32 menulis bacaan langsung ke Firebase Realtime Database' } },
+      { k: { en: 'Output', id: 'Keluaran' }, v: { en: 'Buzzer on site and a colour-coded status in the mobile app', id: 'Buzzer di lokasi dan status berwarna di aplikasi mobile' } },
+    ],
+    stack: ['ESP32', 'Arduino C++', 'HC-SR04', 'Buzzer', 'Firebase RTDB', 'MIT App Inventor'],
+    repo: 'https://github.com/aamnnr/Sistem-Peringatan-Dini-Banjir',
+    overview: {
+      en: [
+        'Riverside neighbourhoods usually learn about a flood from the water itself. The idea here was to hang a cheap sensor over the river and give people a few minutes of warning: the ESP32 sends an ultrasonic pulse down, times the echo, and converts it into the distance between the sensor and the surface. The smaller that distance, the higher the water.',
+        'There is no server of our own in the middle. The board writes each reading to a single node in Firebase Realtime Database, overwriting the last one, so the database always holds the current state of the river. The mobile app, built with MIT App Inventor, listens for that node to change and compares the new value against the thresholds.',
+        'A number in centimetres means little at two in the morning, so the app reduces it to one word and one colour (Safe, Alert, Standby, Danger) next to the live distance and a water gauge. A buzzer on the post covers the people who are not looking at a phone, sounding more urgently as the level climbs.',
+      ],
+      id: [
+        'Warga di bantaran sungai biasanya tahu ada banjir dari airnya sendiri. Gagasannya adalah menggantung sensor murah di atas sungai dan memberi warga beberapa menit peringatan: ESP32 mengirim pulsa ultrasonik ke bawah, mengukur waktu pantulannya, lalu mengubahnya menjadi jarak antara sensor dan permukaan air. Makin kecil jaraknya, makin tinggi airnya.',
+        'Tidak ada server sendiri di tengahnya. Board menulis setiap bacaan ke satu node di Firebase Realtime Database, menimpa bacaan sebelumnya, sehingga database selalu memegang kondisi sungai saat ini. Aplikasi mobile yang dibuat dengan MIT App Inventor mendengarkan perubahan node itu dan membandingkan nilai barunya dengan ambang batas.',
+        'Angka sentimeter tidak banyak berarti pukul dua pagi, jadi aplikasi meringkasnya menjadi satu kata dan satu warna (Aman, Waspada, Siaga, Bahaya) di samping jarak live dan gambar ketinggian air. Buzzer di tiang menjangkau warga yang tidak sedang memegang ponsel, berbunyi makin mendesak seiring naiknya air.',
+      ],
+    },
+    features: {
+      en: [
+        'Ultrasonic distance measurement from above the water, so nothing sits in the river.',
+        'Readings written to Firebase Realtime Database about once a second.',
+        'Mobile app that reacts to each change and shows the live distance and a water gauge.',
+        'Four colour-coded statuses: Safe, Alert, Standby and Danger.',
+        'Buzzer on site for people without a phone at hand.',
+      ],
+      id: [
+        'Pengukuran jarak ultrasonik dari atas air, sehingga tidak ada yang dipasang di dalam sungai.',
+        'Bacaan ditulis ke Firebase Realtime Database kira-kira tiap detik.',
+        'Aplikasi mobile yang bereaksi pada setiap perubahan dan menampilkan jarak live serta indikator ketinggian air.',
+        'Empat status berwarna: Aman, Waspada, Siaga, dan Bahaya.',
+        'Buzzer di lokasi untuk warga yang tidak sedang memegang ponsel.',
+      ],
+    },
+    notes: [
+      { k: { en: 'Firebase path', id: 'Path Firebase' }, v: { en: '/kondisi: {"jarak": 87}', id: '/kondisi: {"jarak": 87}' } },
+      { k: { en: 'Formula', id: 'Rumus' }, v: { en: 'distance = echo time × 0.0343 / 2 (cm)', id: 'jarak = durasi pantulan × 0,0343 / 2 (cm)' } },
+      { k: { en: 'Status', id: 'Status' }, v: { en: 'The original app is no longer available; images are illustrations', id: 'Aplikasi aslinya sudah tidak tersedia; gambar berupa ilustrasi' } },
+    ],
+    media: [
+      {
+        src: { en: 'projects/flood-early-warning/en/01-cover.png', id: 'projects/flood-early-warning/id/01-cover.png' }, width: 1600, height: 900,
+        alt: { en: 'Flood Early Warning System title next to an illustrated river with an ultrasonic sensor on a post, and a phone showing 87 cm and the status WASPADA.', id: 'Judul Sistem Peringatan Dini Banjir di samping ilustrasi sungai dengan sensor ultrasonik di tiang, dan ponsel yang menampilkan 87 cm dan status WASPADA.' },
+        caption: { en: 'Illustration: the original app is no longer available, and the thresholds are example values. The app UI is in Indonesian.', id: 'Ilustrasi: aplikasi aslinya sudah tidak tersedia, dan ambang batasnya adalah nilai contoh.' },
+      },
+      {
+        src: { en: 'projects/flood-early-warning/en/02-data-flow.png', id: 'projects/flood-early-warning/id/02-data-flow.png' }, width: 1200, height: 1200,
+        alt: { en: 'Three steps (ESP32 measures, Firebase stores /kondisi, the app compares thresholds) above a river cross-section with the sensor measuring distance down to the water.', id: 'Tiga langkah (ESP32 mengukur, Firebase menyimpan /kondisi, aplikasi membandingkan ambang) di atas penampang sungai dengan sensor yang mengukur jarak ke permukaan air.' },
+        caption: { en: 'The device only measures; Firebase holds the latest value and the app decides the status.', id: 'Perangkat hanya mengukur; Firebase memegang nilai terbaru dan aplikasi menentukan statusnya.' },
+      },
+      {
+        src: { en: 'projects/flood-early-warning/en/03-status.png', id: 'projects/flood-early-warning/id/03-status.png' }, width: 1200, height: 1200,
+        alt: { en: 'Four phones showing 142, 87, 44 and 21 cm as Aman, Waspada, Siaga and Bahaya, each with what it means and how the buzzer behaves.', id: 'Empat ponsel yang menampilkan 142, 87, 44, dan 21 cm sebagai Aman, Waspada, Siaga, dan Bahaya, masing-masing dengan artinya dan perilaku buzzer.' },
+        caption: { en: 'One word and one colour per level, with example thresholds.', id: 'Satu kata dan satu warna per tingkatan, dengan ambang contoh.' },
       },
     ],
   },

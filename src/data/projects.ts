@@ -276,13 +276,13 @@ export const projects: Project[] = [
   /* ---------------------------------------------------------------- */
   {
     slug: 'futastone-site',
-    codename: 'Futastone Redesign',
+    codename: 'Futastone Product Site',
     categories: ['web'],
     year: '2026',
-    title: { en: 'Futastone Product Site Redesign', id: 'Redesain Situs Produk Futastone' },
+    title: { en: 'Futastone Site Development (Figma to WordPress)', id: 'Pengembangan Situs Futastone (Figma ke WordPress)' },
     summary: {
-      en: 'A new design for the product site of Futastone (terrazzo, natural stone, precast concrete and clay) rebuilt in WordPress and Elementor Pro and released onto the live site.',
-      id: 'Desain baru untuk situs produk Futastone (teraso, batu alam, beton precast, dan tanah liat) dibangun ulang di WordPress dan Elementor Pro lalu dirilis ke situs live.',
+      en: 'A new design for the product site of Futastone (terrazzo, natural stone, precast concrete and clay), implemented in WordPress and Elementor Pro and released onto the live site.',
+      id: 'Desain baru untuk situs produk Futastone (teraso, batu alam, beton precast, dan tanah liat), diterapkan di WordPress dan Elementor Pro lalu dirilis ke situs live.',
     },
     role: {
       en: 'Developer: turned the designer’s Figma into the live WordPress site. Visual design by the group’s UI/UX designer.',

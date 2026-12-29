@@ -120,12 +120,12 @@ export const about: { short: T; body: TL; facts: { k: T; v: T }[] } = {
     en: [
       'I graduated in Computer Engineering from Universitas Teknologi Yogyakarta. Most of what I know came from finishing things: taking a system from an empty repository to something people use, and fixing whatever broke on the way: a slow query, an API that refused its payload, a layout that fell apart on a cheap phone.',
       'That is why I describe myself by the whole system. What interests me is what happens between a reading and a decision: validation, storage, permissions, and the screen that finally shows it. I like holding all of those at once, whether the data starts in a form, an app or a sensor.',
-      'From November 2025 to May 2026 I did that in R&D at PT Global Tani Solution: the company site, Flutter apps, the firmware behind them, and the documentation for all of it. Since July 2026 I have been a Web Developer at Kembar Futa Group, building company sites from the database to the page. What I want to get right next is the part that has to keep running when nobody is watching: backend architecture and system design.',
+      'From November 2025 to May 2026 I did that as an R&D intern at PT Global Tani Solution: the company site, Flutter apps, the firmware behind them, and the documentation for all of it. Since July 2026 I have been a Web Developer at Kembar Futa Group, building company sites from the database to the page. What I want to get right next is the part that has to keep running when nobody is watching: backend architecture and system design.',
     ],
     id: [
       'Saya lulus dari Teknik Komputer Universitas Teknologi Yogyakarta. Sebagian besar yang saya kuasai datang dari menuntaskan sesuatu: membawa sebuah sistem dari repositori kosong sampai dipakai orang, dan membereskan apa pun yang rusak di tengah jalan: query yang lambat, API yang menolak datanya, tata letak yang berantakan di ponsel murah.',
       'Karena itu saya memperkenalkan diri lewat sistemnya yang utuh. Yang menarik bagi saya adalah apa yang terjadi antara sebuah bacaan dan sebuah keputusan: validasi, penyimpanan, hak akses, dan layar yang akhirnya menampilkannya. Saya suka memegang semuanya sekaligus, entah datanya bermula dari formulir, aplikasi, atau sensor.',
-      'Dari November 2025 sampai Mei 2026 saya melakukannya di R&D PT Global Tani Solution: situs perusahaan, aplikasi Flutter, firmware di belakangnya, dan dokumentasi untuk semuanya. Sejak Juli 2026 saya menjadi Web Developer di Kembar Futa Group, membangun situs perusahaan dari basis data sampai halamannya. Yang ingin saya kuasai berikutnya adalah bagian yang harus tetap hidup saat tidak ada yang mengawasi: arsitektur backend dan desain sistem.',
+      'Dari November 2025 sampai Mei 2026 saya melakukannya sebagai peserta magang di R&D PT Global Tani Solution: situs perusahaan, aplikasi Flutter, firmware di belakangnya, dan dokumentasi untuk semuanya. Sejak Juli 2026 saya menjadi Web Developer di Kembar Futa Group, membangun situs perusahaan dari basis data sampai halamannya. Yang ingin saya kuasai berikutnya adalah bagian yang harus tetap hidup saat tidak ada yang mengawasi: arsitektur backend dan desain sistem.',
     ],
   },
   facts: [
@@ -207,7 +207,7 @@ export const capabilities: { layer: T; items: { name: string; core?: boolean; ma
  * 05 — EXPERIENCE
  * ------------------------------------------------------------------ */
 export const experience: {
-  /** `work` = pekerjaan, `internship` = kerja praktik, `organization` = organisasi kampus. */
+  /** `work` = pekerjaan, `internship` = magang atau kerja praktik, `organization` = organisasi kampus. */
   kind: 'work' | 'internship' | 'organization'; role: T; org: string; period: T; current?: boolean; points: TL;
   /** Akhir periode sebagai YYYYMM (masih berjalan = 999999) — urutan garis waktu di Profil. */
   end: number;
@@ -238,7 +238,7 @@ export const experience: {
     },
   },
   {
-    kind: 'work',
+    kind: 'internship',
     role: { en: 'Research & Development', id: 'Research & Development' },
     org: 'PT Global Tani Solution',
     period: { en: 'Nov 2025 – May 2026', id: 'Nov 2025 – Mei 2026' },
@@ -246,6 +246,7 @@ export const experience: {
     projects: ['tani-solution-web', 'ferticore-presisi', 'pestzone-spray'],
     points: {
       en: [
+        'Joined through MagangHub, the internship programme of Indonesia’s Ministry of Manpower.',
         'Wrote and tested the firmware behind the company’s IoT devices.',
         'Assembled and soldered hardware, then took it through to a working unit.',
         'Built the Flutter dashboards and the admin console the field devices report into.',
@@ -253,6 +254,7 @@ export const experience: {
         'Coordinated with the team across the hardware and software halves of a build.',
       ],
       id: [
+        'Peserta program MagangHub Kementerian Ketenagakerjaan.',
         'Menulis dan menguji firmware untuk perangkat IoT perusahaan.',
         'Merakit dan menyolder perangkat keras sampai menjadi unit yang berfungsi.',
         'Membangun dasbor Flutter dan konsol admin tempat perangkat lapangan melapor.',
@@ -438,7 +440,7 @@ export const aboutUi: Record<string, T> = {
   status: { en: 'Available', id: 'Tersedia' },
   kindWork: { en: 'Work', id: 'Kerja' },
   kindOrg: { en: 'Organisation', id: 'Organisasi' },
-  kindIntern: { en: 'Internship', id: 'Kerja praktik' },
+  kindIntern: { en: 'Internship', id: 'Magang' },
   kindOwn: { en: 'Independent', id: 'Mandiri' },
   nowYear: { en: 'Now', id: 'Kini' },
   built: { en: 'Built here', id: 'Dibangun di sini' },

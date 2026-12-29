@@ -1,8 +1,9 @@
 import type { Lang } from './site';
 import { site } from './site';
+import { pageIntro } from './content';
 import { mediaSrc, type Project } from './projects';
 import { ogImage } from './media';
-import { absolute, localePath, personId, projectPath } from '../i18n/utils';
+import { absolute, localePath, pagePath, personId, projectPath } from '../i18n/utils';
 
 /** Props SEO untuk halaman detail proyek — dipakai bersama oleh rute EN dan ID. */
 export async function projectSeo(project: Project, lang: Lang, siteUrl: URL | undefined) {
@@ -30,7 +31,8 @@ export async function projectSeo(project: Project, lang: Lang, siteUrl: URL | un
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: site.name, item: absolute(localePath(lang), siteUrl) },
-      { '@type': 'ListItem', position: 2, name: project.title[lang], item: url },
+      { '@type': 'ListItem', position: 2, name: pageIntro.projects.title[lang], item: absolute(pagePath('projects', lang), siteUrl) },
+      { '@type': 'ListItem', position: 3, name: project.title[lang], item: url },
     ],
   };
 

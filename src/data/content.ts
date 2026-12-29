@@ -23,48 +23,48 @@ export const meta: Record<Lang, { title: string; description: string }> = {
 export const pageMeta: Record<'projects' | 'services' | 'about' | 'contact', Record<Lang, { title: string; description: string }>> = {
   projects: {
     en: {
-      title: 'Work | Nur Amin',
+      title: 'Web, Mobile & IoT Projects | Nur Amin',
       description:
         'Every system Nur Amin has built: Laravel and Next.js web apps, Flutter and Kotlin apps, and ESP32 IoT devices, each with its problem, build and spec sheet.',
     },
     id: {
-      title: 'Karya | Nur Amin',
+      title: 'Portofolio Proyek Web, Mobile & IoT | Nur Amin',
       description:
-        'Semua sistem yang dibangun Nur Amin: aplikasi web Laravel dan Next.js, aplikasi Flutter dan Kotlin, serta perangkat IoT ESP32, lengkap dengan lembar spesifikasinya.',
+        'Proyek yang dibangun Nur Amin: aplikasi web Laravel dan Next.js, aplikasi Flutter dan Kotlin, serta perangkat IoT ESP32, lengkap dengan spesifikasinya.',
     },
   },
   services: {
     en: {
-      title: 'Services | Nur Amin',
+      title: 'Web, Mobile App & IoT Development Services | Nur Amin',
       description:
-        'IoT systems, web applications and mobile apps (Flutter or Kotlin), written as order sheets: scope, deliverables, timeline, limits, and the projects that prove each one.',
+        'Websites, web applications, mobile apps (Flutter or Kotlin) and IoT systems. See the scope, deliverables, timeline and related projects for each service.',
     },
     id: {
-      title: 'Layanan | Nur Amin',
+      title: 'Jasa Pembuatan Website, Aplikasi & IoT di Klaten | Nur Amin',
       description:
-        'Jasa sistem IoT, aplikasi web, dan aplikasi mobile (Flutter atau Kotlin), ditulis sebagai lembar pesanan: lingkup, hasil serah-terima, waktu, batas, dan proyek yang membuktikannya.',
+        'Jasa pembuatan website, aplikasi web, aplikasi mobile, dan sistem IoT di Klaten. Lihat lingkup kerja, hasil akhir, waktu, dan contoh proyek tiap layanan.',
     },
   },
   contact: {
     en: {
-      title: 'Contact | Nur Amin',
+      title: 'Contact Nur Amin | Software Engineer in Klaten',
       description:
         'Hire Nur Amin or commission an IoT system, web app or mobile app. Email, phone and WhatsApp, plus what to include so you get a written scope back fast.',
     },
     id: {
-      title: 'Kontak | Nur Amin',
+      title: 'Kontak Nur Amin | Software Engineer di Klaten',
       description:
-        'Rekrut Nur Amin atau pesan sistem IoT, aplikasi web, atau aplikasi mobile. Email, telepon, dan WhatsApp, serta hal yang perlu disertakan agar lingkupnya cepat dibalas.',
+        'Rekrut Nur Amin atau pesan website, aplikasi mobile, dan sistem IoT. Hubungi lewat email, telepon, atau WhatsApp, dan lihat apa yang perlu disertakan.',
     },
   },
   about: {
     en: {
-      title: 'About | Nur Amin',
+      title: 'About Nur Amin | Web Developer in Klaten, Indonesia',
       description:
         'Computer Engineering graduate from Klaten, now a Web Developer at Kembar Futa Group. Background, capabilities by system layer, experience and certifications.',
     },
     id: {
-      title: 'Profil | Nur Amin',
+      title: 'Profil Nur Amin | Web Developer di Klaten',
       description:
         'Sarjana Teknik Komputer dari Klaten, kini Web Developer di Kembar Futa Group. Latar belakang, kemampuan per lapisan sistem, pengalaman, dan sertifikasi.',
     },

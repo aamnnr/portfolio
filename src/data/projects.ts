@@ -942,97 +942,6 @@ export const projects: Project[] = [
 
   /* ---------------------------------------------------------------- */
   {
-    slug: 'rfid-esp32cam-attendance',
-    codename: 'Presensi RFID + ESP32-CAM',
-    categories: ['iot', 'web'],
-    year: '2024',
-    title: { en: 'RFID + ESP32-CAM Attendance', id: 'Presensi RFID + ESP32-CAM' },
-    summary: {
-      en: 'A card proves who you claim to be; the camera records who actually tapped it. Two weak signals combined into one credible record.',
-      id: 'Kartu membuktikan siapa yang Anda klaim; kamera merekam siapa yang benar-benar menempelkannya. Dua sinyal lemah digabung menjadi satu catatan yang meyakinkan.',
-    },
-    role: { en: 'Sole developer: wiring, both firmwares and the PHP admin panel.', id: 'Pengembang tunggal: rangkaian, kedua firmware, dan panel admin PHP.' },
-    spec: [
-      { k: { en: 'Identity', id: 'Identitas' }, v: { en: 'MFRC522 reader and 16×2 LCD on an ESP8266 terminal', id: 'Reader MFRC522 dan LCD 16×2 pada terminal ESP8266' } },
-      { k: { en: 'Evidence', id: 'Bukti' }, v: { en: 'ESP32-CAM photographs every accepted tap', id: 'ESP32-CAM memotret setiap tap yang diterima' } },
-      { k: { en: 'Rules', id: 'Aturan' }, v: { en: 'One PHP function checks the timetable for the device and the browser kiosk', id: 'Satu fungsi PHP memeriksa jadwal untuk perangkat dan kiosk browser' } },
-    ],
-    stack: ['ESP8266', 'ESP32-CAM', 'MFRC522', 'Arduino C++', 'PHP', 'MySQL', 'Bootstrap 4'],
-    repo: 'https://github.com/aamnnr/rfid-esp32-attendance',
-    overview: {
-      en: [
-        'An RFID card is a strong claim about which card was present and a very weak claim about who was holding it. Face recognition is the reverse: good at identifying a person, expensive and brittle as a gate. Pairing them sidesteps both: the card does the identifying, and a camera simply records who was standing there, leaving a photo on every entry that anyone can check later. The photo is deliberately not run through a recognition model; knowing it is taken is enough to make lending a card unattractive, and it keeps the terminal cheap.',
-        'The terminal is two boards. An ESP8266 owns the MFRC522 reader, the LCD and the buzzer; it sends the card’s UID to the server with a device key and prints whatever two lines come back. Only when the server answers 200 does it pull one pin low for half a second, over a wire to the ESP32-CAM, which takes a picture and uploads it. The server stores the attendance with a “waiting for photo” flag and pairs the upload with the newest record still waiting, as long as it is less than two minutes old.',
-        'The rules live in one PHP function shared by the device endpoint and a browser kiosk that uses a USB reader and a webcam instead. Check-in opens an hour before class, counts as late after the start time, and check-out opens at the end of the day; a weekday whose start equals its end is a holiday. Every outcome (unknown card, outside hours, too early, already done) has a short answer that fits a 16×2 LCD and an HTTP status the firmware can act on.',
-        'The admin panel manages students, classes, weekly timetables and records, and shows the enrolled photo beside the check-in and check-out shots. New cards are enrolled by tapping them: the server remembers unknown UIDs, and the student form has a button that fills in the last one. Monthly reports per class export to Excel or print.',
-      ],
-      id: [
-        'Kartu RFID adalah klaim kuat tentang kartu mana yang hadir, dan klaim sangat lemah tentang siapa yang memegangnya. Pengenalan wajah kebalikannya: bagus untuk mengenali orang, mahal dan rapuh sebagai gerbang. Memasangkan keduanya menghindari kelemahan masing-masing: kartu yang mengidentifikasi, dan kamera cukup merekam siapa yang berdiri di sana, meninggalkan foto pada setiap entri yang bisa diperiksa kapan saja. Foto itu sengaja tidak dilewatkan ke model pengenalan; tahu bahwa dirinya difoto sudah cukup membuat orang enggan meminjamkan kartu, dan terminal tetap murah.',
-        'Terminalnya terdiri dari dua board. ESP8266 memegang reader MFRC522, LCD, dan buzzer; ia mengirim UID kartu ke server bersama device key dan menampilkan dua baris balasan apa pun yang kembali. Hanya ketika server menjawab 200, ia menarik satu pin ke LOW selama setengah detik, lewat kabel ke ESP32-CAM, yang lalu memotret dan mengunggah fotonya. Server menyimpan presensi dengan penanda “menunggu foto” dan memasangkan unggahan ke rekap terbaru yang masih menunggu, selama umurnya belum dua menit.',
-        'Aturannya ada di satu fungsi PHP yang dipakai bersama oleh endpoint perangkat dan kiosk browser yang memakai reader USB dan webcam. Presensi masuk dibuka satu jam sebelum jam masuk, dihitung terlambat setelah jam masuk, dan presensi pulang dibuka pada jam pulang; hari dengan jam masuk sama dengan jam pulang berarti libur. Setiap hasil (kartu tak dikenal, di luar jam, belum waktunya, sudah absen) punya jawaban singkat yang muat di LCD 16×2 dan status HTTP yang bisa ditindaklanjuti firmware.',
-        'Panel admin mengelola siswa, kelas, jadwal mingguan, dan rekap, serta menampilkan foto pendaftaran di samping foto masuk dan pulang. Kartu baru didaftarkan dengan menempelkannya: server mengingat UID yang belum dikenal, dan form siswa punya tombol yang mengisi kartu terakhir. Laporan bulanan per kelas bisa diekspor ke Excel atau dicetak.',
-      ],
-    },
-    features: {
-      en: [
-        'RFID tap on an ESP8266 + MFRC522 terminal with a 16×2 LCD and a buzzer.',
-        'ESP32-CAM photo for every accepted tap, paired to the record on the server.',
-        'Timetable validation: early window, late after the start time, check-out from the end time, holidays.',
-        'Browser kiosk with a USB reader and webcam as a no-hardware fallback, using the same rules.',
-        'Student, class, weekly timetable and record management, with manual status correction.',
-        'Record detail with the enrolled photo beside the check-in and check-out photos.',
-        'Card enrolment by tapping: unknown UIDs are remembered and filled in with one click.',
-        'Monthly report per class, exported to Excel or printed.',
-        'Device endpoints guarded by a shared X-Device-Key; admin forms protected with CSRF tokens.',
-      ],
-      id: [
-        'Tap RFID pada terminal ESP8266 + MFRC522 dengan LCD 16×2 dan buzzer.',
-        'Foto ESP32-CAM untuk setiap tap yang diterima, dipasangkan ke rekap di server.',
-        'Validasi jadwal: jendela awal, terlambat setelah jam masuk, pulang mulai jam pulang, dan hari libur.',
-        'Kiosk browser dengan reader USB dan webcam sebagai alternatif tanpa perangkat keras, dengan aturan yang sama.',
-        'Manajemen siswa, kelas, jadwal mingguan, dan rekap, termasuk koreksi status manual.',
-        'Detail rekap dengan foto pendaftaran di samping foto masuk dan pulang.',
-        'Pendaftaran kartu cukup dengan menempel: UID baru diingat dan diisi dengan satu klik.',
-        'Laporan bulanan per kelas, bisa diekspor ke Excel atau dicetak.',
-        'Endpoint perangkat dijaga X-Device-Key bersama; form admin dilindungi token CSRF.',
-      ],
-    },
-    notes: [
-      { k: { en: 'Device API', id: 'API perangkat' }, v: { en: 'GET api/esp.php?Data=<UID> → "line 1|line 2"; 200 recorded, 404 unknown card, 409 refused', id: 'GET api/esp.php?Data=<UID> → "baris 1|baris 2"; 200 tercatat, 404 kartu tak dikenal, 409 ditolak' } },
-      { k: { en: 'Photo', id: 'Foto' }, v: { en: 'POST api/upload.php (imageFile); paired within 120 seconds', id: 'POST api/upload.php (imageFile); dipasangkan dalam 120 detik' } },
-      { k: { en: 'Trigger', id: 'Pemicu' }, v: { en: 'ESP8266 D3 → ESP32-CAM GPIO13, LOW for 500 ms, shared ground', id: 'ESP8266 D3 → ESP32-CAM GPIO13, LOW selama 500 ms, ground bersama' } },
-    ],
-    media: [
-      {
-        src: { en: 'projects/rfid-esp32cam-attendance/en/01-cover.png', id: 'projects/rfid-esp32cam-attendance/id/01-cover.png' }, width: 1600, height: 900,
-        alt: { en: 'An RFID terminal with an ESP32-CAM on top showing “Selamat Datang, Budi Santoso”, a student card, the check-in snapshot and the admin dashboard.', id: 'Terminal RFID dengan ESP32-CAM di atasnya menampilkan “Selamat Datang, Budi Santoso”, kartu pelajar, foto masuk, dan dasbor admin.' },
-        caption: { en: 'Illustration: the terminal and the PHP panel redrawn with illustrated faces and sample data; the UI is in Indonesian.', id: 'Ilustrasi: terminal dan panel PHP digambar ulang dengan wajah ilustrasi dan data contoh.' },
-      },
-      {
-        src: { en: 'projects/rfid-esp32cam-attendance/en/02-one-tap.png', id: 'projects/rfid-esp32cam-attendance/id/02-one-tap.png' }, width: 1200, height: 1200,
-        alt: { en: 'Five steps from card tap to stored snapshot: the GET request, the server’s LCD reply, the waiting flag, the D3 to GPIO13 trigger, and the camera upload.', id: 'Lima langkah dari tap kartu hingga foto tersimpan: request GET, balasan LCD dari server, penanda menunggu, pemicu D3 ke GPIO13, dan unggahan foto.' },
-        caption: { en: 'One wire tells the camera when to shoot; the server pairs the photo with the waiting record.', id: 'Satu kabel memberi tahu kamera kapan memotret; server memasangkan foto dengan rekap yang menunggu.' },
-      },
-      {
-        src: { en: 'projects/rfid-esp32cam-attendance/en/03-rules.png', id: 'projects/rfid-esp32cam-attendance/id/03-rules.png' }, width: 1200, height: 1200,
-        alt: { en: 'A timeline from 06:00 to 15:00 with Hadir Masuk, Hadir Terlambat and Hadir Pulang, above seven LCD messages and their HTTP status codes.', id: 'Garis waktu dari 06:00 hingga 15:00 dengan Hadir Masuk, Hadir Terlambat, dan Hadir Pulang, di atas tujuh pesan LCD beserta kode status HTTP-nya.' },
-        caption: { en: 'Every outcome fits on two 16-character lines.', id: 'Setiap hasil muat dalam dua baris 16 karakter.' },
-      },
-      {
-        src: { en: 'projects/rfid-esp32cam-attendance/en/04-hardware.png', id: 'projects/rfid-esp32cam-attendance/id/04-hardware.png' }, width: 1200, height: 1200,
-        alt: { en: 'Wiring diagram: MFRC522, LCD and buzzer on the ESP8266, which triggers the ESP32-CAM through one pin, with the pin table and camera settings.', id: 'Diagram rangkaian: MFRC522, LCD, dan buzzer pada ESP8266, yang memicu ESP32-CAM lewat satu pin, beserta tabel pin dan pengaturan kamera.' },
-        caption: { en: 'The ESP8266 does the talking; the ESP32-CAM only takes pictures.', id: 'ESP8266 yang berkomunikasi; ESP32-CAM hanya memotret.' },
-      },
-      {
-        src: { en: 'projects/rfid-esp32cam-attendance/en/05-admin.png', id: 'projects/rfid-esp32cam-attendance/id/05-admin.png' }, width: 1200, height: 1200,
-        alt: { en: 'The record detail page with the enrolled, check-in and check-out snapshots side by side, plus card enrolment by tapping and the monthly report.', id: 'Halaman detail rekap dengan foto pendaftaran, foto masuk, dan foto pulang berdampingan, serta pendaftaran kartu dengan menempel dan laporan bulanan.' },
-        caption: { en: 'A borrowed card shows up as a different face. Redrawn from the panel with illustrated faces.', id: 'Kartu yang dipinjamkan terlihat dari wajah yang berbeda. Digambar ulang dari panel dengan wajah ilustrasi.' },
-      },
-    ],
-  },
-
-  /* ---------------------------------------------------------------- */
-  {
     slug: 'geo-attendance',
     codename: 'Sistem Presensi Sekolah',
     categories: ['web'],
@@ -1194,6 +1103,97 @@ export const projects: Project[] = [
         src: { en: 'projects/tani-solution/en/05-theme-maintenance.png', id: 'projects/tani-solution/id/05-theme-maintenance.png' }, width: 1200, height: 1200,
         alt: { en: 'The home page on two phones in light and dark mode, next to the maintenance-mode flow with its one-hour bypass cookie.', id: 'Beranda di dua ponsel dalam mode terang dan gelap, di samping alur mode maintenance dengan cookie bypass satu jam.' },
         caption: { en: 'A remembered dark-mode toggle, and a maintenance switch the team can still see past.', id: 'Sakelar mode gelap yang diingat, dan mode maintenance yang tetap bisa dilewati tim.' },
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    slug: 'rfid-esp32cam-attendance',
+    codename: 'Presensi RFID + ESP32-CAM',
+    categories: ['iot', 'web'],
+    year: '2024',
+    title: { en: 'RFID + ESP32-CAM Attendance', id: 'Presensi RFID + ESP32-CAM' },
+    summary: {
+      en: 'A card proves who you claim to be; the camera records who actually tapped it. Two weak signals combined into one credible record.',
+      id: 'Kartu membuktikan siapa yang Anda klaim; kamera merekam siapa yang benar-benar menempelkannya. Dua sinyal lemah digabung menjadi satu catatan yang meyakinkan.',
+    },
+    role: { en: 'Sole developer: wiring, both firmwares and the PHP admin panel.', id: 'Pengembang tunggal: rangkaian, kedua firmware, dan panel admin PHP.' },
+    spec: [
+      { k: { en: 'Identity', id: 'Identitas' }, v: { en: 'MFRC522 reader and 16×2 LCD on an ESP8266 terminal', id: 'Reader MFRC522 dan LCD 16×2 pada terminal ESP8266' } },
+      { k: { en: 'Evidence', id: 'Bukti' }, v: { en: 'ESP32-CAM photographs every accepted tap', id: 'ESP32-CAM memotret setiap tap yang diterima' } },
+      { k: { en: 'Rules', id: 'Aturan' }, v: { en: 'One PHP function checks the timetable for the device and the browser kiosk', id: 'Satu fungsi PHP memeriksa jadwal untuk perangkat dan kiosk browser' } },
+    ],
+    stack: ['ESP8266', 'ESP32-CAM', 'MFRC522', 'Arduino C++', 'PHP', 'MySQL', 'Bootstrap 4'],
+    repo: 'https://github.com/aamnnr/rfid-esp32-attendance',
+    overview: {
+      en: [
+        'An RFID card is a strong claim about which card was present and a very weak claim about who was holding it. Face recognition is the reverse: good at identifying a person, expensive and brittle as a gate. Pairing them sidesteps both: the card does the identifying, and a camera simply records who was standing there, leaving a photo on every entry that anyone can check later. The photo is deliberately not run through a recognition model; knowing it is taken is enough to make lending a card unattractive, and it keeps the terminal cheap.',
+        'The terminal is two boards. An ESP8266 owns the MFRC522 reader, the LCD and the buzzer; it sends the card’s UID to the server with a device key and prints whatever two lines come back. Only when the server answers 200 does it pull one pin low for half a second, over a wire to the ESP32-CAM, which takes a picture and uploads it. The server stores the attendance with a “waiting for photo” flag and pairs the upload with the newest record still waiting, as long as it is less than two minutes old.',
+        'The rules live in one PHP function shared by the device endpoint and a browser kiosk that uses a USB reader and a webcam instead. Check-in opens an hour before class, counts as late after the start time, and check-out opens at the end of the day; a weekday whose start equals its end is a holiday. Every outcome (unknown card, outside hours, too early, already done) has a short answer that fits a 16×2 LCD and an HTTP status the firmware can act on.',
+        'The admin panel manages students, classes, weekly timetables and records, and shows the enrolled photo beside the check-in and check-out shots. New cards are enrolled by tapping them: the server remembers unknown UIDs, and the student form has a button that fills in the last one. Monthly reports per class export to Excel or print.',
+      ],
+      id: [
+        'Kartu RFID adalah klaim kuat tentang kartu mana yang hadir, dan klaim sangat lemah tentang siapa yang memegangnya. Pengenalan wajah kebalikannya: bagus untuk mengenali orang, mahal dan rapuh sebagai gerbang. Memasangkan keduanya menghindari kelemahan masing-masing: kartu yang mengidentifikasi, dan kamera cukup merekam siapa yang berdiri di sana, meninggalkan foto pada setiap entri yang bisa diperiksa kapan saja. Foto itu sengaja tidak dilewatkan ke model pengenalan; tahu bahwa dirinya difoto sudah cukup membuat orang enggan meminjamkan kartu, dan terminal tetap murah.',
+        'Terminalnya terdiri dari dua board. ESP8266 memegang reader MFRC522, LCD, dan buzzer; ia mengirim UID kartu ke server bersama device key dan menampilkan dua baris balasan apa pun yang kembali. Hanya ketika server menjawab 200, ia menarik satu pin ke LOW selama setengah detik, lewat kabel ke ESP32-CAM, yang lalu memotret dan mengunggah fotonya. Server menyimpan presensi dengan penanda “menunggu foto” dan memasangkan unggahan ke rekap terbaru yang masih menunggu, selama umurnya belum dua menit.',
+        'Aturannya ada di satu fungsi PHP yang dipakai bersama oleh endpoint perangkat dan kiosk browser yang memakai reader USB dan webcam. Presensi masuk dibuka satu jam sebelum jam masuk, dihitung terlambat setelah jam masuk, dan presensi pulang dibuka pada jam pulang; hari dengan jam masuk sama dengan jam pulang berarti libur. Setiap hasil (kartu tak dikenal, di luar jam, belum waktunya, sudah absen) punya jawaban singkat yang muat di LCD 16×2 dan status HTTP yang bisa ditindaklanjuti firmware.',
+        'Panel admin mengelola siswa, kelas, jadwal mingguan, dan rekap, serta menampilkan foto pendaftaran di samping foto masuk dan pulang. Kartu baru didaftarkan dengan menempelkannya: server mengingat UID yang belum dikenal, dan form siswa punya tombol yang mengisi kartu terakhir. Laporan bulanan per kelas bisa diekspor ke Excel atau dicetak.',
+      ],
+    },
+    features: {
+      en: [
+        'RFID tap on an ESP8266 + MFRC522 terminal with a 16×2 LCD and a buzzer.',
+        'ESP32-CAM photo for every accepted tap, paired to the record on the server.',
+        'Timetable validation: early window, late after the start time, check-out from the end time, holidays.',
+        'Browser kiosk with a USB reader and webcam as a no-hardware fallback, using the same rules.',
+        'Student, class, weekly timetable and record management, with manual status correction.',
+        'Record detail with the enrolled photo beside the check-in and check-out photos.',
+        'Card enrolment by tapping: unknown UIDs are remembered and filled in with one click.',
+        'Monthly report per class, exported to Excel or printed.',
+        'Device endpoints guarded by a shared X-Device-Key; admin forms protected with CSRF tokens.',
+      ],
+      id: [
+        'Tap RFID pada terminal ESP8266 + MFRC522 dengan LCD 16×2 dan buzzer.',
+        'Foto ESP32-CAM untuk setiap tap yang diterima, dipasangkan ke rekap di server.',
+        'Validasi jadwal: jendela awal, terlambat setelah jam masuk, pulang mulai jam pulang, dan hari libur.',
+        'Kiosk browser dengan reader USB dan webcam sebagai alternatif tanpa perangkat keras, dengan aturan yang sama.',
+        'Manajemen siswa, kelas, jadwal mingguan, dan rekap, termasuk koreksi status manual.',
+        'Detail rekap dengan foto pendaftaran di samping foto masuk dan pulang.',
+        'Pendaftaran kartu cukup dengan menempel: UID baru diingat dan diisi dengan satu klik.',
+        'Laporan bulanan per kelas, bisa diekspor ke Excel atau dicetak.',
+        'Endpoint perangkat dijaga X-Device-Key bersama; form admin dilindungi token CSRF.',
+      ],
+    },
+    notes: [
+      { k: { en: 'Device API', id: 'API perangkat' }, v: { en: 'GET api/esp.php?Data=<UID> → "line 1|line 2"; 200 recorded, 404 unknown card, 409 refused', id: 'GET api/esp.php?Data=<UID> → "baris 1|baris 2"; 200 tercatat, 404 kartu tak dikenal, 409 ditolak' } },
+      { k: { en: 'Photo', id: 'Foto' }, v: { en: 'POST api/upload.php (imageFile); paired within 120 seconds', id: 'POST api/upload.php (imageFile); dipasangkan dalam 120 detik' } },
+      { k: { en: 'Trigger', id: 'Pemicu' }, v: { en: 'ESP8266 D3 → ESP32-CAM GPIO13, LOW for 500 ms, shared ground', id: 'ESP8266 D3 → ESP32-CAM GPIO13, LOW selama 500 ms, ground bersama' } },
+    ],
+    media: [
+      {
+        src: { en: 'projects/rfid-esp32cam-attendance/en/01-cover.png', id: 'projects/rfid-esp32cam-attendance/id/01-cover.png' }, width: 1600, height: 900,
+        alt: { en: 'An RFID terminal with an ESP32-CAM on top showing “Selamat Datang, Budi Santoso”, a student card, the check-in snapshot and the admin dashboard.', id: 'Terminal RFID dengan ESP32-CAM di atasnya menampilkan “Selamat Datang, Budi Santoso”, kartu pelajar, foto masuk, dan dasbor admin.' },
+        caption: { en: 'Illustration: the terminal and the PHP panel redrawn with illustrated faces and sample data; the UI is in Indonesian.', id: 'Ilustrasi: terminal dan panel PHP digambar ulang dengan wajah ilustrasi dan data contoh.' },
+      },
+      {
+        src: { en: 'projects/rfid-esp32cam-attendance/en/02-one-tap.png', id: 'projects/rfid-esp32cam-attendance/id/02-one-tap.png' }, width: 1200, height: 1200,
+        alt: { en: 'Five steps from card tap to stored snapshot: the GET request, the server’s LCD reply, the waiting flag, the D3 to GPIO13 trigger, and the camera upload.', id: 'Lima langkah dari tap kartu hingga foto tersimpan: request GET, balasan LCD dari server, penanda menunggu, pemicu D3 ke GPIO13, dan unggahan foto.' },
+        caption: { en: 'One wire tells the camera when to shoot; the server pairs the photo with the waiting record.', id: 'Satu kabel memberi tahu kamera kapan memotret; server memasangkan foto dengan rekap yang menunggu.' },
+      },
+      {
+        src: { en: 'projects/rfid-esp32cam-attendance/en/03-rules.png', id: 'projects/rfid-esp32cam-attendance/id/03-rules.png' }, width: 1200, height: 1200,
+        alt: { en: 'A timeline from 06:00 to 15:00 with Hadir Masuk, Hadir Terlambat and Hadir Pulang, above seven LCD messages and their HTTP status codes.', id: 'Garis waktu dari 06:00 hingga 15:00 dengan Hadir Masuk, Hadir Terlambat, dan Hadir Pulang, di atas tujuh pesan LCD beserta kode status HTTP-nya.' },
+        caption: { en: 'Every outcome fits on two 16-character lines.', id: 'Setiap hasil muat dalam dua baris 16 karakter.' },
+      },
+      {
+        src: { en: 'projects/rfid-esp32cam-attendance/en/04-hardware.png', id: 'projects/rfid-esp32cam-attendance/id/04-hardware.png' }, width: 1200, height: 1200,
+        alt: { en: 'Wiring diagram: MFRC522, LCD and buzzer on the ESP8266, which triggers the ESP32-CAM through one pin, with the pin table and camera settings.', id: 'Diagram rangkaian: MFRC522, LCD, dan buzzer pada ESP8266, yang memicu ESP32-CAM lewat satu pin, beserta tabel pin dan pengaturan kamera.' },
+        caption: { en: 'The ESP8266 does the talking; the ESP32-CAM only takes pictures.', id: 'ESP8266 yang berkomunikasi; ESP32-CAM hanya memotret.' },
+      },
+      {
+        src: { en: 'projects/rfid-esp32cam-attendance/en/05-admin.png', id: 'projects/rfid-esp32cam-attendance/id/05-admin.png' }, width: 1200, height: 1200,
+        alt: { en: 'The record detail page with the enrolled, check-in and check-out snapshots side by side, plus card enrolment by tapping and the monthly report.', id: 'Halaman detail rekap dengan foto pendaftaran, foto masuk, dan foto pulang berdampingan, serta pendaftaran kartu dengan menempel dan laporan bulanan.' },
+        caption: { en: 'A borrowed card shows up as a different face. Redrawn from the panel with illustrated faces.', id: 'Kartu yang dipinjamkan terlihat dari wajah yang berbeda. Digambar ulang dari panel dengan wajah ilustrasi.' },
       },
     ],
   },

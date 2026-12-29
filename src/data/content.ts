@@ -304,17 +304,17 @@ export const experience: {
     kind: 'organization',
     role: { en: 'Administration & Public Relations Staff', id: 'Staf Administrasi dan Humas' },
     org: 'UKM Olahraga, Universitas Teknologi Yogyakarta',
-    period: { en: '2021 – 2024', id: '2021 – 2024' },
+    period: { en: '2022 – 2024', id: '2022 – 2024' },
     end: 202411,
     points: {
       en: [
         'Planned and published social media content for the organisation.',
-        'Maintained the document archive across three years of activity.',
+        'Maintained the document archive across two years of activity.',
         'Kept inventory records for shared equipment.',
       ],
       id: [
         'Merencanakan dan menerbitkan konten media sosial organisasi.',
-        'Merawat arsip dokumen selama tiga tahun kepengurusan.',
+        'Merawat arsip dokumen selama dua tahun kepengurusan.',
         'Mengelola data inventaris peralatan bersama.',
       ],
     },

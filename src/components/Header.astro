@@ -22,12 +22,12 @@ const items = nav.map((item) => {
 
 <header
   style="view-transition-name: site-header"
-  class="fixed top-0 right-0 left-0 z-40 border-b border-rule bg-paper/85 backdrop-blur-[2px] supports-[backdrop-filter]:bg-paper/70"
+  class="fixed top-0 right-0 left-0 z-40 border-b border-rule bg-paper"
 >
-  <div class="mx-auto flex h-14 max-w-6xl items-center gap-4 px-gutter">
+  <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-gutter sm:gap-4">
     <!-- Blok identitas: kepala dokumen, bukan logo -->
-    <a href={home} class="group flex min-w-0 shrink-0 items-baseline gap-2">
-      <span class="font-mono text-sm font-medium tracking-tight" data-brand>{site.name}</span>
+    <a href={home} class="group flex min-w-0 h-11 shrink-0 items-center gap-2">
+      <span class="font-mono text-sm font-medium tracking-tight">{site.name}</span>
       <span class="label hidden truncate sm:inline">{site.roleShort[lang]}</span>
     </a>
 
@@ -39,7 +39,7 @@ const items = nav.map((item) => {
               <a
                 href={item.href}
                 aria-current={item.current ? 'page' : undefined}
-                class="relative flex items-baseline gap-2 py-1 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
+                class="relative flex h-11 items-center text-sm text-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
               >
                 {item.label[lang]}
                 {/* Bernama view-transition: garisnya meluncur ke menu tujuan saat pindah halaman */}
@@ -52,13 +52,13 @@ const items = nav.map((item) => {
       </ul>
     </nav>
 
-    <div class="ml-auto flex items-center gap-1 md:ml-0 md:border-l md:border-rule md:pl-4">
+    <div class="ml-auto flex items-center md:ml-0 md:border-l md:border-rule md:pl-2">
       <a
         href={switchHref ?? localePath(other)}
         hreflang={other}
         lang={other}
         title={ui.langSwitch[lang]}
-        class="px-2 py-1 font-mono text-xs text-muted uppercase transition-colors hover:text-oxide"
+        class="grid size-[44px] place-items-center font-mono text-xs text-muted uppercase transition-colors hover:text-oxide"
       >
         {other}
       </a>
@@ -69,7 +69,7 @@ const items = nav.map((item) => {
         aria-pressed="false"
         aria-label={ui.theme[lang]}
         title={ui.theme[lang]}
-        class="btn grid size-8 place-items-center text-muted hover:text-oxide"
+        class="btn grid size-[44px] place-items-center text-muted hover:text-oxide"
       >
         <!-- Ikon menunjukkan tema tujuan: bulan saat terang, matahari saat gelap.
              Satu gambar yang berubah bentuk lewat CSS (data-theme), jadi sudah benar
@@ -97,7 +97,7 @@ const items = nav.map((item) => {
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label={ui.menu[lang]}
-        class="btn grid size-8 place-items-center text-muted hover:text-oxide md:hidden"
+        class="btn -mr-3 grid size-[44px] place-items-center text-muted hover:text-oxide md:hidden"
       >
         <svg viewBox="0 0 24 24" class="menu-icon size-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M3.5 7h17"></path>

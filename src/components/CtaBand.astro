@@ -2,7 +2,6 @@
 import { site, type Lang } from '../data/site';
 import { ui } from '../data/content';
 import { pagePath } from '../i18n/utils';
-import Accent from './Accent.astro';
 
 interface Props {
   lang: Lang;
@@ -10,25 +9,22 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<!-- Penutup halaman selain beranda: satu ajakan, satu alamat. Warna dibalik seperti lembar sampul belakang. -->
+<!-- Penutup halaman: satu ajakan, satu alamat. Warna dibalik seperti lembar sampul belakang.
+     Tidak dipakai di Layanan dan Kontak, yang sudah punya ajakannya sendiri. -->
 <section class="cta-band bg-ink text-paper">
   <div class="mx-auto max-w-6xl px-gutter py-20 md:py-28">
-    <p class="label !text-paper/60">{lang === 'en' ? 'Next step' : 'Langkah berikutnya'}</p>
-    <h2 data-split class="mt-5 max-w-3xl text-[clamp(2rem,5vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance">
-      <Accent text={ui.ctaHeadline[lang]} />
+    <h2 class="max-w-3xl text-[clamp(2rem,5vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance">
+      {ui.ctaHeadline[lang]}
     </h2>
-    <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-paper/70 text-pretty">{ui.ctaBody[lang]}</p>
-    <div class="reveal mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-paper/70 text-pretty">{ui.ctaBody[lang]}</p>
+    <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
       <a
         href={pagePath('contact', lang)}
-        class="btn group inline-flex items-center gap-2 border border-paper bg-paper px-5 py-3 text-sm font-medium text-ink hover:border-oxide hover:bg-oxide"
+        class="btn inline-flex items-center border border-paper bg-paper px-5 py-3 text-sm font-medium text-ink hover:border-oxide hover:bg-oxide"
       >
         {ui.ctaButton[lang]}
-        <span class="nudge font-mono">&rarr;</span>
       </a>
-      <a href={`mailto:${site.email}`} class="link-underline font-mono text-sm text-paper/80">
-        {site.email}
-      </a>
+      <a href={`mailto:${site.email}`} class="tap link-underline font-mono text-sm break-all text-paper/80">{site.email}</a>
     </div>
   </div>
 </section>

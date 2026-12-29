@@ -2,8 +2,8 @@ export const site = {
   name: 'Nur Amin',
   handle: 'aamnnr',
   role: {
-    en: 'Software Engineer — web, mobile & connected devices',
-    id: 'Software Engineer — web, mobile & perangkat terhubung',
+    en: 'Software Engineer for web, mobile & connected devices',
+    id: 'Software Engineer untuk web, mobile & perangkat terhubung',
   },
   /** Label pendek untuk kepala halaman, di samping nama. */
   roleShort: {
@@ -22,8 +22,6 @@ export const site = {
     { label: 'LinkedIn', handle: 'Nur Amin', url: 'https://linkedin.com/in/nur-amin354' },
     { label: 'Instagram', handle: '@aamnnr', url: 'https://instagram.com/aamnnr' },
   ],
-  // Dokumen revisi — dipakai di header sebagai penanda versi dokumen.
-  revision: '02',
   updated: '2026-12',
 } as const;
 

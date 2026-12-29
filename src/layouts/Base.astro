@@ -7,7 +7,6 @@ import { services } from '../data/services';
 import { localePath, absolute, clampDescription, personId } from '../i18n/utils';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Splash from '../components/Splash.astro';
 
 interface Props {
   lang: Lang;
@@ -42,7 +41,7 @@ const {
 const base = import.meta.env.BASE_URL;
 const og = image ?? {
   src: `${base}og-default.jpg`,
-  alt: lang === 'en' ? `${site.name} — ${site.role.en}` : `${site.name} — ${site.role.id}`,
+  alt: lang === 'en' ? `${site.name}, ${site.role.en}` : `${site.name}, ${site.role.id}`,
   width: 1200,
   height: 630,
 };
@@ -178,17 +177,6 @@ const ld = { '@context': 'https://schema.org', '@graph': [personLd, websiteLd, .
         } catch (e) {}
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         root.setAttribute('data-theme', dark ? 'dark' : 'light');
-
-        // Splash sekali per sesi tab. Bila penyimpanan diblokir, splash dilewati
-        // daripada muncul lagi di setiap halaman. Jaringan 2G / hemat data juga dilewati.
-        try {
-          if (!sessionStorage.getItem('splash')) {
-            sessionStorage.setItem('splash', '1');
-            var net = navigator.connection || {};
-            var slow = net.saveData || /2g/.test(net.effectiveType || '');
-            if (!slow && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('splash');
-          }
-        } catch (e) {}
       })();
     </script>
 
@@ -264,12 +252,6 @@ const ld = { '@context': 'https://schema.org', '@graph': [personLd, websiteLd, .
           }
         }
 
-        var here = parse(location.href);
-        var origin = arriving();
-        if (origin && here.detail && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('vt-arrive');
-        }
-
         addEventListener('click', function (event) {
           clicked = event.target.closest && event.target.closest('a');
         }, true);
@@ -306,7 +288,6 @@ const ld = { '@context': 'https://schema.org', '@graph': [personLd, websiteLd, .
   </head>
 
   <body class="bg-paper text-ink antialiased">
-    <Splash lang={lang} />
     <div class="page-loader" aria-hidden="true"></div>
 
     <a
@@ -330,13 +311,11 @@ const ld = { '@context': 'https://schema.org', '@graph': [personLd, websiteLd, .
     </div>
 
     <script>
-      import '../scripts/splash';
       import '../scripts/nav';
       import '../scripts/reveal';
       import '../scripts/motion';
       import '../scripts/cursor';
       import '../scripts/work';
-      import '../scripts/typed';
     </script>
   </body>
 </html>

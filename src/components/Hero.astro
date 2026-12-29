@@ -2,7 +2,6 @@
 import { site, type Lang } from '../data/site';
 import { hero, layers } from '../data/content';
 import { projects } from '../data/projects';
-import { services } from '../data/services';
 import { pagePath } from '../i18n/utils';
 import Accent from './Accent.astro';
 import DotPortrait from './DotPortrait.astro';
@@ -14,21 +13,12 @@ const { lang } = Astro.props;
 const sub = hero.sub[lang].replace('{n}', String(projects.length));
 ---
 
-<section class="relative overflow-hidden" data-crosshair-zone>
+<section class="relative overflow-hidden">
   <!-- Kertas grid teknis, memudar ke bawah supaya tidak mengganggu teks -->
   <div
     class="grid-paper pointer-events-none absolute inset-0 opacity-[0.55] [mask-image:linear-gradient(to_bottom,black,transparent_92%)]"
     aria-hidden="true"
   >
-  </div>
-
-  <!-- Kursor CAD: grid menyala di sekitar kursor + garis bantu yang menempel ke titik grid.
-       Hanya aktif untuk mouse (lihat motion.ts); tersembunyi di layar sentuh. -->
-  <div class="crosshair pointer-events-none absolute inset-0" aria-hidden="true" data-crosshair>
-    <div class="grid-paper grid-paper-lit absolute inset-0"></div>
-    <div class="crosshair-x absolute inset-x-0 top-0 h-px"></div>
-    <div class="crosshair-y absolute inset-y-0 left-0 w-px"></div>
-    <span class="crosshair-readout absolute top-0 left-0 font-mono text-xs tracking-wider tabular-nums" data-crosshair-readout></span>
   </div>
 
   <div class="relative mx-auto max-w-6xl px-gutter pt-24 pb-16 md:pt-32 md:pb-24">
@@ -42,23 +32,21 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
     </div>
 
     <h1
-      data-split
       class="mt-12 max-w-5xl md:mt-16 lg:mt-24 lg:max-w-[calc(100%-20rem)] text-[clamp(2.5rem,7.2vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-balance"
     >
       <Accent text={hero.statement[lang]} />
     </h1>
 
-    <div class="mt-10 grid gap-10 md:grid-cols-[1fr_18rem] md:gap-16 lg:items-end">
+    <div class="mt-10 grid grid-cols-1 gap-10 md:grid-cols-[1fr_18rem] md:gap-16 lg:items-end">
       <div>
         <p class="reveal max-w-2xl text-lg leading-relaxed text-muted text-pretty">{sub}</p>
 
         <div class="reveal mt-9 flex flex-wrap items-center gap-3">
           <a
             href={pagePath('projects', lang)}
-            class="btn group inline-flex items-center gap-2 border border-ink bg-ink px-5 py-3 text-sm font-medium text-paper hover:border-oxide hover:bg-oxide"
+            class="btn inline-flex items-center border border-ink bg-ink px-5 py-3 text-sm font-medium text-paper hover:border-oxide hover:bg-oxide"
           >
             {hero.ctaWork[lang]}
-            <span class="nudge font-mono">&rarr;</span>
           </a>
           <a
             href={pagePath('services', lang)}
@@ -73,14 +61,9 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
            lg+: diangkat keluar dari alur (absolute) supaya blok judul tetap di tempatnya
            dan potret naik sejajar headline. md: di atas blok judul dalam alur.
            Layar kecil: bersebelahan dengan blok judul. -->
-      <div class="grid grid-cols-[7.5rem_1fr] items-end gap-4 sm:grid-cols-[10rem_1fr] md:block lg:relative" data-dot-scope>
-        <div class="group relative md:mb-4 lg:absolute lg:right-0 lg:bottom-full lg:mb-0 lg:w-full lg:max-xl:inset-x-6 lg:max-xl:w-auto">
+      <div class="grid grid-cols-[120px_minmax(0,1fr)] items-end gap-4 sm:grid-cols-[160px_minmax(0,1fr)] md:block lg:relative">
+        <div class="relative md:mb-4 lg:absolute lg:right-0 lg:bottom-full lg:mb-0 lg:w-full lg:max-xl:inset-x-6 lg:max-xl:w-auto">
           <DotPortrait label={lang === 'en' ? `Dot-matrix portrait of ${site.name}` : `Potret dot-matrix ${site.name}`} />
-          <span
-            class="pointer-events-none absolute top-0 right-0 hidden font-mono text-xs text-faint tabular-nums opacity-0 transition-opacity group-hover:opacity-100 md:block"
-            aria-hidden="true"
-            data-dot-readout
-          ></span>
         </div>
 
       <!-- Blok judul ala gambar teknik: ringkasan angka -->
@@ -89,15 +72,13 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
         <dl class="stagger divide-y divide-rule-soft">
           {
             [
-              { k: lang === 'en' ? 'Systems shipped' : 'Sistem selesai', v: String(projects.length), roll: true },
-              { k: lang === 'en' ? 'Services offered' : 'Layanan ditawarkan', v: String(services.length), roll: true },
-              { k: lang === 'en' ? 'Building since' : 'Membangun sejak', v: '2024', roll: true },
+              { k: lang === 'en' ? 'Systems built' : 'Sistem dibangun', v: String(projects.length) },
+              { k: lang === 'en' ? 'Building since' : 'Membangun sejak', v: '2024' },
               { k: lang === 'en' ? 'Base' : 'Domisili', v: 'Klaten, ID' },
             ].map((row) => (
-              <div class="flex items-baseline justify-between gap-4 px-4 py-3">
-                <dt class="text-sm text-muted">{row.k}</dt>
-                {/* Angka berputar ke nilainya saat pertama terlihat (motion.ts) */}
-                <dd class="font-mono text-sm tabular-nums" data-roll={row.roll}>{row.v}</dd>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 px-4 py-3">
+                <dt class="min-w-0 text-sm text-muted">{row.k}</dt>
+                <dd class="font-mono text-sm tabular-nums">{row.v}</dd>
               </div>
             ))
           }
@@ -108,17 +89,16 @@ const sub = hero.sub[lang].replace('{n}', String(projects.length));
 
     <!-- Diagram lapisan sistem: dari masukan sampai antarmuka -->
     <figure class="relative mt-16 border-t border-rule pt-6 md:mt-24">
-      <span class="reveal draw-line absolute inset-x-0 -top-px h-px bg-oxide" aria-hidden="true"></span>
       <figcaption class="label mb-6">{hero.figure[lang]}</figcaption>
 
       <div class="relative">
-        <ol class="stagger grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-5">
+        <ol class="stagger grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-5">
           {
             layers.map((step, i) => (
-              <li class="relative bg-paper p-4 sm:max-lg:last:col-span-2 lg:p-5">
+              <li class="relative grid grid-cols-[28px_minmax(0,6.5rem)_minmax(0,1fr)] items-baseline bg-paper py-2.5 sm:block sm:p-4 sm:max-lg:last:col-span-2 lg:p-5">
                 <span class="font-mono text-xs text-faint">{String(i + 1).padStart(2, '0')}</span>
-                <p class="mt-1 font-medium">{step.node[lang]}</p>
-                <p class="mt-1 font-mono text-xs leading-relaxed text-muted">{step.note[lang]}</p>
+                <p class="text-sm font-medium sm:mt-1 sm:text-base">{step.node[lang]}</p>
+                <p class="text-xs leading-relaxed text-muted sm:mt-1 sm:text-sm">{step.note[lang]}</p>
                 {i < layers.length - 1 && (
                   <span
                     aria-hidden="true"

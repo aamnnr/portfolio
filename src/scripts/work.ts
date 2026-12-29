@@ -8,8 +8,6 @@
  * pernah melaporkannya.
  */
 
-import { mountRoll, roll } from './lib/roll';
-
 const root = document.querySelector<HTMLElement>('[data-work]');
 
 if (root) {
@@ -20,14 +18,13 @@ if (root) {
   const list = items[0]?.parentElement;
   const marker = root.querySelector<HTMLElement>('[data-work-marker]');
   let active = -1;
-  if (counter) mountRoll(counter);
 
   const setActive = (i: number) => {
     if (i === active) return;
     active = i;
     const slug = items[i]?.dataset.workItem;
     links.forEach((link) => link.toggleAttribute('data-active', link.dataset.workLink === slug));
-    if (counter) roll(counter, String(i + 1));
+    if (counter) counter.textContent = String(i + 1);
     // Satu penanda yang meluncur dari baris ke baris (layout animation).
     const link = links.find((l) => l.dataset.workLink === slug);
     if (marker && link) {

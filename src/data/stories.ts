@@ -168,16 +168,16 @@ export const stories: Record<string, Story> = {
       ],
     },
     challenge: {
-      en: 'The hard requirement was the village gathering: no dependable signal, cheap phones, and 300 people arriving at once. Each scan had to confirm locally in under a second, survive a closed tab, and sync idempotently later. Permissions were just as awkward — six roles bound to a unit and everything beneath it.',
-      id: 'Kebutuhan terberatnya adalah pengajian desa: sinyal tidak bisa diandalkan, HP murah, dan 300 orang datang bersamaan. Setiap scan harus terkonfirmasi lokal dalam kurang dari satu detik, bertahan saat tab ditutup, dan tersinkron secara idempoten kemudian. Hak aksesnya sama rumitnya — enam peran yang terikat pada satu unit dan seluruh turunannya.',
+      en: 'The hard requirement was the village gathering: no dependable signal, cheap phones, and 300 people arriving at once. Each scan had to confirm locally in under a second, survive a closed tab, and sync idempotently later. Permissions were just as awkward: six roles bound to a unit and everything beneath it.',
+      id: 'Kebutuhan terberatnya adalah pengajian desa: sinyal tidak bisa diandalkan, HP murah, dan 300 orang datang bersamaan. Setiap scan harus terkonfirmasi lokal dalam kurang dari satu detik, bertahan saat tab ditutup, dan tersinkron secara idempoten kemudian. Hak aksesnya sama rumitnya: enam peran yang terikat pada satu unit dan seluruh turunannya.',
     },
     solution: {
       en: 'I built a Next.js PWA: scanning is handled by the browser’s BarcodeDetector with a zxing WASM fallback, every scan is queued in IndexedDB through Dexie, duplicates are dropped, and the queue syncs with ON CONFLICT DO NOTHING. Each unit carries an ltree path, so “this unit and everything below it” is one indexed condition; Postgres row-level security applies it to every table, and the curriculum team reads aggregates through security-definer functions. The data model, migrations and RLS are covered by 137 tests running on PGlite, with no Docker in the loop.',
       id: 'Saya membangun PWA Next.js: pemindaian memakai BarcodeDetector bawaan browser dengan cadangan zxing WASM, setiap scan diantrikan di IndexedDB lewat Dexie, duplikasi diabaikan, dan antrean disinkronkan dengan ON CONFLICT DO NOTHING. Setiap unit punya path ltree, sehingga “unit ini dan semua turunannya” cukup satu kondisi ber-indeks; row-level security Postgres menerapkannya di setiap tabel, dan tim kurikulum membaca angka agregat lewat fungsi security-definer. Model data, migrasi, dan RLS ditutup 137 test yang berjalan di PGlite, tanpa Docker.',
     },
     result: {
-      en: 'The app is live at pantau-generus.vercel.app and used across one district — 10 villages, 60 groups, about 5,000 members. A 300-person gathering is now recorded by three or four officers on their own phones, and the curriculum team finally reads achievement figures without touching individual records.',
-      id: 'Aplikasinya tayang di pantau-generus.vercel.app dan dipakai di satu daerah — 10 desa, 60 kelompok, sekitar 5.000 generus. Pengajian 300 peserta kini tercatat oleh tiga atau empat petugas di HP masing-masing, dan tim kurikulum akhirnya membaca angka capaian tanpa menyentuh data pribadi.',
+      en: 'The app is live at pantau-generus.vercel.app and used across one district: 10 villages, 60 groups, about 5,000 members. A 300-person gathering is now recorded by three or four officers on their own phones, and the curriculum team finally reads achievement figures without touching individual records.',
+      id: 'Aplikasinya tayang di pantau-generus.vercel.app dan dipakai di satu daerah: 10 desa, 60 kelompok, sekitar 5.000 generus. Pengajian 300 peserta kini tercatat oleh tiga atau empat petugas di HP masing-masing, dan tim kurikulum akhirnya membaca angka capaian tanpa menyentuh data pribadi.',
     },
   },
   /* ---------------------------------------------------------------- */
@@ -507,8 +507,8 @@ export const stories: Record<string, Story> = {
       id: 'Staf memasang berita dan foto sendiri, tanpa harus mengirim pesan ke pengembang.',
     },
     status: {
-      en: 'Live at tanisolution.id',
-      id: 'Tayang di tanisolution.id',
+      en: 'Site offline · source on GitHub',
+      id: 'Situs sedang tidak aktif · kode di GitHub',
     },
     problem: {
       en: 'Company sites tend to go stale: nobody can change a sentence without asking a developer, and the news page stops moving. The brief was to avoid exactly that.',
@@ -535,8 +535,8 @@ export const stories: Record<string, Story> = {
       id: 'Saya merancang model kontennya lebih dulu, lalu tata letak menyusul. Panel admin mengurus berita dan entri kolaborasi, dan gambar dikirim ke Cloudinary, bukan ke repositori, sehingga unggahan 6 MB tidak membebani penerapan.',
     },
     result: {
-      en: 'The site is live at tanisolution.id, and the source is on GitHub.',
-      id: 'Situsnya tayang di tanisolution.id, dan kodenya ada di GitHub.',
+      en: 'The site ran at tanisolution.id. As of December 2026 that address no longer opens; the source is on GitHub.',
+      id: 'Situsnya pernah tayang di tanisolution.id. Per Desember 2026 alamat itu tidak bisa dibuka; kodenya ada di GitHub.',
     },
   },
 

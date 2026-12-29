@@ -5,7 +5,6 @@
  * Klik beruntun aman: animasi yang belum selesai dibereskan sebelum menghitung ulang.
  */
 import { reduceMotion, EASE } from './lib/env';
-import { mountRoll, roll } from './lib/roll';
 
 const root = document.querySelector<HTMLElement>('[data-filter-root]');
 
@@ -33,8 +32,6 @@ if (root) {
     new ResizeObserver(() => movePill(false)).observe(group);
   }
 
-  if (shownEl) mountRoll(shownEl);
-
   let settle: (() => void) | null = null;
 
   const apply = (key: string) => {
@@ -43,7 +40,7 @@ if (root) {
     const total = items.filter(matches).length;
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
     movePill(true);
-    if (shownEl) roll(shownEl, String(total));
+    if (shownEl) shownEl.textContent = String(total);
 
     if (reduceMotion || !list) {
       items.forEach((item) => (item.hidden = !matches(item)));

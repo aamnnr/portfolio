@@ -15,8 +15,6 @@ interface Props {
 }
 const { lang } = Astro.props;
 const intro = pageIntro.about;
-// Kutipan dipisah: bagian aslinya besar, terjemahannya (versi EN) kecil di bawahnya.
-const [original, translation] = quote[lang].split(' — ');
 ---
 
 <PageHead lang={lang} title={intro.title[lang]} lead={intro.lead[lang]} body={intro.body[lang]} />
@@ -31,10 +29,10 @@ const [original, translation] = quote[lang].split(' — ');
 <section class="border-t border-rule">
   <figure class="mx-auto max-w-6xl px-gutter py-20 md:py-28">
     <p class="label">{aboutUi.closing[lang]}</p>
-    <blockquote data-split class="mt-6 max-w-4xl text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-balance" lang="id">
-      {original}
+    <blockquote class="mt-6 max-w-4xl text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-balance" lang="id">
+      {quote.original}
     </blockquote>
-    {translation && <figcaption class="reveal mt-5 max-w-xl font-mono text-sm text-muted">{translation}</figcaption>}
+    {lang === 'en' && <figcaption class="mt-5 max-w-xl text-muted">{quote.translation}</figcaption>}
   </figure>
 </section>
 

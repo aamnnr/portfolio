@@ -24,7 +24,7 @@ const plate = [
 <Section id="about" num={num} title={sectionTitles.about[lang]}>
   <div class="grid gap-12 lg:grid-cols-[1fr_17rem] lg:gap-14">
     <div>
-      <p data-split class="max-w-2xl text-[clamp(1.375rem,2.4vw,1.75rem)] leading-[1.35] font-medium tracking-[-0.015em] text-pretty">
+      <p class="max-w-2xl text-[clamp(1.375rem,2.4vw,1.75rem)] leading-[1.35] font-medium tracking-[-0.015em] text-pretty">
         {lead}
       </p>
       <div class="reveal mt-8 max-w-2xl space-y-6 text-lg leading-relaxed text-muted text-pretty">
@@ -36,11 +36,13 @@ const plate = [
     <aside
       class="reveal self-start border border-ink/80 bg-panel lg:[@media(min-height:54rem)]:sticky lg:top-24"
       aria-label={aboutUi.nameplate[lang]}
-      data-dot-scope
     >
       <div class="flex items-center justify-between border-b border-ink/80 px-4 py-2">
-        <span class="label !text-ink">{aboutUi.nameplate[lang]}</span>
-        <span class="font-mono text-xs text-oxide tabular-nums" data-dot-readout>NA-{site.revision}</span>
+        <span class="text-sm font-medium">{site.name}</span>
+        <span class="flex items-center gap-2">
+          <span class="size-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
+          <span class="text-xs text-oxide">{aboutUi.status[lang]}</span>
+        </span>
       </div>
 
       <DotPortrait
@@ -48,15 +50,7 @@ const plate = [
         label={lang === 'en' ? `Dot-matrix portrait of ${site.name}` : `Potret dot-matrix ${site.name}`}
       />
 
-      <div class="flex items-center justify-between border-y border-rule px-3 py-2">
-        <span class="label">{site.handle}</span>
-        <span class="flex items-center gap-2">
-          <span class="size-1.5 rounded-full bg-oxide" aria-hidden="true"></span>
-          <span class="font-mono text-xs text-oxide">{aboutUi.status[lang]}</span>
-        </span>
-      </div>
-
-      <dl class="stagger divide-y divide-rule-soft">
+      <dl class="stagger divide-y divide-rule-soft border-t border-rule">
         {
           plate.map((row) => (
             <div class="px-4 py-3">

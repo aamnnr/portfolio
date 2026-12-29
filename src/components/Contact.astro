@@ -5,97 +5,70 @@ import Section from './Section.astro';
 
 interface Props {
   lang: Lang;
-  num?: string;
 }
-const { lang, num = '01' } = Astro.props;
-
-const rows = [
-  { label: ui.email[lang], value: site.email, href: `mailto:${site.email}` },
-  { label: ui.phone[lang], value: site.phone, href: `tel:${site.phoneHref}` },
-  { label: ui.whatsapp[lang], value: site.phone, href: `https://wa.me/${site.whatsapp}` },
-];
+const { lang } = Astro.props;
 ---
 
 <!-- Isi halaman Kontak. Judul dan pengantarnya ada di PageHead. -->
-<Section id="contact" num={num} title={lang === 'en' ? 'Reach me' : 'Cara menghubungi'} sticky={false}>
+<Section id="contact" title={lang === 'en' ? 'Reach me' : 'Cara menghubungi'} sticky={false}>
   <div class="reveal">
-    <a
-      href={`mailto:${site.email}`}
-      class="link-underline inline-block text-[clamp(1.5rem,4vw,2.5rem)] leading-tight font-semibold tracking-tight text-oxide break-all"
-    >
-      {site.email}
-    </a>
+    <!-- WhatsApp dan email sejajar: dua pintu utama, masing-masing tampil sekali. -->
+    <div class="flex flex-wrap gap-3">
+      <a
+        href={`https://wa.me/${site.whatsapp}`}
+        rel="noopener noreferrer"
+        target="_blank"
+        class="btn inline-flex min-h-14 items-center border border-ink bg-ink px-6 text-base font-medium text-paper hover:border-oxide hover:bg-oxide"
+      >
+        {ui.chatWhatsapp[lang]}
+      </a>
+      <a
+        href={`mailto:${site.email}`}
+        class="btn inline-flex min-h-14 items-center border border-ink px-6 text-base font-medium break-all hover:border-oxide hover:text-oxide"
+      >
+        {site.email}
+      </a>
+    </div>
 
-    <p class="label mt-3">{contact.note[lang]}</p>
-
-    <!-- Dua pembaca, dua pintu masuk, satu alamat yang sama -->
-    <dl class="stagger mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2">
+    <!-- Dua pembaca, dua hal yang perlu ditulis -->
+    <dl class="mt-12 grid gap-8 border-t border-rule pt-8 sm:grid-cols-2">
       {
         contact.paths.map((path) => (
-          <div class="flex flex-col bg-panel p-5">
-            <dt class="label">{path.who[lang]}</dt>
-            <dd class="mt-2 flex-1 text-sm leading-relaxed text-muted">{path.line[lang]}</dd>
-            <dd class="mt-3">
-              <a
-                href={`mailto:${site.email}?subject=${encodeURIComponent(
-                  lang === 'en' ? `${path.who.en} — Nur Amin` : `${path.who.id} — Nur Amin`,
-                )}`}
-                class="group link-underline inline-flex items-center gap-2 font-mono text-xs text-oxide"
-              >
-                {lang === 'en' ? 'Write about this' : 'Tulis soal ini'}
-                <span class="nudge" aria-hidden="true">&rarr;</span>
-              </a>
-            </dd>
+          <div>
+            <dt class="font-semibold tracking-tight">{path.who[lang]}</dt>
+            <dd class="mt-2 leading-relaxed text-muted text-pretty">{path.line[lang]}</dd>
           </div>
         ))
       }
     </dl>
-    <p class="mt-3 text-sm text-muted">{ui.references[lang]}</p>
 
     <!-- Isi pesan yang mempercepat balasan -->
-    <div class="mt-6 border border-rule p-5">
-      <p class="label">{contact.briefTitle[lang]}</p>
-      <ol class="stagger mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-        {
-          contact.brief[lang].map((entry, i) => (
-            <li class="flex gap-3 text-sm leading-relaxed">
-              <span class="mt-0.5 font-mono text-xs text-faint tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-              <span>{entry}</span>
-            </li>
-          ))
-        }
-      </ol>
+    <div class="mt-10 border-t border-rule pt-8">
+      <h3 class="font-semibold tracking-tight">{contact.briefTitle[lang]}</h3>
+      <ul class="mt-3 grid list-disc gap-x-10 gap-y-2 pl-5 leading-relaxed text-muted marker:text-faint sm:grid-cols-2">
+        {contact.brief[lang].map((entry) => <li class="pl-1">{entry}</li>)}
+      </ul>
     </div>
 
-    <dl class="stagger mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-3">
-      {
-        rows.map((row) => (
-          <div class="bg-panel p-4">
-            <dt class="label">{row.label}</dt>
-            <dd class="mt-1">
-              <a href={row.href} rel="noopener noreferrer" class="link-underline font-mono text-sm break-all">
-                {row.value}
+    <dl class="mt-10 grid gap-x-10 gap-y-5 border-t border-rule pt-8 sm:grid-cols-[auto_1fr]">
+      <div>
+        <dt class="label">{ui.phone[lang]}</dt>
+        <dd class="mt-1">
+          <a href={`tel:${site.phoneHref}`} class="tap link-underline font-mono text-sm">{site.phone}</a>
+        </dd>
+      </div>
+      <div>
+        <dt class="label">{ui.elsewhere[lang]}</dt>
+        <dd class="mt-1 flex flex-wrap gap-x-8 gap-y-6">
+          {
+            site.socials.map((social) => (
+              <a href={social.url} rel="noopener noreferrer" target="_blank" class="tap link-underline text-sm hover:text-oxide">
+                {social.label}
               </a>
-            </dd>
-          </div>
-        ))
-      }
+            ))
+          }
+        </dd>
+      </div>
     </dl>
-
-    <div class="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-      <span class="label">{ui.elsewhere[lang]}</span>
-      {
-        site.socials.map((social) => (
-          <a
-            href={social.url}
-            rel="noopener noreferrer"
-            target="_blank"
-            class="link-underline font-mono text-sm text-muted hover:text-ink"
-          >
-            {social.label} <span class="text-faint">{social.handle}</span>
-          </a>
-        ))
-      }
-    </div>
   </div>
 </Section>

@@ -3,6 +3,7 @@
 Situs portofolio statis bertema **engineering datasheet**: kertas teknis, penomoran
 bab, dan tiap proyek dibaca sebagai spesifikasi singkat (masukan → proses → keluaran).
 Dibangun dengan Astro + Tailwind CSS v4, dua bahasa (EN/ID) pada rute terpisah.
+Arah desainnya dicatat di [DESIGN.md](DESIGN.md).
 
 ## Menjalankan
 
@@ -22,8 +23,8 @@ npm run preview  # cek hasil build
 | `src/data/content.ts` | Teks EN + ID untuk profil, kemampuan, pengalaman, kredensial, kontak, dan label antarmuka. |
 | `src/data/projects.ts` | **Katalog proyek dan klasifikasinya**, termasuk seluruh isi halaman detail. |
 | `src/data/services.ts` | **Layanan yang ditawarkan**, alur kerja, dan catatan soal harga. |
-| `src/data/site.ts` | Nama, kontak, tautan sosial, nomor revisi dokumen. |
-| `src/styles/global.css` | Token warna, tipografi, tema terang/gelap, pola kertas grid. |
+| `src/data/site.ts` | Nama, kontak, tautan sosial, tanggal pembaruan. |
+| `src/styles/global.css` | Token warna, tipografi, tema terang/gelap, pola kertas grid (hero beranda saja). |
 | `src/layouts/Base.astro` | Kerangka `<head>`: meta, canonical, `hreflang`, OpenGraph, dan data terstruktur `Person`. |
 | `src/components/` | Satu komponen per bagian; semuanya menerima prop `lang`. |
 | `src/components/Page.astro` | Urutan bagian di beranda. Menyusun ulang halaman cukup dari sini. |
@@ -47,7 +48,7 @@ data terstruktur `CreativeWork`.
   codename: 'Nama internal',    // opsional, tampil sebagai label monospace
   categories: ['iot', 'web'],   // boleh lebih dari satu
   year: '2026',
-  title:   { en: '…', id: '…' },
+  title:   { en: '…', id: '…' }, // "Nama: keterangan"; indeks beranda memakai bagian sebelum titik dua
   summary: { en: '…', id: '…' }, // satu kalimat, tampil di daftar
   role:    { en: '…', id: '…' },
   spec:    [ { k: {en,id}, v: {en,id} } ],  // tepat tiga baris agar rapi
@@ -62,11 +63,11 @@ data terstruktur `CreativeWork`.
 Nomor dokumen (`P-01`, `P-02`, …) dihitung otomatis dari urutan larik — cukup
 pindahkan entri untuk mengubah urutannya, tanpa menomori ulang apa pun.
 
-> **Satu hal yang tidak ikut otomatis.** Angka "Sistem selesai" di blok ringkasan
-> hero diturunkan dari `projects.length`, jadi ia selalu benar dengan sendirinya.
-> Tetapi jumlah yang **dieja** di paragraf pembuka (`hero.sub` pada
-> `src/data/content.ts`) ditulis tangan dalam dua bahasa — "Fourteen systems…" /
-> "Empat belas sistem…". Setelah menambah proyek, perbarui dua kalimat itu.
+Jumlah sistem di beranda dan halaman profil dihitung dari `projects.length`. Di
+`hero.sub` (`src/data/content.ts`) tulis `{n}` di tempat angkanya.
+
+Status yang tampil di daftar karya dan halaman detail berasal dari `status` di
+`src/data/stories.ts`. Isi `live` hanya bila situsnya benar-benar bisa dibuka.
 
 ### Kategori
 

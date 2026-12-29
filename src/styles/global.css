@@ -23,7 +23,8 @@
   --color-rule-soft: #e5e1d6;
   --color-oxide: #a8481c;
 
-  --spacing-gutter: 1.5rem;
+  /* px, bukan rem: saat teks diperbesar, ruangnya untuk isi, bukan tepi. */
+  --spacing-gutter: 24px;
 }
 
 /* Tema gelap: kertas kalkir di bawah lampu meja, bukan kaca hitam. */
@@ -65,6 +66,7 @@
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.65;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -81,6 +83,20 @@
 
   a {
     color: inherit;
+  }
+
+  /* Preflight Tailwind memberi tombol kursor panah; kontrol aktif harus terlihat bisa diklik. */
+  button,
+  summary,
+  select,
+  label[for],
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -100,7 +116,7 @@
 }
 
 @layer components {
-  /* Kertas grid teknis. Halus — penanda, bukan tekstur dominan. */
+  /* Kertas grid teknis: motif lembar kerja, hanya di hero beranda. */
   .grid-paper {
     background-image:
       linear-gradient(var(--grid-line) 1px, transparent 1px),
@@ -109,12 +125,25 @@
     background-position: -1px -1px;
   }
 
-  /* Label monospace kecil ala penomoran gambar teknik. */
+  /* Label kecil. Monospace hanya untuk kode, angka, dan data. */
   .label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.01em;
+    font-size: 0.8125rem;
     color: var(--color-faint);
+  }
+
+  /* Tautan teks: area sentuh minimal 44px tanpa mengubah ukuran visualnya. */
+  .tap {
+    position: relative;
+  }
+
+  .tap::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    translate: -50% -50%;
   }
 
   /* Pita ajakan memakai latar terbalik, jadi oksidanya ikut memakai nada tema lawannya (kontras ≥ 4,5:1). */
@@ -149,9 +178,8 @@
   }
 
   /* ---------------------------------------------------------------- *
-   * Motion — kosakata alat ukur: garis yang tergambar, angka yang
-   * terbaca naik, tanda potong, pindaian. Dinyalakan oleh reveal.ts
-   * dan motion.ts; semuanya diam bila prefers-reduced-motion.
+   * Garis ukur yang tergambar saat digulir. Dinyalakan oleh reveal.ts;
+   * diam bila prefers-reduced-motion.
    * ---------------------------------------------------------------- */
 
   /* Garis ukur yang tergambar dari kiri (dipakai bersama kelas .reveal). */
@@ -164,91 +192,6 @@
 
   .reveal.draw-line.is-visible {
     transform: scaleX(1);
-  }
-
-  /* Tanda potong di keempat sudut, seperti pada cetakan teknik. */
-  .crop-marks {
-    position: relative;
-    --mark: var(--color-oxide);
-    --len: 10px;
-  }
-
-  .crop-marks::before {
-    content: '';
-    position: absolute;
-    inset: 1rem -0.25rem;
-    pointer-events: none;
-    opacity: 0;
-    background:
-      linear-gradient(var(--mark), var(--mark)) top left / var(--len) 1px,
-      linear-gradient(var(--mark), var(--mark)) top left / 1px var(--len),
-      linear-gradient(var(--mark), var(--mark)) top right / var(--len) 1px,
-      linear-gradient(var(--mark), var(--mark)) top right / 1px var(--len),
-      linear-gradient(var(--mark), var(--mark)) bottom left / var(--len) 1px,
-      linear-gradient(var(--mark), var(--mark)) bottom left / 1px var(--len),
-      linear-gradient(var(--mark), var(--mark)) bottom right / var(--len) 1px,
-      linear-gradient(var(--mark), var(--mark)) bottom right / 1px var(--len);
-    background-repeat: no-repeat;
-    transition:
-      opacity 0.25s ease,
-      inset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  @media (hover: hover) and (min-width: 768px) {
-    .crop-marks:hover::before,
-    .crop-marks:focus-within::before {
-      opacity: 1;
-      inset: 0.5rem -1rem;
-    }
-  }
-
-  /* Kursor CAD di hero. Posisi (--cx/--cy) dan pusat sorotan (--mx/--my) diisi motion.ts. */
-  .crosshair {
-    opacity: 0;
-    transition: opacity 0.35s ease;
-  }
-
-  .crosshair.is-active {
-    opacity: 1;
-  }
-
-  .grid-paper-lit {
-    --grid-line: color-mix(in srgb, var(--color-oxide) 40%, transparent);
-    -webkit-mask-image: radial-gradient(circle 150px at var(--mx, -999px) var(--my, -999px), #000 0%, transparent 100%);
-    mask-image: radial-gradient(circle 150px at var(--mx, -999px) var(--my, -999px), #000 0%, transparent 100%);
-  }
-
-  .crosshair-x,
-  .crosshair-y {
-    background-image: repeating-linear-gradient(
-      var(--dir, 90deg),
-      color-mix(in srgb, var(--color-ink) 28%, transparent) 0 4px,
-      transparent 4px 8px
-    );
-  }
-
-  .crosshair-x {
-    transform: translate3d(0, var(--cy, -10px), 0);
-  }
-
-  .crosshair-y {
-    --dir: 180deg;
-    transform: translate3d(var(--cx, -10px), 0, 0);
-  }
-
-  .crosshair-dot {
-    border: 1px solid var(--color-oxide);
-    background: var(--color-paper);
-    transform: translate3d(calc(var(--cx, -10px) - 3px), calc(var(--cy, -10px) - 3px), 0) rotate(45deg);
-  }
-
-  .crosshair-readout {
-    padding: 1px 5px;
-    color: var(--color-oxide);
-    background: color-mix(in srgb, var(--color-paper) 85%, transparent);
-    border: 1px solid var(--color-rule);
-    transform: translate3d(calc(var(--cx, -10px) + 10px), calc(var(--cy, -10px) + 10px), 0);
-    white-space: nowrap;
   }
 
   /* ---------------------------------------------------------------- *
@@ -268,31 +211,6 @@
   .accent.is-visible {
     background-size: 100% 0.06em;
   }
-
-  /* Judul yang naik kata demi kata (dipecah oleh reveal.ts). */
-  .sw {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: top;
-    /* Ruang untuk ekor huruf (g, y, p) dan garis aksen di bawahnya. */
-    padding-bottom: 0.12em;
-    margin-bottom: -0.12em;
-  }
-
-  .sw-i {
-    display: inline-block;
-    transform: translate3d(0, 110%, 0);
-    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: calc(var(--w, 0) * 40ms);
-  }
-
-  .is-split.is-visible .sw-i {
-    transform: none;
-  }
-
-  /* Judul tetap terbaca sebelum reveal.ts memecahnya (penting untuk LCP).
-     Setelah dipecah, setiap kata disembunyikan oleh overflow .sw dan naik
-     dengan transform — tanpa opacity pada h1. */
 
   /* Pratinjau sampul di indeks karya, mengikuti mouse (scripts/cursor.ts). */
   .probe {
@@ -340,10 +258,6 @@
 
   .no-js .scan img {
     clip-path: none;
-  }
-
-  .no-js .crosshair {
-    display: none;
   }
 
   .no-js .accent {

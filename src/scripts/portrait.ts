@@ -5,7 +5,7 @@
  * warnanya (tinta → oksida), supaya wajah tetap utuh:
  * - Cetak: saat pertama terlihat, titik muncul baris demi baris di bawah garis pindai.
  * - Hover (mouse): titik di sekitar kursor menghangat jadi oksida lalu mendingin perlahan,
- *   meninggalkan jejak seperti ujung pena plotter. Readout menampilkan sel & cakupan tinta.
+ *   meninggalkan jejak seperti ujung pena plotter.
  * - Klik/tap: cincin oksida merambat dari titik sentuh.
  * - Tema gelap: ukuran titik mengikuti kecerahan agar foto tidak menjadi negatif.
  *
@@ -13,7 +13,6 @@
  * Loop requestAnimationFrame hanya berjalan selama ada yang berubah.
  */
 import { portrait } from '../data/portrait';
-import { splashDone } from './splash';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -67,10 +66,6 @@ function mount(root: HTMLElement) {
   const canvas = root.querySelector('canvas');
   const ctx = canvas?.getContext('2d');
   if (!canvas || !ctx) return;
-
-  const scope = root.closest<HTMLElement>('[data-dot-scope]') ?? root;
-  const readout = scope.querySelector<HTMLElement>('[data-dot-readout]');
-  const readoutIdle = readout?.textContent ?? '';
 
   const n = cells.length;
   const heat = new Float32Array(n); // 0..1: tinta → oksida
@@ -225,8 +220,7 @@ function mount(root: HTMLElement) {
       },
       { threshold: 0.3 },
     );
-    void splashDone.then(() => seen.observe(root));
-
+    seen.observe(root);
   }
 
   const local = (event: PointerEvent) => {
@@ -234,33 +228,15 @@ function mount(root: HTMLElement) {
     return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
-  const updateReadout = (p: { x: number; y: number } | null) => {
-    if (!readout) return;
-    if (!p || !pitch) {
-      readout.textContent = readoutIdle;
-      return;
-    }
-    const c = Math.floor((p.x - originX()) / pitch);
-    const r = Math.floor((p.y - originY()) / pitch);
-    const v = c >= 0 && c < cols && r >= 0 && r < rows ? bytes[r * cols + c] : 0;
-    const pad = (x: number) => String(x).padStart(3, '0');
-    // Cakupan tinta = luas titik terhadap luas sel.
-    const ink = v ? Math.round(Math.PI * radiusFor((v - 1) / 254, dark) ** 2 * 100) : 0;
-    readout.textContent = `X ${pad(c + 1)} · Y ${pad(r + 1)} · ${String(ink).padStart(2, '0')}%`;
-  };
-
   root.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
-    const p = local(event);
-    updateReadout(p);
     if (reduceMotion || !finePointer) return;
-    pointer = p;
+    pointer = local(event);
     kick();
   });
 
   root.addEventListener('pointerleave', () => {
     pointer = null;
-    updateReadout(null);
     if (!reduceMotion) kick();
   });
 

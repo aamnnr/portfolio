@@ -36,7 +36,7 @@ export async function projectSeo(project: Project, lang: Lang, siteUrl: URL | un
 
   return {
     lang,
-    title: `${project.title[lang]} — ${site.name}`,
+    title: `${project.title[lang]} | ${site.name}`,
     description: project.summary[lang],
     pathEn: projectPath(project.slug, 'en'),
     pathId: projectPath(project.slug, 'id'),

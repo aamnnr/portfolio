@@ -17,12 +17,9 @@ const usedIn = (match: string[]) => projects.filter((p) => p.stack.some((s) => m
 <Section id="capabilities" num={num} title={sectionTitles.capabilities[lang]} note={capabilitiesNote[lang]}>
   <ol class="reveal border-t border-rule">
     {
-      capabilities.map((group, i) => (
+      capabilities.map((group) => (
         <li class="grid gap-3 border-b border-rule py-5 md:grid-cols-[13rem_1fr] md:gap-8">
-          <h3 class="flex items-baseline gap-3">
-            <span class="font-mono text-xs text-oxide">{String(i + 1).padStart(2, '0')}</span>
-            <span class="label !text-ink">{group.layer[lang]}</span>
-          </h3>
+          <h3 class="text-sm font-medium">{group.layer[lang]}</h3>
           <ul class="stagger flex flex-wrap gap-2">
             {group.items.map((item) => {
               const count = usedIn(item.match);

@@ -1,7 +1,6 @@
 ---
 import type { Lang } from '../data/site';
 import Accent from './Accent.astro';
-import Typed from './Typed.astro';
 
 interface Props {
   lang: Lang;
@@ -12,26 +11,16 @@ interface Props {
 const { title, lead, body } = Astro.props;
 ---
 
-<!-- Kepala halaman: nama halaman, satu kalimat besar, satu paragraf pengantar.
-     Nomor tidak dipakai di sini: penomoran hanya menandai urutan bagian di
-     dalam satu halaman, supaya tidak ada dua sistem nomor yang bertabrakan. -->
-<header class="relative overflow-hidden border-b border-rule">
-  <div
-    class="grid-paper pointer-events-none absolute inset-0 opacity-[0.45] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
-    aria-hidden="true"
-  >
-  </div>
-  <div class="relative mx-auto max-w-6xl px-gutter pt-28 pb-14 md:pt-36 md:pb-20">
-    <div class="flex items-baseline gap-3 border-b border-rule pb-4">
-      <span class="label"><Typed text={title} /></span>
-    </div>
+<!-- Kepala halaman: nama halaman, satu kalimat besar, satu paragraf pengantar. -->
+<header>
+  <div class="mx-auto max-w-6xl px-gutter pt-28 pb-14 md:pt-36 md:pb-20">
+    <p class="label border-b border-rule pb-4">{title}</p>
     <h1
-      data-split
       class="mt-10 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance"
     >
       <Accent text={lead} />
     </h1>
-    <p class="reveal mt-7 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{body}</p>
+    <p class="mt-7 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{body}</p>
     <slot />
   </div>
 </header>

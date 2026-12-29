@@ -1,64 +1,12 @@
 /**
- * Elemen muncul saat masuk viewport: fade + naik, stagger, judul per kata, dan
- * pindaian gambar. Kurva dan durasinya di styles/motion.css.
+ * Elemen muncul saat masuk viewport: fade + naik, stagger, dan pindaian gambar. Kurva dan durasinya di styles/motion.css.
  * Semuanya progresif: tanpa JS halaman tetap lengkap (lihat `.no-js .reveal`).
  */
 import { reduceMotion } from './lib/env';
-import { mountRoll, roll } from './lib/roll';
-import { splashDone } from './splash';
-
-/* Judul yang naik kata demi kata ---------------------------------------- */
-
-// Setiap kata dibungkus dua span: luar memotong (overflow hidden), dalam naik dari bawah.
-// Struktur di dalam judul (mis. span .accent) dipertahankan; hanya node teks yang dipecah.
-// Dengan prefers-reduced-motion judul dibiarkan utuh.
-const splitWords = (el: HTMLElement) => {
-  let n = 0;
-  const walk = (node: Node) => {
-    for (const child of Array.from(node.childNodes)) {
-      if (child.nodeType === Node.TEXT_NODE) {
-        const parts = (child.textContent ?? '').split(/(\s+)/);
-        const frag = document.createDocumentFragment();
-        for (const part of parts) {
-          if (!part) continue;
-          if (/^\s+$/.test(part)) {
-            frag.append(part);
-            continue;
-          }
-          const outer = document.createElement('span');
-          outer.className = 'sw';
-          const inner = document.createElement('span');
-          inner.className = 'sw-i';
-          inner.style.setProperty('--w', String(n++));
-          inner.textContent = part;
-          outer.append(inner);
-          frag.append(outer);
-        }
-        child.replaceWith(frag);
-      } else if (child.nodeType === Node.ELEMENT_NODE) {
-        walk(child);
-      }
-    }
-  };
-  walk(el);
-  el.classList.add('is-split');
-};
-
-// Judul disembunyikan oleh CSS sampai ditandai `.is-split`, supaya tidak berkedip utuh
-// lalu menghilang sebelum animasinya mulai.
-document
-  .querySelectorAll<HTMLElement>('[data-split]')
-  .forEach((el) => {
-    // Judul yang datang sebagai shared element sudah bergerak dari halaman asal;
-    // memecahnya lagi akan menyembunyikannya di tengah perjalanan.
-    const arriving = el.hasAttribute('data-vt-title') && document.documentElement.classList.contains('vt-arrive');
-    if (reduceMotion || arriving) el.classList.add('is-split');
-    else splitWords(el);
-  });
 
 // `.stagger` memunculkan anak-anaknya berurutan; `.scan` membuka gambar dari atas;
-// `[data-split]` menaikkan kata-kata judul; `.accent` menggambar garis ukurnya.
-const revealables = document.querySelectorAll<HTMLElement>('.reveal, .stagger, .scan, [data-split], .accent');
+// `.accent` menggambar garis ukurnya.
+const revealables = document.querySelectorAll<HTMLElement>('.reveal, .stagger, .scan, .accent');
 
 document.querySelectorAll<HTMLElement>('.stagger').forEach((group) => {
   // Urutan dibatasi supaya butir terakhir daftar panjang tidak menunggu lebih dari ±0,6 detik.
@@ -113,7 +61,7 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
   );
   document.querySelectorAll('.scan').forEach((el) => fetcher.observe(el));
 
-  void splashDone.then(() => revealables.forEach((el) => observer.observe(el)));
+  revealables.forEach((el) => observer.observe(el));
 }
 
 /* Jam Klaten (UTC +7) --------------------------------------------------- */
@@ -137,13 +85,10 @@ if (localTime) {
     const minute = parts.find((part) => part.type === 'minute')?.value ?? '--';
     const meridiem =
       parts.find((part) => part.type === 'dayPeriod')?.value.toUpperCase() === 'PM' ? 'p.m.' : 'a.m.';
-    // Hanya digit yang berubah yang berputar.
-    roll(localTime, `${hour}:${minute} ${meridiem} UTC +7`);
+    localTime.textContent = `${hour}:${minute} ${meridiem} UTC +7`;
     localTime.dateTime = now.toISOString();
   };
 
-  localTime.textContent = '0:00 a.m. UTC +7';
-  mountRoll(localTime, true);
   render();
 
   const now = new Date();

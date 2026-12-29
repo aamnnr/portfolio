@@ -34,8 +34,8 @@ export const categories: { key: Category; code: string; label: T; blurb: T }[] =
     code: 'WEB',
     label: { en: 'Web Development', id: 'Pengembangan Web' },
     blurb: {
-      en: 'Dashboards, admin consoles and public sites — Laravel, Next.js, Express.',
-      id: 'Dasbor, konsol admin, dan situs publik — Laravel, Next.js, Express.',
+      en: 'Dashboards, admin consoles and public sites: Laravel, Next.js, Express.',
+      id: 'Dasbor, konsol admin, dan situs publik: Laravel, Next.js, Express.',
     },
   },
   {
@@ -93,18 +93,18 @@ export const projects: Project[] = [
     codename: 'Kembar Futa Group Corporate Site',
     categories: ['web'],
     year: '2026',
-    title: { en: 'Kembar Futa Group — Corporate Site', id: 'Kembar Futa Group — Situs Korporat' },
+    title: { en: 'Kembar Futa Group: Corporate Site', id: 'Kembar Futa Group: Situs Korporat' },
     summary: {
       en: 'A headless corporate site for an eight-unit group: Laravel and Filament hold every word, Nuxt renders it server-side, and the careers page runs on Odoo’s recruitment API.',
       id: 'Situs korporat headless untuk grup dengan delapan unit bisnis: Laravel dan Filament menyimpan seluruh isinya, Nuxt merendernya di server, dan halaman karir berjalan di atas API rekrutmen Odoo.',
     },
     role: {
-      en: 'Sole developer — backend, admin panel, frontend, SEO layer and the Odoo integration.',
-      id: 'Pengembang tunggal — backend, panel admin, frontend, lapisan SEO, dan integrasi Odoo.',
+      en: 'Sole developer: backend, admin panel, frontend, SEO layer and the Odoo integration.',
+      id: 'Pengembang tunggal: backend, panel admin, frontend, lapisan SEO, dan integrasi Odoo.',
     },
     spec: [
       { k: { en: 'Shape', id: 'Bentuk' }, v: { en: 'Laravel 13 API-only + Filament 5 admin, Nuxt 3 SSR in front', id: 'Laravel 13 API-only + admin Filament 5, Nuxt 3 SSR di depan' } },
-      { k: { en: 'Content', id: 'Konten' }, v: { en: 'Pages, articles, business units, leadership, gallery — all editable', id: 'Halaman, artikel, unit bisnis, kepemimpinan, galeri — semuanya bisa disunting' } },
+      { k: { en: 'Content', id: 'Konten' }, v: { en: 'Pages, articles, business units, leadership, gallery, all editable', id: 'Halaman, artikel, unit bisnis, kepemimpinan, galeri, semuanya bisa disunting' } },
       { k: { en: 'Careers', id: 'Karir' }, v: { en: 'Vacancies synced from Odoo; applications forwarded to Odoo', id: 'Lowongan disinkron dari Odoo; lamaran diteruskan ke Odoo' } },
     ],
     stack: ['Laravel', 'Filament', 'Nuxt 3', 'Vue', 'Tailwind CSS', 'MySQL', 'Spatie Media Library', 'Odoo API'],
@@ -112,15 +112,15 @@ export const projects: Project[] = [
     privateSource: true,
     overview: {
       en: [
-        'Kembar Futa Group is eight business units under one roof — foundry, construction, stone, agribusiness and more — and a group site has to speak for all of them without becoming eight sites. The public pages are Nuxt, rendered on the server; every string, image and meta tag they show comes from Laravel over an API. Nothing is hard-coded in the frontend, so the marketing team can change the group profile without a deploy.',
-        'The half nobody sees is the bigger half. Filament runs the whole content model: page blocks that can be reordered, articles, milestones, partners, leadership profiles and photo albums. Alongside it sit the operational tools — 301 redirects, a 404 log, a link checker that rebuilds its report from scratch on every run, and a Search Console sync that pulls daily metrics into the panel so the client sees traffic where they already work.',
-        'Recruitment started inside the panel and later moved to Odoo, where HR already worked. Vacancies are now pulled from Odoo every ten minutes into a shadow table, and every application is forwarded to an Odoo applicant card; the site keeps only a technical trace with a hashed email. The page renders from the copy, so Odoo being down stops updates, not the careers page. Odoo gives a reopened position a new id, so vacancies are matched on a hash of title, department and company instead — the URL already shared in WhatsApp groups stays alive.',
+        'Kembar Futa Group is eight business units under one roof (foundry, construction, stone, agribusiness and more) and a group site has to speak for all of them without becoming eight sites. The public pages are Nuxt, rendered on the server; every string, image and meta tag they show comes from Laravel over an API. Nothing is hard-coded in the frontend, so the marketing team can change the group profile without a deploy.',
+        'The half nobody sees is the bigger half. Filament runs the whole content model: page blocks that can be reordered, articles, milestones, partners, leadership profiles and photo albums. Alongside it sit the operational tools: 301 redirects, a 404 log, a link checker that rebuilds its report from scratch on every run, and a Search Console sync that pulls daily metrics into the panel so the client sees traffic where they already work.',
+        'Recruitment started inside the panel and later moved to Odoo, where HR already worked. Vacancies are now pulled from Odoo every ten minutes into a shadow table, and every application is forwarded to an Odoo applicant card; the site keeps only a technical trace with a hashed email. The page renders from the copy, so Odoo being down stops updates, not the careers page. Odoo gives a reopened position a new id, so vacancies are matched on a hash of title, department and company instead; the URL already shared in WhatsApp groups stays alive.',
         'Careers launched first, on the main domain, while the rest of the site waits for approval: nginx answers 503 everywhere except /karir. A subdomain would have been simpler on day one and would have moved every vacancy URL on launch day.',
       ],
       id: [
-        'Kembar Futa Group adalah delapan unit bisnis di bawah satu atap — pengecoran, konstruksi, batu, agribisnis, dan lainnya — dan situs grup harus mewakili semuanya tanpa berubah menjadi delapan situs. Halaman publiknya adalah Nuxt yang dirender di server; setiap teks, gambar, dan meta tag yang tampil berasal dari Laravel lewat API. Tidak ada yang ditulis mati di frontend, sehingga tim pemasaran bisa mengubah profil grup tanpa deploy.',
-        'Bagian yang tidak terlihat justru yang lebih besar. Filament menjalankan seluruh model kontennya: blok halaman yang bisa diurutkan ulang, artikel, tonggak sejarah, mitra, profil kepemimpinan, dan album foto. Di sampingnya ada perkakas operasional — pengalihan 301, log 404, pemeriksa tautan yang menyusun ulang laporannya dari nol setiap kali berjalan, dan sinkronisasi Search Console yang menarik metrik harian ke dalam panel supaya klien melihat trafiknya di tempat mereka sudah bekerja.',
-        'Rekrutmen awalnya berjalan di panel, lalu dipindahkan ke Odoo, tempat HRD memang sudah bekerja. Lowongan kini ditarik dari Odoo setiap sepuluh menit ke tabel bayangan, dan setiap lamaran diteruskan menjadi kartu pelamar di Odoo; situs hanya menyimpan jejak teknis dengan email yang di-hash. Halamannya dirender dari salinan, sehingga Odoo yang mati hanya menghentikan pembaruan, bukan halaman karirnya. Odoo memberi id baru pada posisi yang dibuka ulang, jadi lowongan dicocokkan lewat hash judul, departemen, dan perusahaan — URL yang sudah tersebar di grup WhatsApp tetap hidup.',
+        'Kembar Futa Group adalah delapan unit bisnis di bawah satu atap (pengecoran, konstruksi, batu, agribisnis, dan lainnya) dan situs grup harus mewakili semuanya tanpa berubah menjadi delapan situs. Halaman publiknya adalah Nuxt yang dirender di server; setiap teks, gambar, dan meta tag yang tampil berasal dari Laravel lewat API. Tidak ada yang ditulis mati di frontend, sehingga tim pemasaran bisa mengubah profil grup tanpa deploy.',
+        'Bagian yang tidak terlihat justru yang lebih besar. Filament menjalankan seluruh model kontennya: blok halaman yang bisa diurutkan ulang, artikel, tonggak sejarah, mitra, profil kepemimpinan, dan album foto. Di sampingnya ada perkakas operasional: pengalihan 301, log 404, pemeriksa tautan yang menyusun ulang laporannya dari nol setiap kali berjalan, dan sinkronisasi Search Console yang menarik metrik harian ke dalam panel supaya klien melihat trafiknya di tempat mereka sudah bekerja.',
+        'Rekrutmen awalnya berjalan di panel, lalu dipindahkan ke Odoo, tempat HRD memang sudah bekerja. Lowongan kini ditarik dari Odoo setiap sepuluh menit ke tabel bayangan, dan setiap lamaran diteruskan menjadi kartu pelamar di Odoo; situs hanya menyimpan jejak teknis dengan email yang di-hash. Halamannya dirender dari salinan, sehingga Odoo yang mati hanya menghentikan pembaruan, bukan halaman karirnya. Odoo memberi id baru pada posisi yang dibuka ulang, jadi lowongan dicocokkan lewat hash judul, departemen, dan perusahaan; URL yang sudah tersebar di grup WhatsApp tetap hidup.',
         'Karir diluncurkan lebih dulu, di domain utama, sementara sisa situs menunggu persetujuan: nginx menjawab 503 di semua alamat kecuali /karir. Subdomain memang lebih mudah di hari pertama, tetapi akan memindahkan setiap URL lowongan pada hari peluncuran.',
       ],
     },
@@ -150,7 +150,7 @@ export const projects: Project[] = [
     },
     notes: [
       { k: { en: 'Rendering', id: 'Rendering' }, v: { en: 'Nuxt SSR; Laravel serves JSON only, never HTML', id: 'Nuxt SSR; Laravel hanya menyajikan JSON, tidak pernah HTML' } },
-      { k: { en: 'Personal data', id: 'Data pribadi' }, v: { en: 'None kept for new applications — only a hashed email and send status', id: 'Tidak disimpan untuk lamaran baru — hanya hash email dan status kirim' } },
+      { k: { en: 'Personal data', id: 'Data pribadi' }, v: { en: 'None kept for new applications; only a hashed email and send status', id: 'Tidak disimpan untuk lamaran baru; hanya hash email dan status kirim' } },
       { k: { en: 'URL mapping', id: 'Pemetaan URL' }, v: { en: 'Pages resolved by public path in Laravel, so routing has one source', id: 'Halaman dicari berdasarkan path publik di Laravel, sehingga routing bersumber tunggal' } },
     ],
     media: [
@@ -194,12 +194,12 @@ export const projects: Project[] = [
       id: 'Situs profil perusahaan pengecoran logam di Klaten, dibangun agar SEO-nya ditegakkan sistem alih-alih diserahkan pada siapa pun yang menyunting berikutnya.',
     },
     role: {
-      en: 'Sole developer — Laravel API, Filament panel, Nuxt frontend, SEO architecture.',
-      id: 'Pengembang tunggal — API Laravel, panel Filament, frontend Nuxt, arsitektur SEO.',
+      en: 'Sole developer: Laravel API, Filament panel, Nuxt frontend, SEO architecture.',
+      id: 'Pengembang tunggal: API Laravel, panel Filament, frontend Nuxt, arsitektur SEO.',
     },
     spec: [
       { k: { en: 'Shape', id: 'Bentuk' }, v: { en: 'Laravel 13 API-only + Filament 5, Nuxt 4 SSR with @nuxtjs/seo', id: 'Laravel 13 API-only + Filament 5, Nuxt 4 SSR dengan @nuxtjs/seo' } },
-      { k: { en: 'Rule', id: 'Aturan' }, v: { en: 'No copy, URL or meta tag written in the frontend — all of it from the database', id: 'Tidak ada teks, URL, atau meta tag yang ditulis di frontend — semuanya dari basis data' } },
+      { k: { en: 'Rule', id: 'Aturan' }, v: { en: 'No copy, URL or meta tag written in the frontend; all of it from the database', id: 'Tidak ada teks, URL, atau meta tag yang ditulis di frontend; semuanya dari basis data' } },
       { k: { en: 'Tests', id: 'Test' }, v: { en: '93 backend tests, run on MySQL rather than SQLite', id: '93 test backend, dijalankan di MySQL bukan SQLite' } },
     ],
     stack: ['Laravel', 'Filament', 'Nuxt 4', 'Vue', 'Tailwind CSS', 'MySQL', 'Vitest'],
@@ -208,12 +208,12 @@ export const projects: Project[] = [
     overview: {
       en: [
         'A foundry in Klaten needed a site that ranks for the work it does. That makes SEO the specification rather than a finishing touch, and the interesting decision was to stop treating it as discipline. Meta title, description, canonical, robots, Open Graph and JSON-LD all come from the database and are rendered on the server; when a field is left empty its value is derived from the content, so it is never simply missing.',
-        'Several rules are enforced at the point of saving instead of being documented and hoped for. An image without alt text is rejected on save, whatever path it came in through — decorative images have to be declared as such. Image dimensions are measured server-side and sent with the markup so the layout does not shift. Changing a slug creates a 301 automatically, and redirect chains and loops are refused rather than stored.',
+        'Several rules are enforced at the point of saving instead of being documented and hoped for. An image without alt text is rejected on save, whatever path it came in through; decorative images have to be declared as such. Image dimensions are measured server-side and sent with the markup so the layout does not shift. Changing a slug creates a 301 automatically, and redirect chains and loops are refused rather than stored.',
         'The sharpest edge is that indexability is fixed at build time, not at boot. A frontend built without the production environment variables produces an artifact that serves `Disallow: /` forever, so every build prints a warning telling you which one you just made. Backend tests run against MySQL because the type differences between it and SQLite had already hidden one schema bug.',
       ],
       id: [
         'Sebuah pengecoran logam di Klaten butuh situs yang muncul untuk pekerjaan yang mereka kerjakan. Artinya SEO menjadi spesifikasi, bukan sentuhan akhir, dan keputusan yang menarik adalah berhenti memperlakukannya sebagai soal kedisiplinan. Meta title, description, canonical, robots, Open Graph, dan JSON-LD seluruhnya berasal dari basis data dan dirender di server; kalau sebuah field dikosongkan, nilainya diturunkan dari konten, sehingga tidak pernah benar-benar hilang.',
-        'Beberapa aturan ditegakkan saat penyimpanan, bukan sekadar didokumentasikan lalu diharapkan dipatuhi. Gambar tanpa alt text ditolak saat disimpan, lewat jalur masuk apa pun — gambar dekoratif harus dinyatakan eksplisit. Lebar dan tinggi gambar diukur di server dan ikut dikirim supaya tata letak tidak bergeser. Mengubah slug otomatis membuat pengalihan 301, dan rantai maupun lingkaran pengalihan ditolak, bukan disimpan.',
+        'Beberapa aturan ditegakkan saat penyimpanan, bukan sekadar didokumentasikan lalu diharapkan dipatuhi. Gambar tanpa alt text ditolak saat disimpan, lewat jalur masuk apa pun; gambar dekoratif harus dinyatakan eksplisit. Lebar dan tinggi gambar diukur di server dan ikut dikirim supaya tata letak tidak bergeser. Mengubah slug otomatis membuat pengalihan 301, dan rantai maupun lingkaran pengalihan ditolak, bukan disimpan.',
         'Sisi paling tajamnya: status boleh-tidaknya diindeks ditentukan saat build, bukan saat server menyala. Frontend yang dibangun tanpa variabel environment produksi menghasilkan artefak yang selamanya menyajikan `Disallow: /`, jadi setiap build mencetak peringatan tentang artefak mana yang baru saja dibuat. Test backend berjalan di MySQL karena perbedaan tipe kolomnya dengan SQLite pernah menyembunyikan satu bug skema.',
       ],
     },
@@ -242,7 +242,7 @@ export const projects: Project[] = [
     notes: [
       { k: { en: 'Indexability', id: 'Indeksabilitas' }, v: { en: 'Decided at build time; a wrong build warns at the end of the process', id: 'Ditentukan saat build; build yang keliru memberi peringatan di akhir proses' } },
       { k: { en: 'API addresses', id: 'Alamat API' }, v: { en: 'Browser and Nuxt-server base URLs kept separate on purpose', id: 'URL basis untuk browser dan untuk server Nuxt sengaja dipisah' } },
-      { k: { en: 'Dependencies', id: 'Dependency' }, v: { en: 'All free and open source — MIT and SIL OFL, no paid packages', id: 'Seluruhnya gratis dan open source — MIT dan SIL OFL, tanpa paket berbayar' } },
+      { k: { en: 'Dependencies', id: 'Dependency' }, v: { en: 'All free and open source: MIT and SIL OFL, no paid packages', id: 'Seluruhnya gratis dan open source: MIT dan SIL OFL, tanpa paket berbayar' } },
     ],
     media: [
       {
@@ -281,12 +281,12 @@ export const projects: Project[] = [
     year: '2026',
     title: { en: 'Futastone Product Site Redesign', id: 'Redesain Situs Produk Futastone' },
     summary: {
-      en: 'A new design for the product site of Futastone — terrazzo, natural stone, precast concrete and clay — rebuilt in WordPress and Elementor Pro and released onto the live site.',
-      id: 'Desain baru untuk situs produk Futastone — teraso, batu alam, beton precast, dan tanah liat — dibangun ulang di WordPress dan Elementor Pro lalu dirilis ke situs live.',
+      en: 'A new design for the product site of Futastone (terrazzo, natural stone, precast concrete and clay) rebuilt in WordPress and Elementor Pro and released onto the live site.',
+      id: 'Desain baru untuk situs produk Futastone (teraso, batu alam, beton precast, dan tanah liat) dibangun ulang di WordPress dan Elementor Pro lalu dirilis ke situs live.',
     },
     role: {
-      en: 'Developer — turned the designer’s Figma into the live WordPress site. Visual design by the group’s UI/UX designer.',
-      id: 'Pengembang — mewujudkan desain Figma dari desainer menjadi situs WordPress live. Desain visual oleh desainer UI/UX grup.',
+      en: 'Developer: turned the designer’s Figma into the live WordPress site. Visual design by the group’s UI/UX designer.',
+      id: 'Pengembang: mewujudkan desain Figma dari desainer menjadi situs WordPress live. Desain visual oleh desainer UI/UX grup.',
     },
     spec: [
       { k: { en: 'Platform', id: 'Platform' }, v: { en: 'WordPress, Elementor Pro and WooCommerce', id: 'WordPress, Elementor Pro, dan WooCommerce' } },
@@ -299,11 +299,11 @@ export const projects: Project[] = [
     overview: {
       en: [
         'Futastone is the stone business of Kembar Futa Group: terrazzo, natural stone, precast concrete and clay products made in Klaten and installed in pedestrian ways and city parks across Indonesia. Its website is both the catalogue and the way buyers ask for a quote.',
-        'The group’s designer delivered a fresh look in Figma; I built it into the existing WordPress site — every page, the product and project listings, and the mobile layouts the design did not include — so that the marketing team can keep updating products, projects and articles themselves. The new design went live in November 2026.',
+        'The group’s designer delivered a fresh look in Figma; I built it into the existing WordPress site (every page, the product and project listings, and the mobile layouts the design did not include) so that the marketing team can keep updating products, projects and articles themselves. The new design went live in November 2026.',
       ],
       id: [
         'Futastone adalah lini usaha batu dari Kembar Futa Group: teraso, batu alam, beton precast, dan produk tanah liat yang dibuat di Klaten dan terpasang di pedestrian serta taman kota di berbagai daerah. Situsnya menjadi katalog sekaligus tempat pembeli meminta penawaran.',
-        'Desainer grup menyerahkan tampilan baru di Figma; saya membangunnya di situs WordPress yang sudah ada — seluruh halaman, daftar produk dan proyek, serta tata letak ponsel yang tidak ada di desain — supaya tim marketing tetap bisa memperbarui produk, proyek, dan artikel sendiri. Desain baru ini tayang pada November 2026.',
+        'Desainer grup menyerahkan tampilan baru di Figma; saya membangunnya di situs WordPress yang sudah ada (seluruh halaman, daftar produk dan proyek, serta tata letak ponsel yang tidak ada di desain) supaya tim marketing tetap bisa memperbarui produk, proyek, dan artikel sendiri. Desain baru ini tayang pada November 2026.',
       ],
     },
     features: {
@@ -347,12 +347,12 @@ export const projects: Project[] = [
     codename: 'Generus',
     categories: ['web'],
     year: '2026',
-    title: { en: 'Generus — Youth Attendance & Curriculum Tracking', id: 'Generus — Pemantauan Presensi & Kurikulum Generus' },
+    title: { en: 'Generus: Youth Attendance & Curriculum Tracking', id: 'Generus: Pemantauan Presensi & Kurikulum Generus' },
     summary: {
-      en: 'A PWA for a three-level youth programme — district, village, group — covering attendance, monthly curriculum targets and reading progress, with access scoped in the database itself.',
-      id: 'PWA untuk pembinaan generus tiga tingkat — daerah, desa, kelompok — mencakup presensi, target kurikulum bulanan, dan progres kitab, dengan hak akses yang ditegakkan langsung di database.',
+      en: 'A PWA for a three-level youth programme (district, village, group) covering attendance, monthly curriculum targets and reading progress, with access scoped in the database itself.',
+      id: 'PWA untuk pembinaan generus tiga tingkat (daerah, desa, kelompok) mencakup presensi, target kurikulum bulanan, dan progres kitab, dengan hak akses yang ditegakkan langsung di database.',
     },
-    role: { en: 'Sole developer — product spec, data model, app and deployment.', id: 'Pengembang tunggal — spesifikasi produk, model data, aplikasi, dan deployment.' },
+    role: { en: 'Sole developer: product spec, data model, app and deployment.', id: 'Pengembang tunggal: spesifikasi produk, model data, aplikasi, dan deployment.' },
     spec: [
       { k: { en: 'Scale', id: 'Skala' }, v: { en: '1 district, 10 villages, 60 groups, ~5,000 members', id: '1 daerah, 10 desa, 60 kelompok, ± 5.000 generus' } },
       { k: { en: 'Attendance', id: 'Presensi' }, v: { en: 'Checklist for small sessions, multi-officer QR scanning for large ones', id: 'Checklist untuk pengajian kecil, scan QR banyak petugas untuk yang besar' } },
@@ -375,7 +375,7 @@ export const projects: Project[] = [
     },
     features: {
       en: [
-        'Region tree, accounts and six roles — from superadmin to read-only kyai — each bound to one unit and everything below it.',
+        'Region tree, accounts and six roles (from superadmin to read-only kyai) each bound to one unit and everything below it.',
         'Member records with Excel import, bulk level promotion, and status changes that keep history intact.',
         'Printable portrait ID cards carrying a random QR token rather than personal data.',
         'One-off and weekly agendas that cascade to the units beneath them.',
@@ -386,7 +386,7 @@ export const projects: Project[] = [
         'Curriculum modules switchable per deployment for a staged rollout.',
       ],
       id: [
-        'Pohon wilayah, akun, dan enam peran — dari superadmin hingga kyai yang hanya melihat — masing-masing terikat pada satu unit dan seluruh turunannya.',
+        'Pohon wilayah, akun, dan enam peran (dari superadmin hingga kyai yang hanya melihat) masing-masing terikat pada satu unit dan seluruh turunannya.',
         'Data generus dengan import Excel, kenaikan jenjang massal, dan perubahan status yang tetap menyimpan riwayat.',
         'Kartu ID potret siap cetak berisi token QR acak, bukan data pribadi.',
         'Agenda sekali atau mingguan yang otomatis tampil di unit-unit di bawahnya.',
@@ -398,7 +398,7 @@ export const projects: Project[] = [
       ],
     },
     notes: [
-      { k: { en: 'Platform choice', id: 'Pilihan platform' }, v: { en: 'PWA first — iPhone users and laptop dashboards on one codebase; a native Android app came later', id: 'PWA lebih dulu — pengguna iPhone dan dasbor laptop dalam satu codebase; aplikasi Android native menyusul' } },
+      { k: { en: 'Platform choice', id: 'Pilihan platform' }, v: { en: 'PWA first: iPhone users and laptop dashboards on one codebase; a native Android app came later', id: 'PWA lebih dulu: pengguna iPhone dan dasbor laptop dalam satu codebase; aplikasi Android native menyusul' } },
       { k: { en: 'QR on iOS', id: 'QR di iOS' }, v: { en: 'BarcodeDetector with a zxing WASM fallback', id: 'BarcodeDetector dengan cadangan WASM zxing' } },
       { k: { en: 'Tests', id: 'Pengujian' }, v: { en: '137 tests; migrations and RLS run against PGlite, no Docker', id: '137 test; migrasi dan RLS diuji dengan PGlite, tanpa Docker' } },
     ],
@@ -410,7 +410,7 @@ export const projects: Project[] = [
       },
       {
         src: { en: 'projects/generus/en/02-offline-scan.png', id: 'projects/generus/id/02-offline-scan.png' }, width: 1200, height: 1200,
-        alt: { en: 'Three phones scanning QR cards for the same gathering — recorded, already recorded, and late — above a four-step flow from reading the card to syncing with ON CONFLICT DO NOTHING.', id: 'Tiga ponsel memindai kartu QR untuk pengajian yang sama — tercatat, sudah tercatat, dan terlambat — di atas alur empat langkah dari membaca kartu hingga sinkron dengan ON CONFLICT DO NOTHING.' },
+        alt: { en: 'Three phones scanning QR cards for the same gathering (recorded, already recorded, and late) above a four-step flow from reading the card to syncing with ON CONFLICT DO NOTHING.', id: 'Tiga ponsel memindai kartu QR untuk pengajian yang sama (tercatat, sudah tercatat, dan terlambat) di atas alur empat langkah dari membaca kartu hingga sinkron dengan ON CONFLICT DO NOTHING.' },
         caption: { en: 'Several officers, no signal needed: scans are matched on the device and the first record wins.', id: 'Banyak petugas, tanpa perlu sinyal: scan dicocokkan di perangkat dan catatan pertama yang menang.' },
       },
       {
@@ -437,14 +437,14 @@ export const projects: Project[] = [
     codename: 'generus-mobile',
     categories: ['mobile'],
     year: '2026',
-    title: { en: 'Generus Android — Native Companion App', id: 'Generus Android — Aplikasi Pendamping Native' },
+    title: { en: 'Generus Android: Native Companion App', id: 'Generus Android: Aplikasi Pendamping Native' },
     summary: {
-      en: 'A native Kotlin version of the Generus PWA on the same Supabase project — offline attendance that still gets sent after the app is closed, an on-device QR scanner, and ID cards drawn on the phone.',
-      id: 'Versi Kotlin native dari PWA Generus di project Supabase yang sama — presensi offline yang tetap terkirim setelah aplikasi ditutup, pemindai QR di perangkat, dan kartu ID yang digambar di HP.',
+      en: 'A native Kotlin version of the Generus PWA on the same Supabase project: offline attendance that still gets sent after the app is closed, an on-device QR scanner, and ID cards drawn on the phone.',
+      id: 'Versi Kotlin native dari PWA Generus di project Supabase yang sama: presensi offline yang tetap terkirim setelah aplikasi ditutup, pemindai QR di perangkat, dan kartu ID yang digambar di HP.',
     },
-    role: { en: 'Sole developer — Android app and the database API it uses.', id: 'Pengembang tunggal — aplikasi Android dan API database yang dipakainya.' },
+    role: { en: 'Sole developer: Android app and the database API it uses.', id: 'Pengembang tunggal: aplikasi Android dan API database yang dipakainya.' },
     spec: [
-      { k: { en: 'Backend', id: 'Backend' }, v: { en: 'None new — same Supabase project, RLS and triggers as the PWA', id: 'Tidak ada yang baru — project Supabase, RLS, dan trigger yang sama dengan PWA' } },
+      { k: { en: 'Backend', id: 'Backend' }, v: { en: 'None new: same Supabase project, RLS and triggers as the PWA', id: 'Tidak ada yang baru: project Supabase, RLS, dan trigger yang sama dengan PWA' } },
       { k: { en: 'Offline', id: 'Offline' }, v: { en: 'Room queue, sent by WorkManager even after the app is closed', id: 'Antrean Room, dikirim WorkManager walau aplikasi sudah ditutup' } },
       { k: { en: 'Scanner', id: 'Pemindai' }, v: { en: 'CameraX + ML Kit on the device, with sound and vibration', id: 'CameraX + ML Kit di perangkat, dengan bunyi dan getar' } },
     ],
@@ -465,7 +465,7 @@ export const projects: Project[] = [
     features: {
       en: [
         'Home with the ongoing or next gathering, quick actions, monthly attendance and a three-absences-in-a-row warning.',
-        'Agendas — one-off or weekly — with cancel, lock, and scan officers.',
+        'Agendas (one-off or weekly) with cancel, lock, and scan officers.',
         'Offline checklist with H/T/I/S/A, mark-all-present, and delegated completion for group admins.',
         'QR scanner with CameraX and ML Kit, sound and vibration per result, and name search as a fallback.',
         'Member records with filters, status changes, transfers, card reissue and bulk level promotion.',
@@ -476,7 +476,7 @@ export const projects: Project[] = [
       ],
       id: [
         'Beranda dengan pengajian yang sedang berlangsung atau berikutnya, aksi cepat, kehadiran bulanan, dan peringatan alpa tiga kali berturut-turut.',
-        'Agenda — sekali atau mingguan — dengan batal, kunci, dan petugas scan.',
+        'Agenda (sekali atau mingguan) dengan batal, kunci, dan petugas scan.',
         'Checklist offline H/T/I/S/A, hadirkan semua, dan delegasi untuk admin kelompok.',
         'Pemindai QR dengan CameraX dan ML Kit, bunyi dan getar per hasil, dan cari nama sebagai cadangan.',
         'Data generus dengan filter, perubahan status, mutasi, terbitkan ulang kartu, dan kenaikan jenjang massal.',
@@ -487,7 +487,7 @@ export const projects: Project[] = [
       ],
     },
     notes: [
-      { k: { en: 'Builds', id: 'Build' }, v: { en: 'Two flavors — test and official server — installable side by side', id: 'Dua flavor — server uji dan resmi — bisa terpasang berdampingan' } },
+      { k: { en: 'Builds', id: 'Build' }, v: { en: 'Two flavors (test and official server) installable side by side', id: 'Dua flavor (server uji dan resmi) bisa terpasang berdampingan' } },
       { k: { en: 'Target', id: 'Target' }, v: { en: 'minSdk 26, targetSdk 36, JDK 17', id: 'minSdk 26, targetSdk 36, JDK 17' } },
       { k: { en: 'Secrets', id: 'Kunci rahasia' }, v: { en: 'Only the URL and publishable key ship in the APK', id: 'APK hanya membawa URL dan publishable key' } },
     ],
@@ -499,7 +499,7 @@ export const projects: Project[] = [
       },
       {
         src: { en: 'projects/generus-mobile/en/02-architecture.png', id: 'projects/generus-mobile/id/02-architecture.png' }, width: 1200, height: 1200,
-        alt: { en: 'Diagram: the Android app and the PWA both connect to one Supabase project — Auth, PostgREST, 41 mobile_* RPC functions, unchanged RLS, and an admin Edge Function — with test and official build flavors below.', id: 'Diagram: aplikasi Android dan PWA sama-sama terhubung ke satu project Supabase — Auth, PostgREST, 41 fungsi RPC mobile_*, RLS yang tidak berubah, dan Edge Function admin — dengan flavor uji dan resmi di bawahnya.' },
+        alt: { en: 'Diagram: the Android app and the PWA both connect to one Supabase project (Auth, PostgREST, 41 mobile_* RPC functions, unchanged RLS, and an admin Edge Function) with test and official build flavors below.', id: 'Diagram: aplikasi Android dan PWA sama-sama terhubung ke satu project Supabase (Auth, PostgREST, 41 fungsi RPC mobile_*, RLS yang tidak berubah, dan Edge Function admin) dengan flavor uji dan resmi di bawahnya.' },
         caption: { en: 'A second client with no new backend: the same rules guard both apps.', id: 'Klien kedua tanpa backend baru: aturan yang sama menjaga kedua aplikasi.' },
       },
       {
@@ -509,7 +509,7 @@ export const projects: Project[] = [
       },
       {
         src: { en: 'projects/generus-mobile/en/04-scanner.png', id: 'projects/generus-mobile/id/04-scanner.png' }, width: 1200, height: 1200,
-        alt: { en: 'Three Android scanner screens — recorded in green, already recorded in amber, rejected in red — above the flow from CameraX and ML Kit to a hashed roster lookup.', id: 'Tiga layar pemindai Android — tercatat hijau, sudah tercatat kuning, ditolak merah — di atas alur dari CameraX dan ML Kit hingga pencocokan roster ber-hash.' },
+        alt: { en: 'Three Android scanner screens (recorded in green, already recorded in amber, rejected in red) above the flow from CameraX and ML Kit to a hashed roster lookup.', id: 'Tiga layar pemindai Android (tercatat hijau, sudah tercatat kuning, ditolak merah) di atas alur dari CameraX dan ML Kit hingga pencocokan roster ber-hash.' },
         caption: { en: 'Three clear answers, each with its own sound and vibration.', id: 'Tiga jawaban jelas, masing-masing dengan bunyi dan getarnya sendiri.' },
       },
       {
@@ -526,27 +526,27 @@ export const projects: Project[] = [
     codename: 'ngatur-duit',
     categories: ['mobile'],
     year: '2026',
-    title: { en: 'Duitku — Offline-First Money Tracker', id: 'Duitku — Pencatat Keuangan Offline-First' },
+    title: { en: 'Duitku: Offline-First Money Tracker', id: 'Duitku: Pencatat Keuangan Offline-First' },
     summary: {
-      en: 'A native Android finance app where logging takes three taps or one chat message — bank notifications, receipt photos and a Telegram bot all turn into drafts to approve.',
-      id: 'Aplikasi keuangan Android native di mana mencatat cukup tiga ketukan atau satu pesan chat — notifikasi bank, foto struk, dan bot Telegram semuanya menjadi draf untuk disetujui.',
+      en: 'A native Android finance app where logging takes three taps or one chat message: bank notifications, receipt photos and a Telegram bot all turn into drafts to approve.',
+      id: 'Aplikasi keuangan Android native di mana mencatat cukup tiga ketukan atau satu pesan chat: notifikasi bank, foto struk, dan bot Telegram semuanya menjadi draf untuk disetujui.',
     },
-    role: { en: 'Sole developer — Android app, Supabase backend and edge functions.', id: 'Pengembang tunggal — aplikasi Android, backend Supabase, dan edge function.' },
+    role: { en: 'Sole developer: Android app, Supabase backend and edge functions.', id: 'Pengembang tunggal: aplikasi Android, backend Supabase, dan edge function.' },
     spec: [
       { k: { en: 'Storage', id: 'Penyimpanan' }, v: { en: 'Room on the phone is the source of truth; cloud is optional', id: 'Room di HP adalah sumber utama; cloud bersifat opsional' } },
       { k: { en: 'Capture', id: 'Pencatatan' }, v: { en: 'Notification auto-import, receipt scan, voice, AI chat, Telegram', id: 'Auto-import notifikasi, scan struk, suara, chat AI, Telegram' } },
-      { k: { en: 'Running cost', id: 'Biaya operasional' }, v: { en: 'Zero — Supabase, Gemini and Telegram free tiers', id: 'Nol — paket gratis Supabase, Gemini, dan Telegram' } },
+      { k: { en: 'Running cost', id: 'Biaya operasional' }, v: { en: 'Zero: Supabase, Gemini and Telegram free tiers', id: 'Nol: paket gratis Supabase, Gemini, dan Telegram' } },
     ],
     stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Supabase', 'Edge Functions', 'Gemini API', 'Telegram Bot API', 'Glance'],
     repo: 'https://github.com/aamnnr/ngatur-duit',
     overview: {
       en: [
-        'People stop tracking money when every entry takes a form. Duitku keeps the form to three taps — amount, category, save — and offers shortcuts around it: bank and e-wallet notifications are parsed into drafts, a photo of a receipt is read by Gemini, and a message like “bakso 25rb gopay” sent to a Telegram bot lands in the same inbox for approval.',
+        'People stop tracking money when every entry takes a form. Duitku keeps the form to three taps (amount, category, save) and offers shortcuts around it: bank and e-wallet notifications are parsed into drafts, a photo of a receipt is read by Gemini, and a message like “bakso 25rb gopay” sent to a Telegram bot lands in the same inbox for approval.',
         'Everything works with no network. Room holds the data; wallet balances are computed from transactions rather than stored, so a transfer or adjustment can never leave them out of step. Deletes are soft and every row carries an updated_at, which is what lets a push-then-pull sync to the user’s own Supabase project stay simple.',
         'Secrets never ship in the APK. The Gemini key and bot token live only as Supabase secrets behind edge functions, the app holds just the public key, and row-level security keeps each user’s rows to themselves.',
       ],
       id: [
-        'Orang berhenti mencatat keuangan saat setiap entri butuh form. Duitku menjaga form tetap tiga ketukan — nominal, kategori, simpan — dan menyediakan jalan pintas di sekitarnya: notifikasi bank dan e-wallet diurai menjadi draf, foto struk dibaca Gemini, dan pesan seperti “bakso 25rb gopay” ke bot Telegram masuk ke inbox yang sama untuk disetujui.',
+        'Orang berhenti mencatat keuangan saat setiap entri butuh form. Duitku menjaga form tetap tiga ketukan (nominal, kategori, simpan) dan menyediakan jalan pintas di sekitarnya: notifikasi bank dan e-wallet diurai menjadi draf, foto struk dibaca Gemini, dan pesan seperti “bakso 25rb gopay” ke bot Telegram masuk ke inbox yang sama untuk disetujui.',
         'Semuanya jalan tanpa jaringan. Room menyimpan data; saldo dompet dihitung dari transaksi, bukan disimpan, sehingga transfer atau penyesuaian tidak pernah membuatnya selisih. Penghapusan bersifat soft delete dan setiap baris membawa updated_at, yang membuat sinkron push-lalu-pull ke project Supabase milik pengguna sendiri tetap sederhana.',
         'Kunci rahasia tidak pernah masuk APK. Kunci Gemini dan token bot hanya disimpan sebagai secret Supabase di balik edge function, aplikasi hanya membawa kunci publik, dan row-level security menjaga baris tiap pengguna tetap miliknya sendiri.',
       ],
@@ -555,7 +555,7 @@ export const projects: Project[] = [
       en: [
         'Transactions, transfers as paired entries, balance adjustments, and unlimited wallets.',
         'Separate personal and business profiles, each with its own wallets and default categories.',
-        'Auto-import from notifications of major Indonesian banks and e-wallets — BCA, BRI, Mandiri, GoPay, DANA, OVO and more.',
+        'Auto-import from notifications of major Indonesian banks and e-wallets: BCA, BRI, Mandiri, GoPay, DANA, OVO and more.',
         'Receipt scanning and a chat assistant through Gemini, returning structured JSON as reviewable drafts.',
         'Telegram bot paired with a six-digit code, accepting text and receipt photos.',
         'Monthly limits, category budgets, savings goals, recurring bills and a “reality” calculator.',
@@ -566,7 +566,7 @@ export const projects: Project[] = [
       id: [
         'Transaksi, transfer sebagai entri berpasangan, penyesuaian saldo, dan dompet tanpa batas.',
         'Profil pribadi dan usaha yang terpisah, masing-masing dengan dompet dan kategori bawaan.',
-        'Auto-import dari notifikasi bank dan e-wallet utama Indonesia — BCA, BRI, Mandiri, GoPay, DANA, OVO, dan lainnya.',
+        'Auto-import dari notifikasi bank dan e-wallet utama Indonesia: BCA, BRI, Mandiri, GoPay, DANA, OVO, dan lainnya.',
         'Scan struk dan asisten chat lewat Gemini, mengembalikan JSON terstruktur sebagai draf yang bisa ditinjau.',
         'Bot Telegram yang dipasangkan dengan kode enam digit, menerima teks dan foto struk.',
         'Batas bulanan, anggaran per kategori, target tabungan, tagihan rutin, dan kalkulator realita.',
@@ -576,7 +576,7 @@ export const projects: Project[] = [
       ],
     },
     notes: [
-      { k: { en: 'Amounts', id: 'Nominal' }, v: { en: 'Stored as Long whole rupiah — no floating point', id: 'Disimpan sebagai Long rupiah penuh — tanpa floating point' } },
+      { k: { en: 'Amounts', id: 'Nominal' }, v: { en: 'Stored as Long whole rupiah, no floating point', id: 'Disimpan sebagai Long rupiah penuh, tanpa floating point' } },
       { k: { en: 'Target', id: 'Target' }, v: { en: 'minSdk 26, targetSdk 36, Kotlin 2.1', id: 'minSdk 26, targetSdk 36, Kotlin 2.1' } },
       { k: { en: 'AI model', id: 'Model AI' }, v: { en: 'Read from a secret, swappable without an app update', id: 'Dibaca dari secret, bisa diganti tanpa update aplikasi' } },
     ],
@@ -634,13 +634,13 @@ export const projects: Project[] = [
     overview: {
       en: [
         'Fertiliser is expensive and easy to waste. The rig meters it out by commodity instead of by habit: the operator picks what is being grown, the app works out a dose per plant, and the device dispenses exactly that at every point.',
-        'The architecture is still deliberately server-less. The Flutter app and the ESP32 talk to each other through an MQTT broker as two peers — no back end to keep alive, no database bill, and operating statistics stay in the device’s own EEPROM. What changed in version 2 is that the door is no longer open. The first version used a public broker with fixed topics shared by every unit, so anyone who knew the topic could change the dose. Now the broker is configurable, TLS is on by default, credentials sit in the phone’s Keystore or Keychain, and each device lives under its own topic.',
-        'The second change is that a command is not finished when the broker accepts it. Every command carries a random id and a timestamp; the app shows a summary first, publishes, then waits for a status message that echoes the id back. If none arrives within eight seconds the operator is told the command was sent but not confirmed — instead of assuming it worked. The old JSON keys were kept, so the firmware only has to move topics and start acknowledging.',
+        'The architecture is still deliberately server-less. The Flutter app and the ESP32 talk to each other through an MQTT broker as two peers: no back end to keep alive, no database bill, and operating statistics stay in the device’s own EEPROM. What changed in version 2 is that the door is no longer open. The first version used a public broker with fixed topics shared by every unit, so anyone who knew the topic could change the dose. Now the broker is configurable, TLS is on by default, credentials sit in the phone’s Keystore or Keychain, and each device lives under its own topic.',
+        'The second change is that a command is not finished when the broker accepts it. Every command carries a random id and a timestamp; the app shows a summary first, publishes, then waits for a status message that echoes the id back. If none arrives within eight seconds the operator is told the command was sent but not confirmed, instead of assuming it worked. The old JSON keys were kept, so the firmware only has to move topics and start acknowledging.',
       ],
       id: [
         'Pupuk itu mahal dan mudah terbuang. Perangkat ini menakarnya berdasarkan komoditas, bukan kebiasaan: operator memilih tanaman yang digarap, aplikasi menghitung dosis per tanaman, lalu alat menabur tepat sebanyak itu di setiap titik.',
-        'Arsitekturnya tetap sengaja tanpa server. Aplikasi Flutter dan ESP32 saling berbicara lewat broker MQTT sebagai dua peer — tidak ada back end yang harus dijaga, tidak ada tagihan basis data, dan statistik operasional tetap tersimpan di EEPROM perangkat. Yang berubah di versi 2: pintunya tidak lagi terbuka. Versi pertama memakai broker publik dengan topik tetap yang sama untuk semua unit, sehingga siapa pun yang tahu topiknya bisa mengubah dosis. Kini broker bisa diatur, TLS aktif bawaan, kredensial disimpan di Keystore atau Keychain ponsel, dan setiap alat punya topiknya sendiri.',
-        'Perubahan kedua: perintah belum selesai hanya karena broker menerimanya. Setiap perintah membawa id acak dan timestamp; aplikasi menampilkan ringkasan dulu, mengirim, lalu menunggu pesan status yang memantulkan id tersebut. Jika tidak datang dalam delapan detik, operator diberi tahu bahwa perintah terkirim tetapi belum dikonfirmasi — bukan dianggap berhasil. Kunci JSON lama dipertahankan, jadi firmware cukup pindah topik dan mulai mengirim konfirmasi.',
+        'Arsitekturnya tetap sengaja tanpa server. Aplikasi Flutter dan ESP32 saling berbicara lewat broker MQTT sebagai dua peer: tidak ada back end yang harus dijaga, tidak ada tagihan basis data, dan statistik operasional tetap tersimpan di EEPROM perangkat. Yang berubah di versi 2: pintunya tidak lagi terbuka. Versi pertama memakai broker publik dengan topik tetap yang sama untuk semua unit, sehingga siapa pun yang tahu topiknya bisa mengubah dosis. Kini broker bisa diatur, TLS aktif bawaan, kredensial disimpan di Keystore atau Keychain ponsel, dan setiap alat punya topiknya sendiri.',
+        'Perubahan kedua: perintah belum selesai hanya karena broker menerimanya. Setiap perintah membawa id acak dan timestamp; aplikasi menampilkan ringkasan dulu, mengirim, lalu menunggu pesan status yang memantulkan id tersebut. Jika tidak datang dalam delapan detik, operator diberi tahu bahwa perintah terkirim tetapi belum dikonfirmasi, bukan dianggap berhasil. Kunci JSON lama dipertahankan, jadi firmware cukup pindah topik dan mulai mengirim konfirmasi.',
       ],
     },
     features: {
@@ -649,7 +649,7 @@ export const projects: Project[] = [
         'Doses outside what the dispenser can deliver (5–50 g per point) are blocked with an explanation instead of being sent.',
         'Every command is reviewed in a summary sheet and confirmed by the device, with a clear “sent, not confirmed yet” state.',
         'Configurable broker with TLS and credentials; the password is kept in Keystore/Keychain and never shown again.',
-        'Live device status — online, offline, disconnected or not set up — with automatic reconnect that backs off but never gives up.',
+        'Live device status (online, offline, disconnected or not set up) with automatic reconnect that backs off but never gives up.',
         'Usage statistics from the device with a live chart, plus manual dosing for when the operator overrules the recommendation.',
         'Onboarding, a searchable in-app guide and FAQ, and a help button on every screen that opens its own section.',
         'One Flutter codebase serving Android, iOS, web and desktop.',
@@ -659,7 +659,7 @@ export const projects: Project[] = [
         'Dosis di luar kemampuan alat (5–50 g per titik) diblokir dengan penjelasan, bukan dikirim.',
         'Setiap perintah ditinjau lewat lembar ringkasan dan dikonfirmasi alat, dengan status “terkirim, belum dikonfirmasi” yang jelas.',
         'Broker bisa diatur dengan TLS dan kredensial; password disimpan di Keystore/Keychain dan tidak pernah ditampilkan ulang.',
-        'Status alat langsung — online, offline, terputus, atau belum diatur — dengan reconnect otomatis yang makin jarang tetapi tidak pernah menyerah.',
+        'Status alat langsung (online, offline, terputus, atau belum diatur) dengan reconnect otomatis yang makin jarang tetapi tidak pernah menyerah.',
         'Statistik pemakaian dari alat dengan grafik langsung, serta dosis manual saat operator ingin menolak rekomendasi.',
         'Onboarding, panduan dan FAQ dalam aplikasi yang bisa dicari, serta tombol bantuan di setiap layar yang membuka bagiannya sendiri.',
         'Satu basis kode Flutter melayani Android, iOS, web, dan desktop.',
@@ -670,7 +670,7 @@ export const projects: Project[] = [
       { k: { en: 'Topics', id: 'Topik' }, v: { en: 'ferticore/<device-id>/status and /command, one device per topic', id: 'ferticore/<id-alat>/status dan /command, satu alat per topik' } },
       { k: { en: 'Commands', id: 'Perintah' }, v: { en: 'Random id + timestamp, acknowledged by the device within 8 s', id: 'Id acak + timestamp, dikonfirmasi alat dalam 8 dtk' } },
       { k: { en: 'State', id: 'Status' }, v: { en: 'Provider for app state; EEPROM for device statistics', id: 'Provider untuk status aplikasi; EEPROM untuk statistik perangkat' } },
-      { k: { en: 'Back end', id: 'Back end' }, v: { en: 'None — app and device are MQTT peers', id: 'Tidak ada — aplikasi dan perangkat adalah peer MQTT' } },
+      { k: { en: 'Back end', id: 'Back end' }, v: { en: 'None: app and device are MQTT peers', id: 'Tidak ada: aplikasi dan perangkat adalah peer MQTT' } },
     ],
     media: [
       {
@@ -681,7 +681,7 @@ export const projects: Project[] = [
       {
         src: { en: 'projects/ferticore/en/02-recommendation.png', id: 'projects/ferticore/id/02-recommendation.png' }, width: 1200, height: 1200,
         alt: { en: 'The recommendation screen for dragon fruit, NPK, 900 m² and 120 days after planting, next to four steps ending in a device range check, the MQTT command, and a blocked 1,325 g avocado dose.', id: 'Layar rekomendasi untuk buah naga, NPK, 900 m², dan 120 HST, di samping empat langkah yang diakhiri cek rentang alat, perintah MQTT, dan dosis alpukat 1.325 g yang diblokir.' },
-        caption: { en: 'From crop and age to grams per plant — and a dose the device cannot dispense is blocked, not sent.', id: 'Dari tanaman dan umur ke gram per tanaman — dan dosis yang tidak sanggup ditabur alat diblokir, bukan dikirim.' },
+        caption: { en: 'From crop and age to grams per plant. A dose the device cannot dispense is blocked, not sent.', id: 'Dari tanaman dan umur ke gram per tanaman. Dosis yang tidak sanggup ditabur alat diblokir, bukan dikirim.' },
       },
       {
         src: { en: 'projects/ferticore/en/03-knowledge-base.png', id: 'projects/ferticore/id/03-knowledge-base.png' }, width: 1200, height: 1200,
@@ -691,7 +691,7 @@ export const projects: Project[] = [
       {
         src: { en: 'projects/ferticore/en/04-mqtt.png', id: 'projects/ferticore/id/04-mqtt.png' }, width: 1200, height: 1200,
         alt: { en: 'Diagram: Flutter app, TLS-secured MQTT broker and ESP32 as peers, with per-device topics, the status payload with ack, the three commands with id and timestamp, four connection states, and the command lifecycle.', id: 'Diagram: aplikasi Flutter, broker MQTT ber-TLS, dan ESP32 sebagai peer, dengan topik per alat, payload status ber-ack, tiga perintah ber-id dan timestamp, empat status koneksi, dan alur perintah.' },
-        caption: { en: 'Still no server in the middle — now with TLS, broker credentials, per-device topics and commands the device confirms.', id: 'Tetap tanpa server di tengah — kini dengan TLS, login broker, topik per alat, dan perintah yang dikonfirmasi alat.' },
+        caption: { en: 'Still no server in the middle, now with TLS, broker credentials, per-device topics and commands the device confirms.', id: 'Tetap tanpa server di tengah, kini dengan TLS, login broker, topik per alat, dan perintah yang dikonfirmasi alat.' },
       },
       {
         src: { en: 'projects/ferticore/en/05-screens.png', id: 'projects/ferticore/id/05-screens.png' }, width: 1200, height: 1200,
@@ -707,7 +707,7 @@ export const projects: Project[] = [
     codename: 'Pestzone Spray',
     categories: ['mobile', 'iot'],
     year: '2026',
-    title: { en: 'Pestzone — Pest Trap & Watering Control', id: 'Pestzone — Kendali Perangkap Hama & Penyiraman' },
+    title: { en: 'Pestzone: Pest Trap & Watering Control', id: 'Pestzone: Kendali Perangkap Hama & Penyiraman' },
     summary: {
       en: 'A Flutter app for UV pest traps and automatic watering, built so a command issued with no signal still lands once the connection returns.',
       id: 'Aplikasi Flutter untuk perangkap hama UV dan penyiraman otomatis, dibuat agar perintah yang dikirim tanpa sinyal tetap sampai begitu koneksi pulih.',
@@ -722,7 +722,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/aamnnr/pestzone-spray-app',
     overview: {
       en: [
-        'Greenhouses and open plots are exactly the places where mobile signal is worst, which is inconvenient for an app whose entire job is sending commands. Rather than failing the tap, the app queues it: the instruction is saved on the phone — on disk, so it survives the app being closed — and flushed in order the moment the broker is reachable again. The operator presses the button once, not five times.',
+        'Greenhouses and open plots are exactly the places where mobile signal is worst, which is inconvenient for an app whose entire job is sending commands. Rather than failing the tap, the app queues it: the instruction is saved on the phone (on disk, so it survives the app being closed) and flushed in order the moment the broker is reachable again. The operator presses the button once, not five times.',
         'Devices are never registered by hand. The app listens on a wildcard telemetry topic, so any unit that reports in appears with its battery, day/night state and switch positions. When a unit needs a new network, the app sends it a reset; it restarts as its own setup access point, and the Wi-Fi is chosen from a browser at 192.168.4.1.',
       ],
       id: [
@@ -753,7 +753,7 @@ export const projects: Project[] = [
     notes: [
       { k: { en: 'Telemetry topic', id: 'Topik telemetri' }, v: { en: 'tanisolution/+/telemetry', id: 'tanisolution/+/telemetry' } },
       { k: { en: 'Command topic', id: 'Topik perintah' }, v: { en: 'tanisolution/{device_id}/command', id: 'tanisolution/{device_id}/command' } },
-      { k: { en: 'Payload', id: 'Muatan' }, v: { en: 'JSON — e.g. {"bat":85,"is_night":true,"uv":1,"pump":0}', id: 'JSON — mis. {"bat":85,"is_night":true,"uv":1,"pump":0}' } },
+      { k: { en: 'Payload', id: 'Muatan' }, v: { en: 'JSON, e.g. {"bat":85,"is_night":true,"uv":1,"pump":0}', id: 'JSON, mis. {"bat":85,"is_night":true,"uv":1,"pump":0}' } },
     ],
     media: [
       {
@@ -807,12 +807,12 @@ export const projects: Project[] = [
       en: [
         'Riverside neighbourhoods usually learn about a flood from the water itself. The idea here was to hang a cheap sensor over the river and give people a few minutes of warning: the ESP32 sends an ultrasonic pulse down, times the echo, and converts it into the distance between the sensor and the surface. The smaller that distance, the higher the water.',
         'There is no server of our own in the middle. The board writes each reading to a single node in Firebase Realtime Database, overwriting the last one, so the database always holds the current state of the river. The mobile app, built with MIT App Inventor, listens for that node to change and compares the new value against the thresholds.',
-        'A number in centimetres means little at two in the morning, so the app reduces it to one word and one colour — Safe, Alert, Standby, Danger — next to the live distance and a water gauge. A buzzer on the post covers the people who are not looking at a phone, sounding more urgently as the level climbs.',
+        'A number in centimetres means little at two in the morning, so the app reduces it to one word and one colour (Safe, Alert, Standby, Danger) next to the live distance and a water gauge. A buzzer on the post covers the people who are not looking at a phone, sounding more urgently as the level climbs.',
       ],
       id: [
         'Warga di bantaran sungai biasanya tahu ada banjir dari airnya sendiri. Gagasannya adalah menggantung sensor murah di atas sungai dan memberi warga beberapa menit peringatan: ESP32 mengirim pulsa ultrasonik ke bawah, mengukur waktu pantulannya, lalu mengubahnya menjadi jarak antara sensor dan permukaan air. Makin kecil jaraknya, makin tinggi airnya.',
         'Tidak ada server sendiri di tengahnya. Board menulis setiap bacaan ke satu node di Firebase Realtime Database, menimpa bacaan sebelumnya, sehingga database selalu memegang kondisi sungai saat ini. Aplikasi mobile yang dibuat dengan MIT App Inventor mendengarkan perubahan node itu dan membandingkan nilai barunya dengan ambang batas.',
-        'Angka sentimeter tidak banyak berarti pukul dua pagi, jadi aplikasi meringkasnya menjadi satu kata dan satu warna — Aman, Waspada, Siaga, Bahaya — di samping jarak live dan gambar ketinggian air. Buzzer di tiang menjangkau warga yang tidak sedang memegang ponsel, berbunyi makin mendesak seiring naiknya air.',
+        'Angka sentimeter tidak banyak berarti pukul dua pagi, jadi aplikasi meringkasnya menjadi satu kata dan satu warna (Aman, Waspada, Siaga, Bahaya) di samping jarak live dan gambar ketinggian air. Buzzer di tiang menjangkau warga yang tidak sedang memegang ponsel, berbunyi makin mendesak seiring naiknya air.',
       ],
     },
     features: {
@@ -832,7 +832,7 @@ export const projects: Project[] = [
       ],
     },
     notes: [
-      { k: { en: 'Firebase path', id: 'Path Firebase' }, v: { en: '/kondisi — {"jarak": 87}', id: '/kondisi — {"jarak": 87}' } },
+      { k: { en: 'Firebase path', id: 'Path Firebase' }, v: { en: '/kondisi: {"jarak": 87}', id: '/kondisi: {"jarak": 87}' } },
       { k: { en: 'Formula', id: 'Rumus' }, v: { en: 'distance = echo time × 0.0343 / 2 (cm)', id: 'jarak = durasi pantulan × 0,0343 / 2 (cm)' } },
       { k: { en: 'Status', id: 'Status' }, v: { en: 'The original app is no longer available; images are illustrations', id: 'Aplikasi aslinya sudah tidak tersedia; gambar berupa ilustrasi' } },
     ],
@@ -844,7 +844,7 @@ export const projects: Project[] = [
       },
       {
         src: { en: 'projects/flood-early-warning/en/02-data-flow.png', id: 'projects/flood-early-warning/id/02-data-flow.png' }, width: 1200, height: 1200,
-        alt: { en: 'Three steps — ESP32 measures, Firebase stores /kondisi, the app compares thresholds — above a river cross-section with the sensor measuring distance down to the water.', id: 'Tiga langkah — ESP32 mengukur, Firebase menyimpan /kondisi, aplikasi membandingkan ambang — di atas penampang sungai dengan sensor yang mengukur jarak ke permukaan air.' },
+        alt: { en: 'Three steps (ESP32 measures, Firebase stores /kondisi, the app compares thresholds) above a river cross-section with the sensor measuring distance down to the water.', id: 'Tiga langkah (ESP32 mengukur, Firebase menyimpan /kondisi, aplikasi membandingkan ambang) di atas penampang sungai dengan sensor yang mengukur jarak ke permukaan air.' },
         caption: { en: 'The device only measures; Firebase holds the latest value and the app decides the status.', id: 'Perangkat hanya mengukur; Firebase memegang nilai terbaru dan aplikasi menentukan statusnya.' },
       },
       {
@@ -876,12 +876,12 @@ export const projects: Project[] = [
     repo: 'https://github.com/aamnnr/k-nearest-neighbor-face-recognition',
     overview: {
       en: [
-        'Every attendance system is really an anti-cheating system wearing a friendly interface. Recognition alone does not get you there — a printed photo held up to a webcam recognises perfectly well. So the system asks the face to do something a photograph cannot: blink, and smile. Only then does it accept the match.',
+        'Every attendance system is really an anti-cheating system wearing a friendly interface. Recognition alone does not get you there: a printed photo held up to a webcam recognises perfectly well. So the system asks the face to do something a photograph cannot: blink, and smile. Only then does it accept the match.',
         'The rest is bookkeeping done honestly. Check-in up to the start time counts as on time; after that it is recorded as late, with exactly how late; once closing time has passed, a check-in is refused. A check-out before closing is accepted but recorded as early, with the duration, rather than quietly passing as a normal day. The result is read aloud so the person knows what was stored.',
         'A Flask web interface sits on top so an administrator can enrol people, capture or re-capture their face data, edit or remove them, and export a daily recap to Excel. Both the camera program and the admin reach MySQL through a small PHP API that requires an API key, and the face samples themselves never leave the machine.',
       ],
       id: [
-        'Setiap sistem presensi sebenarnya adalah sistem antikecurangan yang mengenakan antarmuka ramah. Pengenalan saja tidak cukup — foto cetak yang diangkat ke depan webcam dikenali dengan sempurna. Maka sistem meminta wajah itu melakukan sesuatu yang tak bisa dilakukan foto: berkedip dan tersenyum. Baru setelah itu kecocokan diterima.',
+        'Setiap sistem presensi sebenarnya adalah sistem antikecurangan yang mengenakan antarmuka ramah. Pengenalan saja tidak cukup: foto cetak yang diangkat ke depan webcam dikenali dengan sempurna. Maka sistem meminta wajah itu melakukan sesuatu yang tak bisa dilakukan foto: berkedip dan tersenyum. Baru setelah itu kecocokan diterima.',
         'Selebihnya adalah pembukuan yang dikerjakan jujur. Absen sampai jam masuk dihitung tepat waktu; setelahnya dicatat terlambat, lengkap dengan berapa lamanya; begitu jam pulang lewat, absen masuk ditolak. Absen pulang sebelum jam pulang tetap diterima, tetapi dicatat sebagai pulang lebih awal beserta durasinya, bukan diam-diam dianggap hari biasa. Hasilnya dibacakan agar orang tahu apa yang tersimpan.',
         'Antarmuka web Flask berada di atasnya agar administrator dapat mendaftarkan orang, mengambil atau mengambil ulang data wajah, mengubah atau menghapus pengguna, dan mengekspor rekap harian ke Excel. Program kamera dan admin sama-sama mengakses MySQL lewat API PHP kecil yang mewajibkan API key, dan sampel wajah tidak pernah meninggalkan komputer.',
       ],
@@ -919,7 +919,7 @@ export const projects: Project[] = [
       },
       {
         src: { en: 'projects/face-attendance-knn/en/02-recognition.png', id: 'projects/face-attendance-knn/id/02-recognition.png' }, width: 1200, height: 1200,
-        alt: { en: 'Four steps — detect, crop to 128 × 128, flatten to 49,152 values, classify with KNN — above the cosine-distance gate for unknown faces and the enrolment details.', id: 'Empat langkah — deteksi, potong ke 128 × 128, ratakan jadi 49.152 nilai, klasifikasi dengan KNN — di atas gerbang jarak cosine untuk wajah asing dan detail pendaftaran.' },
+        alt: { en: 'Four steps (detect, crop to 128 × 128, flatten to 49,152 values, classify with KNN) above the cosine-distance gate for unknown faces and the enrolment details.', id: 'Empat langkah (deteksi, potong ke 128 × 128, ratakan jadi 49.152 nilai, klasifikasi dengan KNN) di atas gerbang jarak cosine untuk wajah asing dan detail pendaftaran.' },
         caption: { en: 'KNN always picks someone, so a separate distance check decides whether the face is known at all.', id: 'KNN selalu memilih seseorang, jadi pemeriksaan jarak terpisah menentukan apakah wajah itu dikenal.' },
       },
       {
@@ -935,7 +935,7 @@ export const projects: Project[] = [
       {
         src: { en: 'projects/face-attendance-knn/en/05-architecture.png', id: 'projects/face-attendance-knn/id/05-architecture.png' }, width: 1200, height: 1200,
         alt: { en: 'Diagram: the camera program and the Flask admin call a PHP API with an API key, which writes to MySQL; below, the user management page.', id: 'Diagram: program kamera dan admin Flask memanggil API PHP dengan API key, yang menulis ke MySQL; di bawahnya, halaman kelola pengguna.' },
-        caption: { en: 'Two clients, one small PHP API, one MySQL database — and face data that stays on the machine.', id: 'Dua klien, satu API PHP kecil, satu database MySQL — dan data wajah yang tetap di komputer.' },
+        caption: { en: 'Two clients, one small PHP API, one MySQL database. Face data stays on the machine.', id: 'Dua klien, satu API PHP kecil, satu database MySQL. Data wajah tetap di komputer.' },
       },
     ],
   },
@@ -945,13 +945,13 @@ export const projects: Project[] = [
     slug: 'rfid-esp32cam-attendance',
     codename: 'Presensi RFID + ESP32-CAM',
     categories: ['iot', 'web'],
-    year: '2025',
+    year: '2024',
     title: { en: 'RFID + ESP32-CAM Attendance', id: 'Presensi RFID + ESP32-CAM' },
     summary: {
       en: 'A card proves who you claim to be; the camera records who actually tapped it. Two weak signals combined into one credible record.',
       id: 'Kartu membuktikan siapa yang Anda klaim; kamera merekam siapa yang benar-benar menempelkannya. Dua sinyal lemah digabung menjadi satu catatan yang meyakinkan.',
     },
-    role: { en: 'Sole developer — wiring, both firmwares and the PHP admin panel.', id: 'Pengembang tunggal — rangkaian, kedua firmware, dan panel admin PHP.' },
+    role: { en: 'Sole developer: wiring, both firmwares and the PHP admin panel.', id: 'Pengembang tunggal: rangkaian, kedua firmware, dan panel admin PHP.' },
     spec: [
       { k: { en: 'Identity', id: 'Identitas' }, v: { en: 'MFRC522 reader and 16×2 LCD on an ESP8266 terminal', id: 'Reader MFRC522 dan LCD 16×2 pada terminal ESP8266' } },
       { k: { en: 'Evidence', id: 'Bukti' }, v: { en: 'ESP32-CAM photographs every accepted tap', id: 'ESP32-CAM memotret setiap tap yang diterima' } },
@@ -961,15 +961,15 @@ export const projects: Project[] = [
     repo: 'https://github.com/aamnnr/rfid-esp32-attendance',
     overview: {
       en: [
-        'An RFID card is a strong claim about which card was present and a very weak claim about who was holding it. Face recognition is the reverse — good at identifying a person, expensive and brittle as a gate. Pairing them sidesteps both: the card does the identifying, and a camera simply records who was standing there, leaving a photo on every entry that anyone can check later. The photo is deliberately not run through a recognition model; knowing it is taken is enough to make lending a card unattractive, and it keeps the terminal cheap.',
-        'The terminal is two boards. An ESP8266 owns the MFRC522 reader, the LCD and the buzzer; it sends the card’s UID to the server with a device key and prints whatever two lines come back. Only when the server answers 200 does it pull one pin low for half a second — a wire to the ESP32-CAM, which takes a picture and uploads it. The server stores the attendance with a “waiting for photo” flag and pairs the upload with the newest record still waiting, as long as it is less than two minutes old.',
-        'The rules live in one PHP function shared by the device endpoint and a browser kiosk that uses a USB reader and a webcam instead. Check-in opens an hour before class, counts as late after the start time, and check-out opens at the end of the day; a weekday whose start equals its end is a holiday. Every outcome — unknown card, outside hours, too early, already done — has a short answer that fits a 16×2 LCD and an HTTP status the firmware can act on.',
+        'An RFID card is a strong claim about which card was present and a very weak claim about who was holding it. Face recognition is the reverse: good at identifying a person, expensive and brittle as a gate. Pairing them sidesteps both: the card does the identifying, and a camera simply records who was standing there, leaving a photo on every entry that anyone can check later. The photo is deliberately not run through a recognition model; knowing it is taken is enough to make lending a card unattractive, and it keeps the terminal cheap.',
+        'The terminal is two boards. An ESP8266 owns the MFRC522 reader, the LCD and the buzzer; it sends the card’s UID to the server with a device key and prints whatever two lines come back. Only when the server answers 200 does it pull one pin low for half a second, over a wire to the ESP32-CAM, which takes a picture and uploads it. The server stores the attendance with a “waiting for photo” flag and pairs the upload with the newest record still waiting, as long as it is less than two minutes old.',
+        'The rules live in one PHP function shared by the device endpoint and a browser kiosk that uses a USB reader and a webcam instead. Check-in opens an hour before class, counts as late after the start time, and check-out opens at the end of the day; a weekday whose start equals its end is a holiday. Every outcome (unknown card, outside hours, too early, already done) has a short answer that fits a 16×2 LCD and an HTTP status the firmware can act on.',
         'The admin panel manages students, classes, weekly timetables and records, and shows the enrolled photo beside the check-in and check-out shots. New cards are enrolled by tapping them: the server remembers unknown UIDs, and the student form has a button that fills in the last one. Monthly reports per class export to Excel or print.',
       ],
       id: [
-        'Kartu RFID adalah klaim kuat tentang kartu mana yang hadir, dan klaim sangat lemah tentang siapa yang memegangnya. Pengenalan wajah kebalikannya — bagus untuk mengenali orang, mahal dan rapuh sebagai gerbang. Memasangkan keduanya menghindari kelemahan masing-masing: kartu yang mengidentifikasi, dan kamera cukup merekam siapa yang berdiri di sana, meninggalkan foto pada setiap entri yang bisa diperiksa kapan saja. Foto itu sengaja tidak dilewatkan ke model pengenalan; tahu bahwa dirinya difoto sudah cukup membuat orang enggan meminjamkan kartu, dan terminal tetap murah.',
-        'Terminalnya terdiri dari dua board. ESP8266 memegang reader MFRC522, LCD, dan buzzer; ia mengirim UID kartu ke server bersama device key dan menampilkan dua baris balasan apa pun yang kembali. Hanya ketika server menjawab 200, ia menarik satu pin ke LOW selama setengah detik — kabel ke ESP32-CAM, yang lalu memotret dan mengunggah fotonya. Server menyimpan presensi dengan penanda “menunggu foto” dan memasangkan unggahan ke rekap terbaru yang masih menunggu, selama umurnya belum dua menit.',
-        'Aturannya ada di satu fungsi PHP yang dipakai bersama oleh endpoint perangkat dan kiosk browser yang memakai reader USB dan webcam. Presensi masuk dibuka satu jam sebelum jam masuk, dihitung terlambat setelah jam masuk, dan presensi pulang dibuka pada jam pulang; hari dengan jam masuk sama dengan jam pulang berarti libur. Setiap hasil — kartu tak dikenal, di luar jam, belum waktunya, sudah absen — punya jawaban singkat yang muat di LCD 16×2 dan status HTTP yang bisa ditindaklanjuti firmware.',
+        'Kartu RFID adalah klaim kuat tentang kartu mana yang hadir, dan klaim sangat lemah tentang siapa yang memegangnya. Pengenalan wajah kebalikannya: bagus untuk mengenali orang, mahal dan rapuh sebagai gerbang. Memasangkan keduanya menghindari kelemahan masing-masing: kartu yang mengidentifikasi, dan kamera cukup merekam siapa yang berdiri di sana, meninggalkan foto pada setiap entri yang bisa diperiksa kapan saja. Foto itu sengaja tidak dilewatkan ke model pengenalan; tahu bahwa dirinya difoto sudah cukup membuat orang enggan meminjamkan kartu, dan terminal tetap murah.',
+        'Terminalnya terdiri dari dua board. ESP8266 memegang reader MFRC522, LCD, dan buzzer; ia mengirim UID kartu ke server bersama device key dan menampilkan dua baris balasan apa pun yang kembali. Hanya ketika server menjawab 200, ia menarik satu pin ke LOW selama setengah detik, lewat kabel ke ESP32-CAM, yang lalu memotret dan mengunggah fotonya. Server menyimpan presensi dengan penanda “menunggu foto” dan memasangkan unggahan ke rekap terbaru yang masih menunggu, selama umurnya belum dua menit.',
+        'Aturannya ada di satu fungsi PHP yang dipakai bersama oleh endpoint perangkat dan kiosk browser yang memakai reader USB dan webcam. Presensi masuk dibuka satu jam sebelum jam masuk, dihitung terlambat setelah jam masuk, dan presensi pulang dibuka pada jam pulang; hari dengan jam masuk sama dengan jam pulang berarti libur. Setiap hasil (kartu tak dikenal, di luar jam, belum waktunya, sudah absen) punya jawaban singkat yang muat di LCD 16×2 dan status HTTP yang bisa ditindaklanjuti firmware.',
         'Panel admin mengelola siswa, kelas, jadwal mingguan, dan rekap, serta menampilkan foto pendaftaran di samping foto masuk dan pulang. Kartu baru didaftarkan dengan menempelkannya: server mengingat UID yang belum dikenal, dan form siswa punya tombol yang mengisi kartu terakhir. Laporan bulanan per kelas bisa diekspor ke Excel atau dicetak.',
       ],
     },
@@ -1042,7 +1042,7 @@ export const projects: Project[] = [
       en: 'Attendance bound to a place. Students check in from their own phone inside a configured radius; staff run the whole school from one dashboard.',
       id: 'Presensi yang terikat pada lokasi. Siswa mengisi dari ponsel sendiri di dalam radius yang ditetapkan; sekolah mengelola semuanya dari satu dasbor.',
     },
-    role: { en: 'Sole developer — Laravel back end, both interfaces and the mobile API.', id: 'Pengembang tunggal — back end Laravel, kedua antarmuka, dan API mobile.' },
+    role: { en: 'Sole developer: Laravel back end, both interfaces and the mobile API.', id: 'Pengembang tunggal: back end Laravel, kedua antarmuka, dan API mobile.' },
     spec: [
       { k: { en: 'Constraint', id: 'Batasan' }, v: { en: 'Haversine distance checked on the server against a school point and radius set on a map', id: 'Jarak Haversine diperiksa di server terhadap titik dan radius sekolah yang diatur di peta' } },
       { k: { en: 'Rules', id: 'Aturan' }, v: { en: 'On time, late or closed from the timetable; absent marked automatically at 23:59', id: 'Hadir, terlambat, atau ditutup berdasarkan jadwal; Alpa ditandai otomatis pukul 23:59' } },
@@ -1053,15 +1053,15 @@ export const projects: Project[] = [
     overview: {
       en: [
         'Letting students mark their own attendance from their own phone removes the queue at the gate and opens an obvious hole. Geolocation closes it cheaply: the check-in page shows a live Leaflet map with the school, the allowed circle and the student’s position and accuracy, and the server only accepts the submission if the Haversine distance from the school point is inside the radius. The browser’s verdict is a convenience; the server recomputes it from the coordinates it receives and explains the refusal in metres.',
-        'The coordinates, the radius, the late tolerance and the check-in cut-off are settings, picked on a map in the admin panel, because no two schools share a footprint or a bell schedule. The status comes from the class timetable: on time until the first lesson plus the tolerance, late after that, closed after the cut-off. Checking out before the last lesson ends is accepted but noted on the record, and a scheduled command marks anyone still missing at 23:59 as absent — except on holidays or days covered by approved leave.',
+        'The coordinates, the radius, the late tolerance and the check-in cut-off are settings, picked on a map in the admin panel, because no two schools share a footprint or a bell schedule. The status comes from the class timetable: on time until the first lesson plus the tolerance, late after that, closed after the cut-off. Checking out before the last lesson ends is accepted but noted on the record, and a scheduled command marks anyone still missing at 23:59 as absent, except on holidays or days covered by approved leave.',
         'Attendance is never just presence. Students request leave with a photo or PDF attached and can cancel while it waits; an admin approves it, which writes an Izin or Sakit record for every day in the range inside one transaction, or rejects it with a note. The admin dashboard shows today’s numbers, a seven-day trend, pending leave and recent activity, and recaps export to Excel or PDF with the same filters as the screen.',
-        'The rules live in services, not controllers. The web pages and the REST API — Sanctum tokens with an admin or student ability — share the same Form Requests and call the same PresensiService and IzinService, so a future mobile app cannot disagree with the website. Login uses separate Laravel guards with rate limiting, and feature tests cover the radius, lateness, check-out, holidays, leave and every page rendering.',
+        'The rules live in services, not controllers. The web pages and the REST API (Sanctum tokens with an admin or student ability) share the same Form Requests and call the same PresensiService and IzinService, so a future mobile app cannot disagree with the website. Login uses separate Laravel guards with rate limiting, and feature tests cover the radius, lateness, check-out, holidays, leave and every page rendering.',
       ],
       id: [
         'Membiarkan siswa mengisi presensinya sendiri dari ponsel sendiri menghapus antrean di gerbang sekaligus membuka lubang yang jelas. Geolokasi menutupnya dengan murah: halaman presensi menampilkan peta Leaflet live berisi sekolah, lingkaran yang diizinkan, serta posisi dan akurasi siswa, dan server hanya menerima kiriman bila jarak Haversine dari titik sekolah berada di dalam radius. Penilaian browser hanya untuk kenyamanan; server menghitung ulang dari koordinat yang diterimanya dan menjelaskan penolakan dalam meter.',
-        'Koordinat, radius, toleransi terlambat, dan batas presensi masuk adalah pengaturan yang dipilih lewat peta di panel admin, karena tidak ada dua sekolah dengan bentang dan jam pelajaran yang sama. Status diambil dari jadwal kelas: hadir sampai jam pelajaran pertama ditambah toleransi, terlambat setelahnya, dan ditutup setelah batas. Pulang sebelum pelajaran terakhir selesai tetap diterima tetapi diberi keterangan, dan perintah terjadwal menandai siswa yang belum tercatat pada 23:59 sebagai Alpa — kecuali di hari libur atau hari yang tercakup izin yang disetujui.',
+        'Koordinat, radius, toleransi terlambat, dan batas presensi masuk adalah pengaturan yang dipilih lewat peta di panel admin, karena tidak ada dua sekolah dengan bentang dan jam pelajaran yang sama. Status diambil dari jadwal kelas: hadir sampai jam pelajaran pertama ditambah toleransi, terlambat setelahnya, dan ditutup setelah batas. Pulang sebelum pelajaran terakhir selesai tetap diterima tetapi diberi keterangan, dan perintah terjadwal menandai siswa yang belum tercatat pada 23:59 sebagai Alpa, kecuali di hari libur atau hari yang tercakup izin yang disetujui.',
         'Presensi tak pernah sekadar kehadiran. Siswa mengajukan izin dengan lampiran foto atau PDF dan bisa membatalkannya selama menunggu; admin menyetujuinya, yang membuat rekap Izin atau Sakit untuk setiap hari dalam rentangnya di dalam satu transaksi, atau menolaknya dengan catatan. Dasbor admin menampilkan angka hari ini, tren tujuh hari, izin yang menunggu, dan aktivitas terbaru, dan rekap dapat diekspor ke Excel atau PDF dengan filter yang sama seperti di layar.',
-        'Aturannya tinggal di service, bukan di controller. Halaman web dan REST API — token Sanctum dengan ability admin atau siswa — memakai Form Request yang sama dan memanggil PresensiService serta IzinService yang sama, sehingga aplikasi mobile nantinya tidak mungkin berbeda hasil dengan situsnya. Login memakai guard Laravel terpisah dengan pembatasan percobaan, dan feature test mencakup radius, keterlambatan, presensi pulang, hari libur, izin, serta render seluruh halaman.',
+        'Aturannya tinggal di service, bukan di controller. Halaman web dan REST API (token Sanctum dengan ability admin atau siswa) memakai Form Request yang sama dan memanggil PresensiService serta IzinService yang sama, sehingga aplikasi mobile nantinya tidak mungkin berbeda hasil dengan situsnya. Login memakai guard Laravel terpisah dengan pembatasan percobaan, dan feature test mencakup radius, keterlambatan, presensi pulang, hari libur, izin, serta render seluruh halaman.',
       ],
     },
     features: {
@@ -1092,13 +1092,13 @@ export const projects: Project[] = [
     },
     notes: [
       { k: { en: 'Defaults', id: 'Bawaan' }, v: { en: 'Radius 100 m, 15-minute tolerance, check-in closes at 12:00', id: 'Radius 100 m, toleransi 15 menit, presensi masuk ditutup 12:00' } },
-      { k: { en: 'Check-in API', id: 'API presensi' }, v: { en: 'POST /api/siswa/presensi { latitude, longitude } — check-in or check-out decided by the server', id: 'POST /api/siswa/presensi { latitude, longitude } — masuk atau pulang diputuskan server' } },
+      { k: { en: 'Check-in API', id: 'API presensi' }, v: { en: 'POST /api/siswa/presensi { latitude, longitude }; check-in or check-out decided by the server', id: 'POST /api/siswa/presensi { latitude, longitude }; masuk atau pulang diputuskan server' } },
       { k: { en: 'Schedule', id: 'Terjadwal' }, v: { en: 'php artisan rekap:alpa, daily at 23:59', id: 'php artisan rekap:alpa, setiap hari pukul 23:59' } },
     ],
     media: [
       {
         src: { en: 'projects/geo-attendance/en/01-cover.png', id: 'projects/geo-attendance/id/01-cover.png' }, width: 1600, height: 900,
-        alt: { en: 'GeoPresensi title with the admin dashboard — today’s figures, a seven-day trend and pending leave — and the student home screen on a phone with a check-in button.', id: 'Judul GeoPresensi dengan dasbor admin — angka hari ini, tren tujuh hari, dan izin menunggu — serta beranda siswa di ponsel dengan tombol Presensi Masuk.' },
+        alt: { en: 'GeoPresensi title with the admin dashboard (today’s figures, a seven-day trend and pending leave) and the student home screen on a phone with a check-in button.', id: 'Judul GeoPresensi dengan dasbor admin (angka hari ini, tren tujuh hari, dan izin menunggu) serta beranda siswa di ponsel dengan tombol Presensi Masuk.' },
         caption: { en: 'The admin dashboard and the student portal. Real screenshots with sample data; the UI is in Indonesian.', id: 'Dasbor admin dan portal siswa. Tangkapan layar asli dengan data contoh.' },
       },
       {
@@ -1130,7 +1130,7 @@ export const projects: Project[] = [
     codename: 'PT Global Tani Solution',
     categories: ['web'],
     year: '2025',
-    title: { en: 'Company Profile — PT Global Tani Solution', id: 'Company Profile — PT Global Tani Solution' },
+    title: { en: 'PT Global Tani Solution: Company Site', id: 'PT Global Tani Solution: Situs Perusahaan' },
     summary: {
       en: 'A public site the company can update itself: news, collaborations and media handled from an admin panel rather than a developer’s inbox.',
       id: 'Situs publik yang bisa diperbarui sendiri oleh perusahaan: berita, kolaborasi, dan media diurus dari panel admin, bukan lewat pesan ke pengembang.',
@@ -1143,7 +1143,6 @@ export const projects: Project[] = [
     ],
     stack: ['Next.js', 'JavaScript', 'Tailwind CSS', 'Cloudinary'],
     repo: 'https://github.com/aamiin-workspace/profile-tanisolution',
-    live: 'https://www.tanisolution.id',
     overview: {
       en: [
         'Most company sites die the same way: the launch looks good, then nobody can change a sentence without asking a developer, and within a year the news page still says 2023. The brief here was to prevent exactly that, so the content model came first and the layout followed it.',
@@ -1173,8 +1172,8 @@ export const projects: Project[] = [
     media: [
       {
         src: { en: 'projects/tani-solution/en/01-cover.png', id: 'projects/tani-solution/id/01-cover.png' }, width: 1600, height: 900,
-        alt: { en: 'Tani Solution title card with screenshots of the live home page and its news slider on desktop, and the same page in dark mode on a phone.', id: 'Kartu judul Tani Solution dengan tangkapan layar beranda beserta slider beritanya di desktop, dan halaman yang sama dalam mode gelap di ponsel, diambil dari situs live.' },
-        caption: { en: 'Green #388E3C with Inter, in light and dark mode. Screenshots taken from the live site, which is in Indonesian.', id: 'Hijau #388E3C dengan Inter, dalam mode terang dan gelap. Tangkapan layar diambil langsung dari situs live.' },
+        alt: { en: 'Tani Solution title card with screenshots of the home page and its news slider on desktop, and the same page in dark mode on a phone.', id: 'Kartu judul Tani Solution dengan tangkapan layar beranda beserta slider beritanya di desktop, dan halaman yang sama dalam mode gelap di ponsel, diambil dari situs live.' },
+        caption: { en: 'Green #388E3C with Inter, in light and dark mode. Screenshots taken while the site was online; it is in Indonesian.', id: 'Hijau #388E3C dengan Inter, dalam mode terang dan gelap. Tangkapan layar diambil saat situsnya masih daring.' },
       },
       {
         src: { en: 'projects/tani-solution/en/02-content-flow.png', id: 'projects/tani-solution/id/02-content-flow.png' }, width: 1200, height: 1200,
@@ -1209,5 +1208,8 @@ export const hostOf = (url: string): string => new URL(url).host.replace(/^www\.
 
 /** Alamat gambar untuk bahasa tertentu (mendukung `src` tunggal maupun per bahasa). */
 export const mediaSrc = (src: string | T, lang: Lang): string => (typeof src === 'string' ? src : src[lang]);
+
+/** Nama pendek untuk ruang sempit: bagian judul sebelum titik dua. */
+export const shortTitle = (project: Project, lang: Lang): string => project.title[lang].split(':')[0];
 
 export const projectBySlug = (slug: string): Project | undefined => projects.find((p) => p.slug === slug);

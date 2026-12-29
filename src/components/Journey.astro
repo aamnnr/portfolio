@@ -61,7 +61,7 @@ const unsorted: Entry[] = [
           // Berjalan berdampingan dengan pekerjaan sekarang: tepat di bawah entri "kini".
           end: 999998,
           tag: { label: aboutUi.kindOwn[lang], tone: 'ink' as const },
-          period: [...new Set(ownWork.map((p) => p.year))].sort().join(' — '),
+          period: [...new Set(ownWork.map((p) => p.year))].sort().join(' – '),
           title: independent.role[lang],
           note: independent.note[lang],
           built: ownWork,
@@ -89,9 +89,9 @@ const toneClass: Record<Tag['tone'], string> = {
 
 <Section id="journey" num={num} title={aboutUi.journey[lang]} note={aboutUi.journeyNote[lang]}>
   <ol class="relative" data-timeline>
-    {/* Garis oksida tergambar mengikuti gulir, di atas garis kolom yang samar */}
+    {/* Garis tinta tergambar mengikuti gulir, di atas garis kolom yang samar */}
     <li
-      class="timeline-line pointer-events-none absolute inset-y-0 left-[calc(6.5rem-1px)] z-[1] hidden w-px bg-oxide md:block"
+      class="timeline-line pointer-events-none absolute inset-y-0 left-[calc(6.5rem-1px)] z-[1] hidden w-px bg-ink md:block"
       data-timeline-line
       role="presentation"
       aria-hidden="true"
@@ -151,9 +151,9 @@ const toneClass: Record<Tag['tone'], string> = {
                     <li>
                       <a
                         href={projectPath(project.slug, lang)}
-                        class="chip group inline-flex items-baseline gap-2 border border-rule bg-panel px-3 py-2 text-sm hover:border-oxide"
+                        class="chip group inline-flex min-h-11 items-center gap-2 border border-rule bg-panel px-3 py-2 text-sm hover:border-oxide"
                       >
-                        <span class="font-mono text-xs text-oxide">{projectIndex(project.slug)}</span>
+                        <span class="font-mono text-xs text-muted">{projectIndex(project.slug)}</span>
                         <span class="transition-colors group-hover:text-oxide" data-vt-title={project.slug}>{project.title[lang]}</span>
                       </a>
                     </li>

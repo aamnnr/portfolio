@@ -22,23 +22,20 @@ const page = pagePath('services', lang);
             href={`${page}#${service.code.toLowerCase()}`}
             class="group grid gap-x-6 gap-y-2 border-b border-rule py-6 md:grid-cols-[3.5rem_1fr_auto]"
           >
-            <span class="font-mono text-xs text-oxide md:pt-1.5">{service.code}</span>
+            <span class="font-mono text-xs text-muted md:pt-1.5">{service.code}</span>
             <span>
               <span class="block text-[clamp(1.25rem,2.2vw,1.625rem)] leading-tight font-semibold tracking-tight transition-colors group-hover:text-oxide" data-vt-title={service.code.toLowerCase()}>
                 {service.title[lang]}
               </span>
               <span class="mt-2 block max-w-2xl text-muted text-pretty">{service.summary[lang]}</span>
             </span>
-            <span class="label flex items-baseline gap-3 md:pt-2">
-              {service.timeline[lang]}
-              <span class="nudge text-ink">&rarr;</span>
-            </span>
+            <span class="label md:pt-2">{service.timeline[lang]}</span>
           </a>
         </li>
       ))
     }
   </ol>
-  <a href={page} class="group reveal link-underline mt-8 inline-block font-mono text-sm text-oxide">
-    {ui.allServices[lang]} <span class="nudge">&rarr;</span>
+  <a href={page} class="reveal tap link-underline mt-8 inline-block text-sm text-oxide">
+    {ui.allServices[lang]}
   </a>
 </Section>

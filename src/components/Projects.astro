@@ -2,7 +2,7 @@
 import { getImage, Picture } from 'astro:assets';
 import type { Lang } from '../data/site';
 import { ui } from '../data/content';
-import { categories, hostOf, mediaSrc, projects, projectIndex } from '../data/projects';
+import { categories, mediaSrc, projects, projectIndex } from '../data/projects';
 import { storyOf } from '../data/stories';
 import { projectImage } from '../data/media';
 import { projectPath } from '../i18n/utils';
@@ -36,16 +36,16 @@ const previews = await Promise.all(
   <div class="mx-auto max-w-6xl px-gutter py-12 md:py-16" data-filter-root>
     <div class="reveal flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-rule pb-4">
       <span class="label mr-1">{ui.filterLabel[lang]}</span>
-      <div role="group" aria-label={ui.filterLabel[lang]} class="relative flex flex-wrap gap-x-1 gap-y-1" data-filter-group>
+      <div role="group" aria-label={ui.filterLabel[lang]} class="relative flex flex-wrap gap-2" data-filter-group>
         <span class="filter-pill" data-filter-pill aria-hidden="true"></span>
         <button
           type="button"
           data-filter="all"
           aria-pressed="true"
-          class="btn relative border border-rule px-3 py-1 font-mono text-xs hover:border-ink aria-[pressed=true]:border-ink aria-[pressed=true]:bg-ink aria-[pressed=true]:text-paper"
+          class="btn relative inline-flex min-h-11 items-center border border-rule px-3 text-sm hover:border-ink aria-[pressed=true]:border-ink aria-[pressed=true]:bg-ink aria-[pressed=true]:text-paper"
         >
           {ui.filterAll[lang]}
-          <span class="ml-1 text-xs opacity-60">{projects.length}</span>
+          <span class="ml-2 font-mono text-xs">{projects.length}</span>
         </button>
         {
           used.map((cat) => (
@@ -54,10 +54,10 @@ const previews = await Promise.all(
               data-filter={cat.key}
               aria-pressed="false"
               title={cat.blurb[lang]}
-              class="btn relative border border-rule px-3 py-1 font-mono text-xs hover:border-ink aria-[pressed=true]:border-ink aria-[pressed=true]:bg-ink aria-[pressed=true]:text-paper"
+              class="btn relative inline-flex min-h-11 items-center border border-rule px-3 text-sm hover:border-ink aria-[pressed=true]:border-ink aria-[pressed=true]:bg-ink aria-[pressed=true]:text-paper"
             >
               {cat.label[lang]}
-              <span class="ml-1 text-xs opacity-60">{countOf(cat.key)}</span>
+              <span class="ml-2 font-mono text-xs">{countOf(cat.key)}</span>
             </button>
           ))
         }
@@ -81,25 +81,21 @@ const previews = await Promise.all(
                 data-vt-key={project.slug}
                 class="group grid grid-cols-[3.25rem_1fr] gap-x-4 gap-y-3 py-6 md:grid-cols-[3.75rem_1fr_9rem_3.5rem] md:items-baseline md:gap-x-6"
               >
-                <span class="font-mono text-xs text-oxide md:pt-1">{projectIndex(project.slug)}</span>
+                <span class="font-mono text-xs text-muted md:pt-1">{projectIndex(project.slug)}</span>
                 <span class="min-w-0">
                   <span class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span
-                      class="text-[clamp(1.25rem,2.4vw,1.75rem)] leading-tight font-semibold tracking-[-0.02em] text-balance transition-colors group-hover:text-oxide"
+                      class="min-w-0 [overflow-wrap:anywhere] text-[clamp(1.25rem,2.4vw,1.75rem)] leading-tight font-semibold tracking-[-0.02em] text-balance transition-colors group-hover:text-oxide"
                       data-vt-title={project.slug}
                     >
                       {project.title[lang]}
                     </span>
-                    {project.live && (
-                      <span class="border border-oxide px-2 font-mono text-xs text-oxide">
-                        {ui.live[lang]}
-                      </span>
-                    )}
                   </span>
                   <span class="mt-2 block max-w-2xl text-muted text-pretty">
                     {story ? story.hook[lang] : project.summary[lang]}
                   </span>
-                  {project.live && <span class="label mt-2 block">{hostOf(project.live)}</span>}
+                  {/* Status di setiap baris: tayang (oksida), prototipe, atau proyek kuliah. */}
+                  {story && <span class:list={['mt-2 block text-sm', project.live ? 'text-oxide' : 'text-faint']}>{story.status[lang]}</span>}
                 </span>
                 {/* Sampul kecil untuk layar sentuh; di desktop kursor yang membawanya. */}
                 {cover && (
@@ -122,7 +118,6 @@ const previews = await Promise.all(
                 <span class="label col-start-2 md:col-start-auto">{fields}</span>
                 <span class="label col-start-2 tabular-nums md:col-start-auto md:text-right">
                   {project.year}
-                  <span class="nudge ml-2 text-ink max-md:hidden">&rarr;</span>
                 </span>
               </a>
             </li>

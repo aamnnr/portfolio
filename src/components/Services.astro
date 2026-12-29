@@ -13,7 +13,7 @@ interface Props {
   title?: string;
   showNote?: boolean;
 }
-const { lang, num = '02', title, showNote = true } = Astro.props;
+const { lang, num, title, showNote = true } = Astro.props;
 
 const note = {
   en: 'Work I take on for clients. Each one is written as an order sheet: what is inside the scope, what you receive at the end, and where I have done it before.',
@@ -29,7 +29,7 @@ const note = {
           <article class="border border-rule">
             <!-- Kepala pesanan -->
             <header class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-rule bg-panel px-5 py-3">
-              <span class="font-mono text-xs text-oxide">{service.code}</span>
+              <span class="font-mono text-xs text-muted">{service.code}</span>
               <h3 class="text-lg font-semibold tracking-tight" data-vt-title={service.code.toLowerCase()}>{service.title[lang]}</h3>
               <span class="label ml-auto">{service.timeline[lang]}</span>
             </header>
@@ -55,7 +55,7 @@ const note = {
                   <ul class="stagger mt-3 space-y-2">
                     {service.deliverables[lang].map((entry) => (
                       <li class="flex gap-3 text-sm leading-relaxed">
-                        <span class="mt-1 font-mono text-xs text-oxide" aria-hidden="true">
+                        <span class="mt-1 font-mono text-xs text-muted" aria-hidden="true">
                           &#10003;
                         </span>
                         <span>{entry}</span>
@@ -66,9 +66,10 @@ const note = {
               </div>
 
               <!-- Batas jujur: kapan sebaiknya mencari orang lain -->
-              <p class="mt-6 border-l-2 border-rule pl-4 text-sm leading-relaxed text-muted">
-                {service.notFor[lang]}
-              </p>
+              <div class="mt-6">
+                <h4 class="label">{ui.notForLabel[lang]}</h4>
+                <p class="mt-2 max-w-2xl text-sm leading-relaxed">{service.notFor[lang]}</p>
+              </div>
 
               <!-- Bukti: entri proyek yang mendukung klaim di atas -->
               <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-rule-soft pt-4">
@@ -78,9 +79,9 @@ const note = {
                   return project ? (
                     <a
                       href={projectPath(slug, lang)}
-                      class="chip inline-flex items-baseline gap-2 border border-rule px-3 py-1 text-xs hover:border-ink"
+                      class="chip inline-flex min-h-11 items-center gap-2 border border-rule px-3 text-sm hover:border-ink"
                     >
-                      <span class="font-mono text-xs text-oxide">{projectIndex(slug)}</span>
+                      <span class="font-mono text-xs text-muted">{projectIndex(slug)}</span>
                       <span data-vt-title={slug}>{project.title[lang]}</span>
                     </a>
                   ) : null;
@@ -100,7 +101,7 @@ const note = {
       {
         workflow.map((phase, i) => (
           <li class="bg-paper p-4">
-            <span class="font-mono text-xs text-oxide">{String(i + 1).padStart(2, '0')}</span>
+            <span class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>
             <p class="mt-1 font-medium">{phase.step[lang]}</p>
             <p class="mt-1 text-sm leading-relaxed text-muted">{phase.detail[lang]}</p>
           </li>
@@ -113,10 +114,9 @@ const note = {
     <p class="max-w-xl text-sm leading-relaxed text-muted text-pretty">{servicesNote[lang]}</p>
     <a
       href={pagePath('contact', lang)}
-      class="btn group ml-auto inline-flex items-center gap-2 border border-ink bg-ink px-5 py-3 text-sm font-medium text-paper hover:border-oxide hover:bg-oxide"
+      class="btn ml-auto inline-flex items-center border border-ink bg-ink px-5 py-3 text-sm font-medium text-paper hover:border-oxide hover:bg-oxide"
     >
       {ui.startBrief[lang]}
-      <span class="nudge font-mono">&rarr;</span>
     </a>
   </div>
 </Section>

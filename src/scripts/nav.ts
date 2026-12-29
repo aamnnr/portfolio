@@ -102,6 +102,11 @@ if (menuButton && menuPanel) {
       menuButton.focus();
     }
   });
+  // Layar melebar ke tata letak desktop (mis. ponsel diputar): panelnya hilang lewat CSS,
+  // jadi kunci gulirnya harus ikut dilepas.
+  window.matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
+    if (event.matches) setOpen(false);
+  });
 }
 
 /* Tema -------------------------------------------------------------------- */

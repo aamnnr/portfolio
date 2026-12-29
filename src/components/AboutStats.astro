@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../data/site';
-import { aboutUi, layers } from '../data/content';
+import { aboutUi } from '../data/content';
 import { projects } from '../data/projects';
 
 interface Props {
@@ -13,26 +13,18 @@ const stats = [
   { v: projects.length, k: aboutUi.statSystems[lang] },
   { v: projects.filter((p) => p.live).length, k: aboutUi.statLive[lang] },
   { v: projects.filter((p) => p.repo).length, k: aboutUi.statOpen[lang] },
-  { v: layers.length, k: aboutUi.statLayers[lang] },
 ];
 ---
 
 <!-- Pita angka besar, seperti pembacaan alat ukur -->
 <section class="border-t border-rule">
-  <dl class="stagger mx-auto grid max-w-6xl grid-cols-2 px-gutter lg:grid-cols-4">
+  <dl class="stagger mx-auto grid max-w-6xl grid-cols-3 px-gutter">
     {
       stats.map((s, i) => (
-        <div
-          class:list={[
-            'flex flex-col-reverse border-rule py-10 md:py-14',
-            i % 2 === 1 && 'border-l pl-6',
-            i >= 2 && 'border-t lg:border-t-0',
-            i === 2 && 'lg:border-l lg:pl-6',
-          ]}
-        >
+        <div class:list={['flex flex-col-reverse justify-end border-rule py-10 md:py-14', i > 0 && 'border-l pl-4 md:pl-6']}>
           {/* Label ditulis dulu (dt sebelum dd), lalu dibalik secara visual. */}
-          <dt class="label mt-4">{s.k}</dt>
-          <dd class="font-mono text-[clamp(3rem,7vw,5.5rem)] leading-none font-medium tracking-[-0.05em] tabular-nums" data-roll>
+          <dt class="label mt-4 pr-2">{s.k}</dt>
+          <dd class="font-mono text-[clamp(2.75rem,7vw,5.5rem)] leading-none font-medium tracking-[-0.05em] tabular-nums">
             {s.v}
           </dd>
         </div>

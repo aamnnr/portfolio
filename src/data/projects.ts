@@ -787,10 +787,10 @@ export const projects: Project[] = [
   /* ---------------------------------------------------------------- */
   {
     slug: 'face-attendance-knn',
-    codename: 'Sistem Presensi Pengenalan Wajah',
+    codename: 'KedipHadir',
     categories: ['ml', 'iot', 'web'],
     year: '2025',
-    title: { en: 'Face Recognition Attendance (KNN)', id: 'Presensi Pengenalan Wajah (KNN)' },
+    title: { en: 'KedipHadir: Face Recognition Attendance (KNN)', id: 'KedipHadir: Presensi Pengenalan Wajah (KNN)' },
     summary: {
       en: 'Attendance taken from a face, with blink and smile checks so a photograph cannot sign in on someone’s behalf.',
       id: 'Presensi diambil dari wajah, dengan pemeriksaan kedipan dan senyum agar sebuah foto tidak bisa menitipkan absen.',
@@ -802,7 +802,7 @@ export const projects: Project[] = [
       { k: { en: 'Rules', id: 'Aturan' }, v: { en: 'On time or late with duration; early check-out recorded as such', id: 'Tepat waktu atau terlambat beserta durasinya; pulang lebih awal dicatat apa adanya' } },
     ],
     stack: ['Python', 'OpenCV', 'scikit-learn', 'dlib', 'Flask', 'PHP', 'MySQL'],
-    repo: 'https://github.com/aamnnr/k-nearest-neighbor-face-recognition',
+    repo: 'https://github.com/aamnnr/kedip-hadir',
     overview: {
       en: [
         'Every attendance system is really an anti-cheating system wearing a friendly interface. Recognition alone does not get you there: a printed photo held up to a webcam recognises perfectly well. So the system asks the face to do something a photograph cannot: blink, and smile. Only then does it accept the match.',
@@ -872,10 +872,10 @@ export const projects: Project[] = [
   /* ---------------------------------------------------------------- */
   {
     slug: 'geo-attendance',
-    codename: 'Sistem Presensi Sekolah',
+    codename: 'TitikHadir',
     categories: ['web'],
     year: '2025',
-    title: { en: 'School Attendance with Geolocation', id: 'Presensi Sekolah Berbasis Geolokasi' },
+    title: { en: 'TitikHadir: School Attendance with Geolocation', id: 'TitikHadir: Presensi Sekolah Berbasis Geolokasi' },
     summary: {
       en: 'Attendance bound to a place. Students check in from their own phone inside a configured radius; staff run the whole school from one dashboard.',
       id: 'Presensi yang terikat pada lokasi. Siswa mengisi dari ponsel sendiri di dalam radius yang ditetapkan; sekolah mengelola semuanya dari satu dasbor.',
@@ -887,7 +887,7 @@ export const projects: Project[] = [
       { k: { en: 'Reach', id: 'Jangkauan' }, v: { en: 'Web portal and a Sanctum REST API calling the same services', id: 'Portal web dan REST API Sanctum yang memanggil service yang sama' } },
     ],
     stack: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Sanctum', 'Leaflet', 'Tailwind CSS', 'Alpine.js', 'Laravel Excel', 'DomPDF'],
-    repo: 'https://github.com/aamnnr/geo-attendance',
+    repo: 'https://github.com/aamnnr/titik-hadir',
     overview: {
       en: [
         'Letting students mark their own attendance from their own phone removes the queue at the gate and opens an obvious hole. Geolocation closes it cheaply: the check-in page shows a live Leaflet map with the school, the allowed circle and the student’s position and accuracy, and the server only accepts the submission if the Haversine distance from the school point is inside the radius. The browser’s verdict is a convenience; the server recomputes it from the coordinates it receives and explains the refusal in metres.',
@@ -1039,10 +1039,10 @@ export const projects: Project[] = [
   /* ---------------------------------------------------------------- */
   {
     slug: 'rfid-esp32cam-attendance',
-    codename: 'Presensi RFID + ESP32-CAM',
+    codename: 'TapJepret',
     categories: ['iot', 'web'],
     year: '2024',
-    title: { en: 'RFID + ESP32-CAM Attendance', id: 'Presensi RFID + ESP32-CAM' },
+    title: { en: 'TapJepret: RFID + ESP32-CAM Attendance', id: 'TapJepret: Presensi RFID + ESP32-CAM' },
     summary: {
       en: 'A card proves who you claim to be; the camera records who actually tapped it. Two weak signals combined into one credible record.',
       id: 'Kartu membuktikan siapa yang Anda klaim; kamera merekam siapa yang benar-benar menempelkannya. Dua sinyal lemah digabung menjadi satu catatan yang meyakinkan.',
@@ -1054,7 +1054,7 @@ export const projects: Project[] = [
       { k: { en: 'Rules', id: 'Aturan' }, v: { en: 'One PHP function checks the timetable for the device and the browser kiosk', id: 'Satu fungsi PHP memeriksa jadwal untuk perangkat dan kiosk browser' } },
     ],
     stack: ['ESP8266', 'ESP32-CAM', 'MFRC522', 'Arduino C++', 'PHP', 'MySQL', 'Bootstrap 4'],
-    repo: 'https://github.com/aamnnr/rfid-esp32-attendance',
+    repo: 'https://github.com/aamnnr/tap-jepret',
     overview: {
       en: [
         'An RFID card is a strong claim about which card was present and a very weak claim about who was holding it. Face recognition is the reverse: good at identifying a person, expensive and brittle as a gate. Pairing them sidesteps both: the card does the identifying, and a camera simply records who was standing there, leaving a photo on every entry that anyone can check later. The photo is deliberately not run through a recognition model; knowing it is taken is enough to make lending a card unattractive, and it keeps the terminal cheap.',
@@ -1130,10 +1130,10 @@ export const projects: Project[] = [
   /* ---------------------------------------------------------------- */
   {
     slug: 'flood-early-warning',
-    codename: 'Sistem Peringatan Dini Banjir',
+    codename: 'SiagaKali',
     categories: ['iot'],
     year: '2024',
-    title: { en: 'Flood Early Warning System', id: 'Sistem Peringatan Dini Banjir' },
+    title: { en: 'SiagaKali: Flood Early Warning System', id: 'SiagaKali: Sistem Peringatan Dini Banjir' },
     summary: {
       en: 'An ultrasonic sensor over the river, a buzzer on the post and a phone app that turns centimetres into Safe, Alert, Standby or Danger.',
       id: 'Sensor ultrasonik di atas sungai, buzzer di tiang, dan aplikasi ponsel yang mengubah sentimeter menjadi Aman, Waspada, Siaga, atau Bahaya.',
@@ -1145,7 +1145,7 @@ export const projects: Project[] = [
       { k: { en: 'Output', id: 'Keluaran' }, v: { en: 'Buzzer on site and a colour-coded status in the mobile app', id: 'Buzzer di lokasi dan status berwarna di aplikasi mobile' } },
     ],
     stack: ['ESP32', 'Arduino C++', 'HC-SR04', 'Buzzer', 'Firebase RTDB', 'MIT App Inventor'],
-    repo: 'https://github.com/aamnnr/Sistem-Peringatan-Dini-Banjir',
+    repo: 'https://github.com/aamnnr/siaga-kali',
     overview: {
       en: [
         'Riverside neighbourhoods usually learn about a flood from the water itself. The idea here was to hang a cheap sensor over the river and give people a few minutes of warning: the ESP32 sends an ultrasonic pulse down, times the echo, and converts it into the distance between the sensor and the surface. The smaller that distance, the higher the water.',
